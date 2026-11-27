@@ -12,9 +12,14 @@ import {
   Bookmark,
   AlertCircle,
   Calculator,
+  Lightbulb,
+  ShieldCheck,
+  Table2,
+  Image as ImageIcon,
+  ZoomIn,
 } from 'lucide-react';
 import { TextbookChapter, TextbookLesson } from '../data/lessonExams';
-import { allLessonTheory, LessonTheoryContent } from '../data/lessonTheoryData';
+import { allLessonTheory, LessonTheoryContent, TheoryFigure } from '../data/lessonTheoryData';
 import { MathRenderer } from './MathRenderer';
 import { TikzFigure } from './TikzFigure';
 
@@ -52,6 +57,7 @@ export const LessonCatalogModal: React.FC<LessonCatalogModalProps> = React.memo(
     cleanChapters[0]?.lessons[0]?.id || 'bai-1'
   );
   const [activeTab, setActiveTab] = useState<'theory' | 'exams'>('theory');
+  const [zoomedFigure, setZoomedFigure] = useState<TheoryFigure | null>(null);
 
   // Tự động đồng bộ tới Chương & Bài Học đang làm khi mở mục Bài Học
   useEffect(() => {
@@ -379,26 +385,29 @@ export const LessonCatalogModal: React.FC<LessonCatalogModalProps> = React.memo(
                         </div>
                       </div>
 
-                      {/* Hình vẽ minh hoạ chuẩn TikZ (nếu có) */}
-                      {activeLessonTheory.tikzCode && (
-                        <div className="rounded-2xl border border-teal-500/25 bg-slate-950/70 p-4 sm:p-5">
-                          <div className="text-xs font-bold uppercase tracking-wider text-teal-300 mb-3 flex items-center gap-2">
-                            <Sparkles className="w-4 h-4 text-amber-400" />
-                            <span>Hình Vẽ Minh Hoạ Kiến Thức Bài Học (Chuẩn TikZ)</span>
+                      {/* Hình vẽ minh hoạ chuẩn TikZ (chỉ hiện nếu bài chưa có hình gốc SGK theo từng mục) */}
+                      {activeLessonTheory.tikzCode &&
+                        !activeLessonTheory.theorySections.some(
+                          (s) => s.figures && s.figures.length > 0
+                        ) && (
+                          <div className="rounded-2xl border border-teal-500/25 bg-slate-950/70 p-4 sm:p-5">
+                            <div className="text-xs font-bold uppercase tracking-wider text-teal-300 mb-3 flex items-center gap-2">
+                              <Sparkles className="w-4 h-4 text-amber-400" />
+                              <span>Hình Vẽ Minh Hoạ Kiến Thức Bài Học (Chuẩn TikZ)</span>
+                            </div>
+                            <div className="max-w-lg mx-auto">
+                              <TikzFigure
+                                type="custom"
+                                tikzCode={activeLessonTheory.tikzCode}
+                              />
+                            </div>
+                            {activeLessonTheory.tikzCaption && (
+                              <p className="text-center text-xs sm:text-sm text-slate-300 mt-2.5 italic">
+                                <MathRenderer content={activeLessonTheory.tikzCaption} />
+                              </p>
+                            )}
                           </div>
-                          <div className="max-w-lg mx-auto">
-                            <TikzFigure
-                              type="custom"
-                              tikzCode={activeLessonTheory.tikzCode}
-                            />
-                          </div>
-                          {activeLessonTheory.tikzCaption && (
-                            <p className="text-center text-xs sm:text-sm text-slate-300 mt-2.5 italic">
-                              <MathRenderer content={activeLessonTheory.tikzCaption} />
-                            </p>
-                          )}
-                        </div>
-                      )}
+                        )}
 
                       {/* Phần I: Lý thuyết trọng tâm */}
                       <section className="space-y-3.5">
@@ -409,47 +418,220 @@ export const LessonCatalogModal: React.FC<LessonCatalogModalProps> = React.memo(
                           </h4>
                         </div>
 
-                        {activeLessonTheory.theorySections.map((section, secIdx) => (
-                          <div
-                            key={secIdx}
-                            className="rounded-2xl border border-slate-800 bg-slate-950/65 p-4 sm:p-5 space-y-3"
-                          >
-                            <h5 className="text-sm sm:text-base font-bold text-teal-300 border-b border-slate-800/80 pb-2">
-                              <MathRenderer content={section.title} />
-                            </h5>
+                        {activeLessonTheory.theorySections.map((section, secIdx) => {
+                          const combinedNotes = [
+                            ...(section.notes || []),
+                            ...(section.note ? [section.note] : []),
+                          ];
 
-                            <ul className="space-y-2 text-xs sm:text-sm text-slate-100">
-                              {section.points.map((point, ptIdx) => (
-                                <li
-                                  key={ptIdx}
-                                  className="flex items-start gap-2.5 leading-relaxed"
-                                >
-                                  <span className="w-5 h-5 rounded-md bg-teal-500/15 border border-teal-500/30 text-teal-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                                    {ptIdx + 1}
-                                  </span>
-                                  <div className="flex-1 min-w-0">
-                                    <MathRenderer
-                                      content={point}
-                                      className="text-slate-100"
-                                    />
-                                  </div>
-                                </li>
-                              ))}
-                            </ul>
+                          return (
+                            <div
+                              key={secIdx}
+                              className="rounded-2xl border border-slate-800 bg-slate-950/65 p-3.5 sm:p-5 space-y-3.5"
+                            >
+                              <h5 className="text-sm sm:text-base font-bold text-teal-300 border-b border-slate-800/80 pb-2">
+                                <MathRenderer content={section.title} />
+                              </h5>
 
-                            {section.note && (
-                              <div className="mt-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-2">
-                                <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                                <div className="text-xs sm:text-sm text-amber-100/95 leading-relaxed">
-                                  <span className="font-bold text-amber-300 mr-1">
-                                    Chú ý / Nhận xét SGK:
-                                  </span>
-                                  <MathRenderer content={section.note} />
+                              {/* Khung kiến thức trọng tâm đóng khung chuẩn SGK */}
+                              {section.boxedKnowledge && section.boxedKnowledge.length > 0 && (
+                                <div className="space-y-3">
+                                  {section.boxedKnowledge.map((box, bIdx) => (
+                                    <div
+                                      key={bIdx}
+                                      className="rounded-xl border-2 border-emerald-400/55 bg-gradient-to-br from-emerald-950/55 via-[#092338] to-teal-950/40 overflow-hidden shadow-md shadow-emerald-950/40"
+                                    >
+                                      <div className="px-3.5 py-2 bg-emerald-500/15 border-b border-emerald-400/30 flex items-center gap-2 flex-wrap">
+                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 text-[10px] sm:text-[11px] font-black uppercase tracking-wider shrink-0">
+                                          <ShieldCheck className="w-3.5 h-3.5 stroke-[2.5]" />
+                                          Kiến thức trọng tâm SGK
+                                        </span>
+                                        {box.title && (
+                                          <span className="text-xs sm:text-sm font-extrabold text-emerald-200">
+                                            <MathRenderer content={box.title} />
+                                          </span>
+                                        )}
+                                      </div>
+                                      <div className="p-3.5 sm:p-4 text-xs sm:text-sm text-white leading-relaxed overflow-x-auto">
+                                        <MathRenderer
+                                          content={box.content}
+                                          className="text-slate-50"
+                                        />
+                                      </div>
+                                    </div>
+                                  ))}
                                 </div>
-                              </div>
-                            )}
-                          </div>
-                        ))}
+                              )}
+
+                              {/* Nội dung giải thích & triển khai chi tiết */}
+                              {section.points.length > 0 && (
+                                <ul className="space-y-2 text-xs sm:text-sm text-slate-100">
+                                  {section.points.map((point, ptIdx) => (
+                                    <li
+                                      key={ptIdx}
+                                      className="flex items-start gap-2.5 leading-relaxed"
+                                    >
+                                      <span className="w-5 h-5 rounded-md bg-teal-500/15 border border-teal-500/30 text-teal-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                                        {ptIdx + 1}
+                                      </span>
+                                      <div className="flex-1 min-w-0">
+                                        <MathRenderer
+                                          content={point}
+                                          className="text-slate-100"
+                                        />
+                                      </div>
+                                    </li>
+                                  ))}
+                                  </ul>
+                              )}
+
+                              {/* Hình vẽ minh hoạ chính xác từ SGK Kết Nối Tri Thức */}
+                              {section.figures && section.figures.length > 0 && (
+                                <div
+                                  className={`grid gap-3 pt-1 ${
+                                    section.figures.length >= 2
+                                      ? 'grid-cols-1 sm:grid-cols-2'
+                                      : 'grid-cols-1'
+                                  }`}
+                                >
+                                  {section.figures.map((fig, figIdx) => (
+                                    <figure
+                                      key={figIdx}
+                                      className="rounded-xl border border-teal-500/35 bg-slate-900/80 overflow-hidden shadow-md flex flex-col"
+                                    >
+                                      <div className="px-3 py-1.5 bg-teal-500/10 border-b border-slate-800 flex items-center justify-between gap-2">
+                                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-teal-300">
+                                          <ImageIcon className="w-3.5 h-3.5 shrink-0" />
+                                          <span>Hình minh hoạ SGK</span>
+                                        </span>
+                                        <button
+                                          type="button"
+                                          onClick={() => setZoomedFigure(fig)}
+                                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 cursor-pointer active:scale-95"
+                                          title="Phóng to hình vẽ"
+                                        >
+                                          <ZoomIn className="w-3 h-3" />
+                                          <span>Phóng to</span>
+                                        </button>
+                                      </div>
+                                      <button
+                                        type="button"
+                                        onClick={() => setZoomedFigure(fig)}
+                                        className="w-full bg-white p-2.5 sm:p-3 flex items-center justify-center cursor-zoom-in flex-1"
+                                        title="Chạm để phóng to hình vẽ SGK"
+                                      >
+                                        <img
+                                          src={fig.src}
+                                          alt={fig.alt || fig.caption}
+                                          loading="lazy"
+                                          decoding="async"
+                                          className="max-h-64 w-auto max-w-full object-contain select-none"
+                                        />
+                                      </button>
+                                      <figcaption className="px-3 py-2 text-[11px] sm:text-xs text-slate-200 bg-slate-950/85 border-t border-slate-800/80 text-center leading-snug">
+                                        <MathRenderer content={fig.caption} />
+                                      </figcaption>
+                                    </figure>
+                                  ))}
+                                </div>
+                              )}
+
+                              {/* Bảng tóm tắt kiến thức chuẩn SGK (nếu có) */}
+                              {section.tables && section.tables.length > 0 && (
+                                <div className="space-y-3">
+                                  {section.tables.map((tbl, tIdx) => (
+                                    <div
+                                      key={tIdx}
+                                      className="rounded-xl border border-teal-500/35 bg-slate-950/85 overflow-hidden"
+                                    >
+                                      <div className="px-3.5 py-2 bg-teal-500/15 border-b border-teal-500/25 flex items-center gap-2 text-xs font-bold text-teal-200">
+                                        <Table2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                                        <MathRenderer content={tbl.title} />
+                                      </div>
+                                      <div className="overflow-x-auto">
+                                        <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                                          <thead>
+                                            <tr className="bg-slate-900/90 border-b border-slate-800">
+                                              {tbl.headers.map((head, hIdx) => (
+                                                <th
+                                                  key={hIdx}
+                                                  className="px-2.5 sm:px-3 py-2 font-bold text-teal-200 border-r border-slate-800/80 last:border-r-0 whitespace-nowrap"
+                                                >
+                                                  <MathRenderer content={head} />
+                                                </th>
+                                              ))}
+                                            </tr>
+                                          </thead>
+                                          <tbody className="divide-y divide-slate-800/80">
+                                            {tbl.rows.map((row, rIdx) => (
+                                              <tr
+                                                key={rIdx}
+                                                className="hover:bg-slate-900/50 transition-colors"
+                                              >
+                                                {row.map((cell, cIdx) => (
+                                                  <td
+                                                    key={cIdx}
+                                                    className={`px-2.5 sm:px-3 py-2 border-r border-slate-800/70 last:border-r-0 ${
+                                                      cIdx === 0
+                                                        ? 'font-bold text-amber-200 bg-slate-900/40 whitespace-nowrap'
+                                                        : 'text-slate-100'
+                                                    }`}
+                                                  >
+                                                    <MathRenderer content={cell} />
+                                                  </td>
+                                                ))}
+                                              </tr>
+                                            ))}
+                                          </tbody>
+                                        </table>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+
+                              {/* Nhận xét quan trọng SGK */}
+                              {section.remarks && section.remarks.length > 0 && (
+                                <div className="p-3 sm:p-3.5 rounded-xl bg-sky-500/10 border border-sky-400/35 border-l-4 border-l-sky-400 space-y-1.5">
+                                  <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-sky-300">
+                                    <Lightbulb className="w-4 h-4 text-sky-400 shrink-0" />
+                                    <span>Nhận xét quan trọng</span>
+                                  </div>
+                                  <ul className="space-y-1.5 text-xs sm:text-sm text-sky-100/95 leading-relaxed">
+                                    {section.remarks.map((rem, rIdx) => (
+                                      <li key={rIdx} className="flex items-start gap-2">
+                                        <span className="text-sky-400 font-bold mt-0.5">•</span>
+                                        <div className="flex-1 min-w-0">
+                                          <MathRenderer content={rem} />
+                                        </div>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+
+                              {/* Chú ý quan trọng SGK */}
+                              {combinedNotes.length > 0 && (
+                                <div className="p-3 sm:p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/35 border-l-4 border-l-amber-400 space-y-1.5">
+                                  <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-amber-300">
+                                    <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
+                                    <span>Chú ý quan trọng</span>
+                                  </div>
+                                  <ul className="space-y-1.5 text-xs sm:text-sm text-amber-100/95 leading-relaxed">
+                                    {combinedNotes.map((noteText, nIdx) => (
+                                      <li key={nIdx} className="flex items-start gap-2">
+                                        <span className="text-amber-400 font-bold mt-0.5">•</span>
+                                        <div className="flex-1 min-w-0">
+                                          <MathRenderer content={noteText} />
+                                        </div>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
                       </section>
 
                       {/* Phần II: Công thức cần nhớ */}
@@ -614,6 +796,44 @@ export const LessonCatalogModal: React.FC<LessonCatalogModalProps> = React.memo(
           </div>
         </div>
       </div>
+
+      {/* Lightbox phóng to hình vẽ SGK cho điện thoại màn hình nhỏ */}
+      {zoomedFigure && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6 bg-slate-950/92 backdrop-blur-sm"
+          onClick={() => setZoomedFigure(null)}
+        >
+          <div
+            className="relative max-w-4xl w-full max-h-[90vh] max-h-[90dvh] flex flex-col rounded-2xl border border-teal-500/40 bg-[#0a1628] overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-800 bg-slate-950/80">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-teal-300">
+                <ImageIcon className="w-4 h-4 shrink-0" />
+                <span>Hình vẽ nguyên bản SGK Toán 11 (Kết Nối Tri Thức)</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setZoomedFigure(null)}
+                className="min-w-[38px] min-h-[38px] p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center cursor-pointer active:scale-95"
+                title="Đóng"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-auto bg-white p-3 sm:p-5 flex items-center justify-center">
+              <img
+                src={zoomedFigure.src}
+                alt={zoomedFigure.alt || zoomedFigure.caption}
+                className="max-w-full max-h-[70vh] max-h-[70dvh] w-auto object-contain"
+              />
+            </div>
+            <div className="px-4 py-3 text-xs sm:text-sm text-slate-100 text-center bg-slate-950/90 border-t border-slate-800">
+              <MathRenderer content={zoomedFigure.caption} />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 });

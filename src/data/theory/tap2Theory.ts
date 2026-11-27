@@ -19,41 +19,66 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
       'Luỹ thừa với số mũ thực',
     ],
     objectives: [
-      'Nhận biết khái niệm luỹ thừa với số mũ nguyên của một số thực khác 0; luỹ thừa với số mũ hữu tỉ và luỹ thừa với số mũ thực của một số thực dương.',
+      'Nhận biết khái niệm luỹ thừa với số mũ nguyên của một số thực khác $0$; luỹ thừa với số mũ hữu tỉ và luỹ thừa với số mũ thực của một số thực dương.',
       'Giải thích các tính chất của phép tính luỹ thừa với số mũ nguyên, luỹ thừa với số mũ hữu tỉ và luỹ thừa với số mũ thực.',
-      'Sử dụng tính chất của phép tính luỹ thừa trong tính toán các biểu thức số và rút gọn các biểu thức chứa biến (tính viết và tính nhẩm, tính nhanh một cách hợp lí).',
-      'Tính giá trị biểu thức số có chứa phép tính luỹ thừa bằng sử dụng máy tính cầm tay.',
-      'Giải quyết một số vấn đề có liên quan đến môn học khác hoặc thực tiễn gắn với phép tính luỹ thừa (ví dụ: bài toán về lãi suất, sự tăng trưởng,...).',
+      'Sử dụng tính chất của phép tính luỹ thừa trong tính toán các biểu thức số và rút gọn các biểu thức chứa biến.',
+      'Tính giá trị biểu thức số có chứa phép tính luỹ thừa bằng máy tính cầm tay và giải quyết bài toán thực tiễn (lãi suất, tăng trưởng,...).',
     ],
     theorySections: [
       {
         title: '1. Luỹ thừa với số mũ nguyên',
-        points: [
-          'Cho $n$ là một số nguyên dương. Ta định nghĩa: Với $a$ là số thực tuỳ ý: $a^n = \\underbrace{a \\cdot a \\cdots a}_{n \\text{ thừa số}}$.',
-          'Với $a$ là số thực khác $0$: $a^0 = 1$; $a^{-n} = \\frac{1}{a^n}$.',
-          'Trong biểu thức $a^m$, $a$ gọi là cơ số, $m$ gọi là số mũ.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa luỹ thừa với số mũ nguyên (SGK)',
+            content:
+              'Cho $n$ là một số nguyên dương ($n \\in \\mathbb{N}^*$):\n• Với $a \\in \\mathbb{R}$ tuỳ ý: $a^n = \\underbrace{a \\cdot a \\cdots a}_{n \\text{ thừa số}}$.\n• Với $a \\neq 0$: $$a^0 = 1; \\qquad a^{-n} = \\frac{1}{a^n}$$\nTrong biểu thức $a^m$, $a$ là **cơ số**, $m$ là **số mũ**.',
+          },
         ],
-        note: 'Luỹ thừa với số mũ nguyên có các tính chất tương tự như luỹ thừa với số mũ nguyên dương. Không có khái niệm $0^0$ và $0^{-n}$ ($n \\in \\mathbb{N}^*$).',
+        points: [
+          'Luỹ thừa với số mũ nguyên có đầy đủ các tính chất tương tự như luỹ thừa với số mũ nguyên dương (với cơ số $a, b \\neq 0$ và $m, n \\in \\mathbb{Z}$).',
+        ],
+        notes: [
+          '**Chú ý SGK:** $0^0$ và $0^{-n}$ ($n \\in \\mathbb{N}^*$) **không có nghĩa** (không xác định).',
+          'Điều kiện xác định của $a^m$: nếu $m \\in \\mathbb{N}^*$ thì $a \\in \\mathbb{R}$; nếu $m \\in \\mathbb{Z}, m \\le 0$ thì $a \\neq 0$.',
+        ],
       },
       {
         title: '2. Luỹ thừa với số mũ hữu tỉ',
-        points: [
-          '**Khái niệm căn bậc $n$**: Cho số thực $a$ và số nguyên dương $n$. Số $b$ được gọi là căn bậc $n$ của số $a$ nếu $b^n = a$.',
-          'Khi $n$ là số lẻ, mỗi số thực $a$ chỉ có một căn bậc $n$ và kí hiệu là $\\sqrt[n]{a}$ (Căn bậc $1$ của số $a$ chính là $a$).',
-          'Khi $n$ là số chẵn, mỗi số thực dương $a$ có đúng hai căn bậc $n$ là hai số đối nhau: giá trị dương kí hiệu là $\\sqrt[n]{a}$ (gọi là căn số học bậc $n$ của $a$), giá trị âm kí hiệu là $-\\sqrt[n]{a}$. Số $0$ có đúng một căn bậc $n$ là $0$ ($\\sqrt[n]{0} = 0$). Số âm không có căn bậc $n$ chẵn.',
-          '**Tính chất của căn bậc $n$** (với $a, b \\ge 0$; $m, n, k \\in \\mathbb{N}^*$): $\\sqrt[n]{a} \\cdot \\sqrt[n]{b} = \\sqrt[n]{ab}$; $\\frac{\\sqrt[n]{a}}{\\sqrt[n]{b}} = \\sqrt[n]{\\frac{a}{b}}$ ($b > 0$); $(\\sqrt[n]{a})^m = \\sqrt[n]{a^m}$; $\\sqrt[m]{\\sqrt[n]{a}} = \\sqrt[mn]{a}$; $\\sqrt[n]{a^m} = \\sqrt[nk]{a^{mk}}$.',
-          '**Định nghĩa luỹ thừa với số mũ hữu tỉ**: Cho số thực $a$ dương và số hữu tỉ $r = \\frac{m}{n}$, trong đó $m$ là một số nguyên và $n$ là số nguyên dương. Luỹ thừa của $a$ với số mũ $r$, kí hiệu là $a^r$, xác định bởi: $a^r = a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$.',
+        boxedKnowledge: [
+          {
+            title: 'Khái niệm căn bậc $n$ & Định nghĩa luỹ thừa số mũ hữu tỉ (SGK)',
+            content:
+              '• **Căn bậc $n$:** Cho $a \\in \\mathbb{R}, n \\in \\mathbb{N}^*$. Số $b$ là **căn bậc $n$ của $a$** nếu $b^n = a$.\n  – Nếu $n$ lẻ: mọi $a \\in \\mathbb{R}$ có duy nhất một căn bậc $n$, kí hiệu $\\sqrt[n]{a}$.\n  – Nếu $n$ chẵn: $a > 0$ có đúng hai căn bậc $n$ đối nhau là $\\sqrt[n]{a}$ và $-\\sqrt[n]{a}$; $a = 0$ có đúng một căn là $0$; $a < 0$ không có căn bậc $n$.\n• **Luỹ thừa với số mũ hữu tỉ:** Cho số thực **dương $a > 0$** và số hữu tỉ $r = \\frac{m}{n}$ ($m \\in \\mathbb{Z}, n \\in \\mathbb{N}^*$). Khi đó:\n$$a^r = a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$$',
+          },
         ],
-        note: 'Từ định nghĩa căn bậc $n$, ta có $(\\sqrt[n]{a})^n = a$ (với mọi $a$ khi $n$ lẻ, với $a \\ge 0$ khi $n$ chẵn). Ngoài ra: $\\sqrt[n]{a^n} = a$ nếu $n$ lẻ và $\\sqrt[n]{a^n} = |a|$ nếu $n$ chẵn.',
+        points: [
+          '**Các tính chất của căn bậc $n$** (với $a, b \\ge 0; \\ m, n, k \\in \\mathbb{N}^*$): $\\sqrt[n]{a} \\cdot \\sqrt[n]{b} = \\sqrt[n]{ab}$; $\\frac{\\sqrt[n]{a}}{\\sqrt[n]{b}} = \\sqrt[n]{\\frac{a}{b}}$ ($b > 0$); $(\\sqrt[n]{a})^m = \\sqrt[n]{a^m}$; $\\sqrt[m]{\\sqrt[n]{a}} = \\sqrt[mn]{a}$; $\\sqrt[n]{a^m} = \\sqrt[nk]{a^{mk}}$.',
+        ],
+        remarks: [
+          'Từ định nghĩa căn bậc $n$, ta có $(\\sqrt[n]{a})^n = a$ (với mọi $a$ khi $n$ lẻ; với $a \\ge 0$ khi $n$ chẵn) và:\n$$\\sqrt[n]{a^n} = \\begin{cases} a & \\text{nếu } n \\text{ lẻ} \\\\ |a| & \\text{nếu } n \\text{ chẵn} \\end{cases}$$',
+        ],
+        notes: [
+          'Luỹ thừa với số mũ hữu tỉ $a^{\\frac{m}{n}}$ **chỉ định nghĩa cho cơ số $a > 0$** (ví dụ không viết $(-8)^{\\frac{1}{3}}$, mặc dù $\\sqrt[3]{-8} = -2$).',
+        ],
       },
       {
         title: '3. Luỹ thừa với số mũ thực',
-        points: [
-          '**Khái niệm**: Cho $a$ là số thực dương và $\\alpha$ là một số vô tỉ. Xét dãy số hữu tỉ $(r_n)$ mà $\\lim_{n \\to +\\infty} r_n = \\alpha$. Khi đó, dãy số $(a^{r_n})$ có giới hạn xác định và không phụ thuộc vào dãy số hữu tỉ $(r_n)$ đã chọn. Giới hạn đó gọi là luỹ thừa của $a$ với số mũ $\\alpha$, kí hiệu là $a^\\alpha$. Vậy $a^\\alpha = \\lim_{n \\to +\\infty} a^{r_n}$.',
-          '**Tính chất của phép tính luỹ thừa**: Cho $a, b$ là những số thực dương; $\\alpha, \\beta$ là những số thực tuỳ ý. Khi đó: $a^\\alpha \\cdot a^\\beta = a^{\\alpha + \\beta}$; $\\frac{a^\\alpha}{a^\\beta} = a^{\\alpha - \\beta}$; $(a^\\alpha)^\\beta = a^{\\alpha \\beta}$; $(ab)^\\alpha = a^\\alpha b^\\alpha$; $\\left(\\frac{a}{b}\\right)^\\alpha = \\frac{a^\\alpha}{b^\\alpha}$.',
-          '**So sánh các luỹ thừa**: Nếu $a > 1$ thì $a^\\alpha > a^\\beta \\iff \\alpha > \\beta$. Nếu $0 < a < 1$ thì $a^\\alpha > a^\\beta \\iff \\alpha < \\beta$.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa & Tính chất phép tính luỹ thừa số mũ thực (SGK)',
+            content:
+              'Cho $a > 0$ và $\\alpha$ là số vô tỉ. Nếu $(r_n)$ là dãy số hữu tỉ có $\\lim_{n \\to +\\infty} r_n = \\alpha$ thì $a^\\alpha = \\lim_{n \\to +\\infty} a^{r_n}$.\n**Tính chất** (với $a, b > 0; \\ \\alpha, \\beta \\in \\mathbb{R}$):\n$$a^\\alpha \\cdot a^\\beta = a^{\\alpha + \\beta}; \\quad \\frac{a^\\alpha}{a^\\beta} = a^{\\alpha - \\beta}; \\quad (a^\\alpha)^\\beta = a^{\\alpha\\beta}; \\quad (ab)^\\alpha = a^\\alpha b^\\alpha; \\quad \\left(\\frac{a}{b}\\right)^\\alpha = \\frac{a^\\alpha}{b^\\alpha}$$',
+          },
         ],
-        note: 'Công thức lãi kép: Nếu gửi số tiền gốc $P$ với lãi suất $r$ mỗi kì hạn thì sau $N$ kì hạn, số tiền cả gốc và lãi thu được là $A = P(1 + r)^N$. Nếu lãi suất năm là $r$ và ghép lãi $n$ kì mỗi năm thì sau $t$ năm ($N = nt$ kì), số tiền thu được là $A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$.',
+        points: [
+          '**So sánh hai luỹ thừa cùng cơ số:**\n• Nếu **$a > 1$** thì $a^\\alpha > a^\\beta \\iff \\alpha > \\beta$ (cùng chiều).\n• Nếu **$0 < a < 1$** thì $a^\\alpha > a^\\beta \\iff \\alpha < \\beta$ (ngược chiều).',
+        ],
+        remarks: [
+          'Khi số mũ không nguyên ($\\alpha \\in \\mathbb{R} \\setminus \\mathbb{Z}$), điều kiện xác định của biểu thức $[u(x)]^\\alpha$ là **$u(x) > 0$**.',
+        ],
+        notes: [
+          '**Công thức lãi kép thực tiễn (SGK):** Gửi số tiền gốc $P$ với lãi suất $r$ mỗi kì hạn thì sau $N$ kì hạn thu được $A = P(1 + r)^N$. Nếu lãi suất năm là $r$ và ghép lãi $n$ kì/năm thì sau $t$ năm thu được $A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$.',
+        ],
       },
     ],
     formulas: [
@@ -65,7 +90,7 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
       {
         name: 'Căn bậc $n$ của luỹ thừa bậc $n$',
         latex: '\\sqrt[n]{a^n} = \\begin{cases} a & \\text{nếu } n \\text{ lẻ} \\\\ |a| & \\text{nếu } n \\text{ chẵn} \\end{cases}',
-        description: 'Tính chất khai căn bậc $n$ chuẩn SGK trang 6.',
+        description: 'Tính chất khai căn bậc $n$ chuẩn SGK.',
       },
       {
         name: 'Luỹ thừa với số mũ hữu tỉ ($a > 0, m \\in \\mathbb{Z}, n \\in \\mathbb{N}^*$)',
@@ -79,8 +104,8 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
       },
       {
         name: 'Công thức lãi kép định kì',
-        latex: 'A = P(1 + r)^N \\qquad \\text{hoặc} \\qquad A = P\\left(1 + \\frac{r}{n}\\right)^N',
-        description: '$P$: số tiền gốc; $r$: lãi suất năm (hoặc kì); $n$: số kì tính lãi trong một năm; $N$: tổng số kì tính lãi.',
+        latex: 'A = P(1 + r)^N \\qquad \\text{hoặc} \\qquad A = P\\left(1 + \\frac{r}{n}\\right)^{nt}',
+        description: '$P$: số tiền gốc; $r$: lãi suất; $n$: số kì ghép lãi/năm; $t$: số năm; $N$: tổng số kì.',
       },
     ],
   },
@@ -94,43 +119,76 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
     pageNumber: 10,
     keyTerms: [
       'Lôgarit cơ số a',
+      'Quy tắc tính lôgarit',
+      'Đổi cơ số lôgarit',
       'Lôgarit thập phân',
       'Số e và lôgarit tự nhiên',
     ],
     objectives: [
-      'Nhận biết khái niệm lôgarit cơ số a của một số thực dương.',
-      'Giải thích các tính chất của phép tính lôgarit nhờ sử dụng định nghĩa hoặc các tính chất đã biết trước đó.',
-      'Sử dụng tính chất của phép tính lôgarit trong tính toán các biểu thức số và rút gọn các biểu thức chứa biến (tính viết và tính nhẩm, tính nhanh một cách hợp lí).',
-      'Tính giá trị (đúng hoặc gần đúng) của lôgarit bằng cách sử dụng máy tính cầm tay.',
-      'Giải quyết một số vấn đề có liên quan đến môn học khác hoặc thực tiễn gắn với phép tính lôgarit (ví dụ: bài toán liên quan đến độ pH trong Hoá học,...).',
+      'Nhận biết khái niệm lôgarit cơ số $a$ của một số thực dương.',
+      'Giải thích và vận dụng các tính chất của phép tính lôgarit trong tính toán, rút gọn biểu thức.',
+      'Tính giá trị lôgarit bằng máy tính cầm tay và giải quyết bài toán thực tiễn (độ $\\text{pH}$, độ to âm thanh, lãi kép liên tục,...).',
     ],
     theorySections: [
       {
         title: '1. Khái niệm lôgarit',
-        points: [
-          '**Định nghĩa**: Cho $a$ là một số thực dương khác $1$ và $M$ là một số thực dương. Số thực $\\alpha$ để $a^\\alpha = M$ được gọi là lôgarit cơ số $a$ của $M$ và kí hiệu là $\\log_a M$.',
-          'Như vậy: $\\alpha = \\log_a M \\iff a^\\alpha = M$ ($0 < a \\neq 1, M > 0$).',
-          '**Tính chất cơ bản**: Với $0 < a \\neq 1, M > 0$ và $\\alpha \\in \\mathbb{R}$ tuỳ ý, ta có: $\\log_a 1 = 0$; $\\log_a a = 1$; $a^{\\log_a M} = M$; $\\log_a a^\\alpha = \\alpha$.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa & Tính chất cơ bản của lôgarit (SGK)',
+            content:
+              'Cho $a > 0, a \\neq 1$ và $M > 0$. Số thực $\\alpha$ để $a^\\alpha = M$ gọi là **lôgarit cơ số $a$ của $M$**, kí hiệu $\\log_a M$:\n$$\\alpha = \\log_a M \\iff a^\\alpha = M$$\n**Bốn hằng đẳng thức cơ bản** ($0 < a \\neq 1, M > 0, \\alpha \\in \\mathbb{R}$):\n$$\\log_a 1 = 0; \\qquad \\log_a a = 1; \\qquad a^{\\log_a M} = M; \\qquad \\log_a a^\\alpha = \\alpha$$',
+          },
         ],
-        note: 'Không có lôgarit của số âm và số $0$. Cơ số của lôgarit phải dương và khác $1$.',
+        points: [
+          'Phép lấy lôgarit là phép toán ngược của phép nâng lên luỹ thừa.',
+        ],
+        notes: [
+          '**Chú ý SGK:** **Không có lôgarit của số âm và số $0$**. Biểu thức $\\log_a M$ chỉ xác định khi đồng thời thoả mãn **$0 < a \\neq 1$ và $M > 0$**.',
+        ],
       },
       {
-        title: '2. Tính chất của lôgarit (Quy tắc tính lôgarit và đổi cơ số)',
-        points: [
-          '**Quy tắc tính lôgarit**: Giả sử $a$ là số thực dương khác $1$, $M$ và $N$ là các số thực dương, $\\alpha$ là số thực tuỳ ý. Khi đó: $\\log_a(MN) = \\log_a M + \\log_a N$ (Lôgarit của một tích); $\\log_a\\left(\\frac{M}{N}\\right) = \\log_a M - \\log_a N$ (Lôgarit của một thương); $\\log_a M^\\alpha = \\alpha \\log_a M$ (Lôgarit của một luỹ thừa).',
-          '**Đổi cơ số của lôgarit**: Với mọi cơ số $a, b > 0$ khác $1$ và số thực dương $M$, ta luôn có: $\\log_a M = \\frac{\\log_b M}{\\log_b a}$.',
-          '**Hệ quả công thức đổi cơ số**: Với $0 < a \\neq 1, b > 0, c > 0$: Nếu $b \\neq 1$ thì $\\log_a b \\cdot \\log_b c = \\log_a c$, đặc biệt $\\log_a b = \\frac{1}{\\log_b a}$; nếu $\\alpha \\neq 0$ thì $\\log_{a^\\alpha} b = \\frac{1}{\\alpha}\\log_a b$.',
+        title: '2. Tính chất của lôgarit (Quy tắc tính & Đổi cơ số)',
+        boxedKnowledge: [
+          {
+            title: 'Quy tắc tính lôgarit (SGK)',
+            content:
+              'Với $0 < a \\neq 1$; $M, N > 0$ và $\\alpha \\in \\mathbb{R}$:\n• **Lôgarit của một tích:** $\\log_a(MN) = \\log_a M + \\log_a N$.\n• **Lôgarit của một thương:** $\\log_a\\left(\\frac{M}{N}\\right) = \\log_a M - \\log_a N$.\n• **Lôgarit của một luỹ thừa:** $\\log_a M^\\alpha = \\alpha \\log_a M$.',
+          },
+          {
+            title: 'Công thức đổi cơ số của lôgarit (SGK)',
+            content:
+              'Với $0 < a, b \\neq 1$ và $M > 0$:\n$$\\log_a M = \\frac{\\log_b M}{\\log_b a}$$',
+          },
         ],
-        note: 'Từ quy tắc lôgarit của một thương và $\\log_a 1 = 0$, với $N > 0$ ta có $\\log_a \\frac{1}{N} = -\\log_a N$. Với $n \\in \\mathbb{N}^*$, $\\log_a \\sqrt[n]{M} = \\frac{1}{n}\\log_a M$.',
+        points: [
+          '**Các hệ quả hay dùng** ($0 < a, b \\neq 1; c, M > 0; \\alpha \\neq 0$):\n• $\\log_a\\frac{1}{N} = -\\log_a N$; $\\quad \\log_a\\sqrt[n]{M} = \\frac{1}{n}\\log_a M$.\n• $\\log_a b \\cdot \\log_b c = \\log_a c$; $\\quad \\log_a b = \\frac{1}{\\log_b a}$; $\\quad \\log_{a^\\alpha} M = \\frac{1}{\\alpha}\\log_a M$.',
+        ],
+        remarks: [
+          'Khi đưa số mũ chẵn $2k$ ra ngoài dấu lôgarit của biểu thức chứa biến, cần giữ dấu giá trị tuyệt đối: $\\log_a(x^{2k}) = 2k\\log_a|x|$ ($x \\neq 0$).',
+        ],
+        notes: [
+          'Tránh sai lầm phổ biến: $\\log_a(M + N) \\neq \\log_a M + \\log_a N$ và $\\frac{\\log_a M}{\\log_a N} \\neq \\log_a(M - N)$!',
+        ],
       },
       {
         title: '3. Lôgarit thập phân và lôgarit tự nhiên',
-        points: [
-          '**Lôgarit thập phân**: Lôgarit cơ số $10$ của một số dương $M$ gọi là lôgarit thập phân của $M$ và kí hiệu là $\\log M$ hoặc $\\lg M$ (thường viết là $\\log M$).',
-          '**Số $e$ và lôgarit tự nhiên**: Dãy số $(u_n)$ với $u_n = \\left(1 + \\frac{1}{n}\\right)^n$ có giới hạn là một số vô tỉ, gọi là số $e$ và $e = 2{,}718281828...$. Lôgarit cơ số $e$ của một số dương $M$ gọi là lôgarit tự nhiên của $M$ và kí hiệu là $\\ln M$ ($\\ln M = \\log_e M$).',
-          '**Công thức lãi kép liên tục**: Nếu đầu tư số tiền vốn $P$ với lãi suất năm $r$ được tính lãi kép liên tục thì sau $t$ năm, số tiền nhận được là $A = P e^{rt}$.',
+        boxedKnowledge: [
+          {
+            title: 'Lôgarit thập phân, số $e$ và lôgarit tự nhiên (SGK)',
+            content:
+              '• **Lôgarit thập phân:** Là lôgarit cơ số $10$, kí hiệu $\\log M = \\log_{10} M$ (hoặc $\\lg M$).\n• **Số $e$:** Là giới hạn $e = \\lim_{n \\to +\\infty}\\left(1 + \\frac{1}{n}\\right)^n \\approx 2{,}718281828\\dots$\n• **Lôgarit tự nhiên:** Là lôgarit cơ số $e$, kí hiệu $\\ln M = \\log_e M$.',
+          },
         ],
-        note: 'Trong Hoá học, độ $\\text{pH}$ của dung dịch tính bởi $\\text{pH} = -\\log[\\text{H}^+]$, với $[\\text{H}^+]$ là nồng độ ion $\\text{H}^+$ tính bằng $\\text{mol/L}$.',
+        points: [
+          '**Công thức lãi kép liên tục:** Đầu tư số tiền vốn $P$ với lãi suất năm $r$ ghép lãi liên tục, sau $t$ năm số tiền thu được là $A = P e^{rt}$.',
+          '**Độ pH trong Hoá học:** $\\text{pH} = -\\log[\\text{H}^+]$, với $[\\text{H}^+]$ là nồng độ ion $\\text{H}^+$ ($\\text{mol/L}$).',
+        ],
+        remarks: [
+          'Nhờ công thức đổi cơ số, mọi lôgarit $\\log_a M$ đều có thể đổi về $\\log$ hoặc $\\ln$: $\\log_a M = \\frac{\\log M}{\\log a} = \\frac{\\ln M}{\\ln a}$.',
+        ],
+        notes: [
+          'Đặc biệt cần nhớ: $\\log 10 = 1, \\ \\log 10^k = k$ và $\\ln e = 1, \\ \\ln e^k = k$.',
+        ],
       },
     ],
     formulas: [
@@ -167,31 +225,78 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
     keyTerms: [
       'Hàm số mũ',
       'Hàm số lôgarit',
+      'Đồ thị hàm số mũ',
+      'Đồ thị hàm số lôgarit',
     ],
     objectives: [
-      'Nhận biết hàm số mũ và hàm số lôgarit. Nêu một số ví dụ thực tế về hàm số mũ, hàm số lôgarit.',
-      'Nhận dạng đồ thị của các hàm số mũ, hàm số lôgarit.',
-      'Giải thích các tính chất của hàm số mũ, hàm số lôgarit thông qua đồ thị của chúng.',
-      'Giải quyết một số vấn đề có liên quan đến môn học khác hoặc thực tiễn gắn với hàm số mũ và hàm số lôgarit (ví dụ: lãi suất, sự tăng trưởng,...).',
+      'Nhận biết hàm số mũ và hàm số lôgarit; nêu ví dụ thực tế.',
+      'Nhận dạng đồ thị của các hàm số mũ, hàm số lôgarit và giải thích tính chất thông qua đồ thị.',
+      'Giải quyết bài toán thực tiễn gắn với hàm số mũ và hàm số lôgarit.',
     ],
     theorySections: [
       {
         title: '1. Hàm số mũ',
-        points: [
-          '**Định nghĩa**: Cho số thực $a$ dương khác $1$ ($0 < a \\neq 1$). Hàm số $y = a^x$ được gọi là hàm số mũ cơ số $a$.',
-          '**Tập xác định và tập giá trị**: Hàm số mũ $y = a^x$ có tập xác định là $\\mathbb{R}$ và tập giá trị là $(0; +\\infty)$.',
-          '**Tính chất và đồ thị**: Hàm số liên tục trên $\\mathbb{R}$; đồng biến trên $\\mathbb{R}$ khi $a > 1$ và nghịch biến trên $\\mathbb{R}$ khi $0 < a < 1$. Đồ thị của hàm số đi qua hai điểm $(0; 1)$, $(1; a)$ và luôn nằm phía trên trục hoành ($y > 0$ với mọi $x \\in \\mathbb{R}$), nhận trục hoành $Ox$ làm tiệm cận ngang.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa & Tính chất hàm số mũ $y = a^x$ (SGK)',
+            content:
+              'Cho số thực $a$ dương khác $1$ ($0 < a \\neq 1$). Hàm số **$y = a^x$** gọi là **hàm số mũ cơ số $a$**.\n• **Tập xác định:** $D = \\mathbb{R}$; **Tập giá trị:** $(0; +\\infty)$.\n• **Tính liên tục:** Liên tục trên $\\mathbb{R}$.\n• **Sự biến thiên:** **Đồng biến** trên $\\mathbb{R}$ khi $a > 1$; **nghịch biến** trên $\\mathbb{R}$ khi $0 < a < 1$.\n• **Đồ thị:** Đi qua $(0; 1)$ và $(1; a)$, nằm hoàn toàn **phía trên trục hoành** ($y > 0$), nhận trục hoành $Ox$ làm đường tiệm cận ngang.',
+          },
         ],
-        note: 'Khi $a > 1$, $\\lim_{x \\to -\\infty} a^x = 0$ và $\\lim_{x \\to +\\infty} a^x = +\\infty$. Khi $0 < a < 1$, $\\lim_{x \\to -\\infty} a^x = +\\infty$ và $\\lim_{x \\to +\\infty} a^x = 0$.',
+        points: [
+          'Giới hạn đặc biệt: Khi $a > 1$: $\\lim_{x \\to -\\infty} a^x = 0, \\ \\lim_{x \\to +\\infty} a^x = +\\infty$. Khi $0 < a < 1$: $\\lim_{x \\to -\\infty} a^x = +\\infty, \\ \\lim_{x \\to +\\infty} a^x = 0$.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai20-h6-1-mu.png',
+            caption: 'Hình 6.1 (SGK Tập 2, tr. 17): Dạng đồ thị của hàm số mũ $y = a^x$ khi $a > 1$ và khi $0 < a < 1$.',
+          },
+        ],
+        remarks: [
+          'Để so sánh hai cơ số $a, b$ từ đồ thị của $y = a^x$ và $y = b^x$, hãy kẻ đường thẳng đứng **$x = 1$** cắt đồ thị tại tung độ bằng đúng cơ số ($y = a$ và $y = b$).',
+        ],
+        notes: [
+          'Cần phân biệt hàm số mũ $y = a^x$ (biến $x$ nằm trên **số mũ**) với hàm số luỹ thừa $y = x^\\alpha$ (biến $x$ nằm ở **cơ số**).',
+        ],
       },
       {
         title: '2. Hàm số lôgarit',
-        points: [
-          '**Định nghĩa**: Cho số thực $a$ dương khác $1$ ($0 < a \\neq 1$). Hàm số $y = \\log_a x$ được gọi là hàm số lôgarit cơ số $a$.',
-          '**Tập xác định và tập giá trị**: Hàm số lôgarit $y = \\log_a x$ có tập xác định là $(0; +\\infty)$ và tập giá trị là $\\mathbb{R}$.',
-          '**Tính chất và đồ thị**: Hàm số liên tục trên $(0; +\\infty)$; đồng biến trên $(0; +\\infty)$ khi $a > 1$ và nghịch biến trên $(0; +\\infty)$ khi $0 < a < 1$. Đồ thị đi qua hai điểm $(1; 0)$, $(a; 1)$ và luôn nằm bên phải trục tung ($x > 0$), nhận trục tung $Oy$ làm tiệm cận đứng.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa & Tính chất hàm số lôgarit $y = \\log_a x$ (SGK)',
+            content:
+              'Cho số thực $a$ dương khác $1$ ($0 < a \\neq 1$). Hàm số **$y = \\log_a x$** gọi là **hàm số lôgarit cơ số $a$**.\n• **Tập xác định:** $D = (0; +\\infty)$; **Tập giá trị:** $\\mathbb{R}$.\n• **Tính liên tục:** Liên tục trên $(0; +\\infty)$.\n• **Sự biến thiên:** **Đồng biến** trên $(0; +\\infty)$ khi $a > 1$; **nghịch biến** trên $(0; +\\infty)$ khi $0 < a < 1$.\n• **Đồ thị:** Đi qua $(1; 0)$ và $(a; 1)$, nằm hoàn toàn **bên phải trục tung** ($x > 0$), nhận trục tung $Oy$ làm đường tiệm cận đứng.',
+          },
         ],
-        note: 'Đồ thị của hai hàm số $y = a^x$ và $y = \\log_a x$ ($0 < a \\neq 1$) đối xứng với nhau qua đường phân giác của góc phần tư thứ nhất $y = x$.',
+        points: [
+          'Giới hạn đặc biệt: Khi $a > 1$: $\\lim_{x \\to 0^+} \\log_a x = -\\infty, \\ \\lim_{x \\to +\\infty} \\log_a x = +\\infty$. Khi $0 < a < 1$: $\\lim_{x \\to 0^+} \\log_a x = +\\infty, \\ \\lim_{x \\to +\\infty} \\log_a x = -\\infty$.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai20-h6-3-log.png',
+            caption: 'Hình 6.3 (SGK Tập 2, tr. 18): Dạng đồ thị của hàm số lôgarit $y = \\log_a x$ khi $a > 1$ và khi $0 < a < 1$.',
+          },
+        ],
+        tables: [
+          {
+            title: 'Bảng so sánh nhanh hàm số mũ và hàm số lôgarit ($0 < a \\neq 1$)',
+            headers: ['Đặc trưng', 'Hàm số mũ $y = a^x$', 'Hàm số lôgarit $y = \\log_a x$'],
+            rows: [
+              ['Tập xác định', '$\\mathbb{R}$', '$(0; +\\infty)$'],
+              ['Tập giá trị', '$(0; +\\infty)$', '$\\mathbb{R}$'],
+              ['Điểm đặc biệt', '$(0; 1)$ và $(1; a)$', '$(1; 0)$ và $(a; 1)$'],
+              ['Đơn điệu', '$a > 1$: Đồng biến; $0 < a < 1$: Nghịch biến', '$a > 1$: Đồng biến; $0 < a < 1$: Nghịch biến'],
+              ['Vị trí đồ thị', 'Nằm phía trên trục $Ox$', 'Nằm bên phải trục $Oy$'],
+            ],
+          },
+        ],
+        remarks: [
+          '**Tính đối xứng:** Đồ thị của hai hàm số $y = a^x$ và $y = \\log_a x$ (cùng cơ số $0 < a \\neq 1$) **đối xứng với nhau qua đường phân giác $y = x$** của góc phần tư thứ nhất.',
+          'Để so sánh hai cơ số $a, b$ từ đồ thị $y = \\log_a x$ và $y = \\log_b x$, hãy kẻ đường nằm ngang **$y = 1$** cắt đồ thị tại hoành độ bằng đúng cơ số ($x = a$ và $x = b$).',
+        ],
+        notes: [
+          'Hàm số $y = \\log_a u(x)$ xác định khi và chỉ khi **$u(x) > 0$** (và $u(x)$ có nghĩa).',
+        ],
       },
     ],
     formulas: [
@@ -228,45 +333,96 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
     ],
     objectives: [
       'Giải phương trình, bất phương trình mũ và lôgarit ở dạng đơn giản.',
-      'Giải quyết một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với phương trình, bất phương trình mũ và lôgarit (ví dụ: bài toán liên quan đến độ pH, độ rung chấn,...).',
+      'Giải quyết các bài toán thực tiễn gắn với phương trình, bất phương trình mũ và lôgarit (độ $\\text{pH}$, độ rung chấn, lãi suất,...).',
     ],
     theorySections: [
       {
         title: '1. Phương trình mũ',
-        points: [
-          '**Phương trình mũ cơ bản**: Có dạng $a^x = b$ (với $0 < a \\neq 1$).',
-          'Nếu $b > 0$ thì phương trình có nghiệm duy nhất $x = \\log_a b$. Nếu $b \\le 0$ thì phương trình vô nghiệm.',
-          '**Phương pháp đưa về cùng cơ số**: Với $0 < a \\neq 1$, ta có: $a^{u(x)} = a^{v(x)} \\iff u(x) = v(x)$.',
+        boxedKnowledge: [
+          {
+            title: 'Nghiệm phương trình mũ cơ bản $a^x = b$ (SGK)',
+            content:
+              'Cho $0 < a \\neq 1$:\n• Nếu **$b > 0$**: phương trình $a^x = b$ có **nghiệm duy nhất $x = \\log_a b$**.\n• Nếu **$b \\le 0$**: phương trình $a^x = b$ **vô nghiệm**.\n• **Đưa về cùng cơ số:** $a^{u(x)} = a^{v(x)} \\iff u(x) = v(x)$.',
+          },
         ],
-        note: 'Có thể lấy lôgarit cơ số $a$ hai vế của phương trình $a^{u(x)} = b^{v(x)}$ (với $0 < a, b \\neq 1$) để đưa về phương trình đại số.',
+        points: [
+          'Các phương pháp giải thường dùng: đưa về cùng cơ số, đặt ẩn phụ $t = a^x > 0$, hoặc lôgarit hoá hai vế ($a^{u(x)} = b^{v(x)} \\iff u(x) = v(x)\\log_a b$).',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai21-h6-5-ptmu.png',
+            caption: 'Hình 6.5 (SGK Tập 2, tr. 20): Minh hoạ bằng đồ thị nghiệm của phương trình mũ $a^x = b$.',
+          },
+        ],
+        notes: [
+          'Khi đặt ẩn phụ $t = a^x$ phải đặt ngay điều kiện **$t > 0$**.',
+        ],
       },
       {
         title: '2. Phương trình lôgarit',
-        points: [
-          '**Phương trình lôgarit cơ bản**: Có dạng $\\log_a x = b$ (với $0 < a \\neq 1$).',
-          'Với mọi số thực $b$, phương trình $\\log_a x = b$ luôn có nghiệm duy nhất $x = a^b$.',
-          '**Phương pháp đưa về cùng cơ số**: Với $0 < a \\neq 1$, ta có: $\\log_a u(x) = \\log_a v(x) \\iff \\begin{cases} u(x) = v(x) \\\\ u(x) > 0 \\text{ (hoặc } v(x) > 0\\text{)} \\end{cases}$.',
+        boxedKnowledge: [
+          {
+            title: 'Nghiệm phương trình lôgarit cơ bản $\\log_a x = b$ (SGK)',
+            content:
+              'Cho $0 < a \\neq 1$:\n• Với **mọi $b \\in \\mathbb{R}$**, phương trình $\\log_a x = b$ luôn có **nghiệm duy nhất $x = a^b$**.\n• **Đưa về cùng cơ số:**\n$$\\log_a u(x) = \\log_a v(x) \\iff \\begin{cases} u(x) = v(x) \\\\ u(x) > 0 \\text{ (hoặc } v(x) > 0\\text{)} \\end{cases}$$',
+          },
         ],
-        note: 'Khi giải phương trình lôgarit, luôn phải đặt điều kiện xác định để mọi biểu thức dưới dấu lôgarit đều dương, hoặc thử lại nghiệm sau khi biến đổi.',
+        points: [
+          'Các phương pháp giải: đưa về cùng cơ số, mũ hoá ($\\log_a u(x) = b \\iff u(x) = a^b$), hoặc đặt ẩn phụ $t = \\log_a x$ ($t \\in \\mathbb{R}$, không cần điều kiện dương cho $t$).',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai21-h6-6-ptlog.png',
+            caption: 'Hình 6.6 (SGK Tập 2, tr. 21): Minh hoạ bằng đồ thị nghiệm của phương trình lôgarit $\\log_a x = b$.',
+          },
+        ],
+        notes: [
+          '**Chú ý bắt buộc:** Khi giải phương trình lôgarit, luôn phải **đặt điều kiện xác định** để mọi biểu thức dưới dấu lôgarit đều dương, hoặc thử lại nghiệm vào phương trình ban đầu để loại nghiệm ngoại lai.',
+        ],
       },
       {
         title: '3. Bất phương trình mũ',
-        points: [
-          '**Bất phương trình mũ cơ bản**: Có dạng $a^x > b$ (hoặc $a^x \\ge b, a^x < b, a^x \\le b$) với $0 < a \\neq 1$.',
-          'Xét bất phương trình $a^x > b$: Nếu $b \\le 0$, tập nghiệm của bất phương trình là $\\mathbb{R}$ (vì $a^x > 0 \\ge b, \\forall x \\in \\mathbb{R}$). Nếu $b > 0$ thì bất phương trình tương đương với $a^x > a^{\\log_a b}$: Với $a > 1$, nghiệm là $x > \\log_a b$; với $0 < a < 1$, nghiệm là $x < \\log_a b$.',
-          '**Bất phương trình cùng cơ số**: Với $a > 1$: $a^{u(x)} > a^{v(x)} \\iff u(x) > v(x)$ (giữ nguyên chiều). Với $0 < a < 1$: $a^{u(x)} > a^{v(x)} \\iff u(x) < v(x)$ (đổi chiều).',
+        boxedKnowledge: [
+          {
+            title: 'Quy tắc giải bất phương trình mũ cơ bản $a^x > b$ (SGK)',
+            content:
+              'Cho $0 < a \\neq 1$:\n• Nếu $b \\le 0$: bất phương trình $a^x > b$ nghiệm đúng với mọi $x \\in \\mathbb{R}$ (còn $a^x < b$ vô nghiệm).\n• Nếu $b > 0$: $a^x > b \\iff \\begin{cases} x > \\log_a b & \\text{khi } a > 1 \\\\ x < \\log_a b & \\text{khi } 0 < a < 1 \\end{cases}$.\n• **Cùng cơ số:** $a^{u(x)} > a^{v(x)} \\iff \\begin{cases} u(x) > v(x) & \\text{khi } a > 1 \\text{ (giữ chiều)} \\\\ u(x) < v(x) & \\text{khi } 0 < a < 1 \\text{ (đổi chiều)} \\end{cases}$.',
+          },
         ],
-        note: 'Xét bất phương trình $a^x < b$: Nếu $b \\le 0$ thì bất phương trình vô nghiệm; nếu $b > 0$ thì với $a > 1$ nghiệm là $x < \\log_a b$, với $0 < a < 1$ nghiệm là $x > \\log_a b$.',
+        points: [
+          'Các bất phương trình $a^x \\ge b, a^x < b, a^x \\le b$ được giải hoàn toàn tương tự dựa vào tính đồng biến ($a > 1$) hoặc nghịch biến ($0 < a < 1$).',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai21-h6-7-bptmu.png',
+            caption: 'Hình 6.7 (SGK Tập 2, tr. 22): Minh hoạ bằng đồ thị bất phương trình mũ $2^x > 4$.',
+          },
+        ],
+        remarks: [
+          'Mẹo nhớ nhanh: **Cơ số lớn hơn $1$ $\\to$ GIỮ CHIỀU; cơ số giữa $0$ và $1$ $\\to$ ĐỔI CHIỀU**.',
+        ],
       },
       {
         title: '4. Bất phương trình lôgarit',
-        points: [
-          '**Bất phương trình lôgarit cơ bản**: Có dạng $\\log_a x > b$ (hoặc $\\log_a x \\ge b, \\log_a x < b, \\log_a x \\le b$) với $0 < a \\neq 1$.',
-          'Xét bất phương trình $\\log_a x > b$ (điều kiện $x > 0$): Với $a > 1$, nghiệm là $x > a^b$. Với $0 < a < 1$, nghiệm là $0 < x < a^b$.',
-          'Xét bất phương trình $\\log_a x < b$ (điều kiện $x > 0$): Với $a > 1$, nghiệm là $0 < x < a^b$. Với $0 < a < 1$, nghiệm là $x > a^b$.',
-          '**Bất phương trình lôgarit cùng cơ số**: Với $a > 1$: $\\log_a u(x) > \\log_a v(x) \\iff u(x) > v(x) > 0$. Với $0 < a < 1$: $\\log_a u(x) > \\log_a v(x) \\iff 0 < u(x) < v(x)$.',
+        boxedKnowledge: [
+          {
+            title: 'Quy tắc giải bất phương trình lôgarit cơ bản (SGK)',
+            content:
+              'Cho $0 < a \\neq 1$ (luôn có điều kiện $x > 0$):\n• Với $\\log_a x > b$: nếu $a > 1 \\iff x > a^b$; nếu $0 < a < 1 \\iff 0 < x < a^b$.\n• Với $\\log_a x < b$: nếu $a > 1 \\iff 0 < x < a^b$; nếu $0 < a < 1 \\iff x > a^b$.\n• **Cùng cơ số:**\n$$\\log_a u(x) > \\log_a v(x) \\iff \\begin{cases} u(x) > v(x) > 0 & \\text{khi } a > 1 \\\\ 0 < u(x) < v(x) & \\text{khi } 0 < a < 1 \\end{cases}$$',
+          },
         ],
-        note: 'Sai lầm thường gặp nhất khi giải bất phương trình lôgarit là quên điều kiện xác định $u(x) > 0, v(x) > 0$ (đặc biệt khi $0 < a < 1$ đổi chiều bất đẳng thức).',
+        points: [
+          'Trong biến đổi cùng cơ số, chỉ cần đặt điều kiện dương cho vế nhỏ hơn ($v(x) > 0$ khi $a > 1$; $u(x) > 0$ khi $0 < a < 1$) là vế lớn hơn tự động dương.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai21-h6-8-bptlog.png',
+            caption: 'Hình 6.8 (SGK Tập 2, tr. 23): Minh hoạ bằng đồ thị bất phương trình lôgarit $\\log_2 x > 2$.',
+          },
+        ],
+        notes: [
+          '**Sai lầm phổ biến nhất:** Quên chặn dưới $0 < x$ khi giải $\\log_a x < b$ ($a > 1$) hoặc $\\log_a x > b$ ($0 < a < 1$), dẫn đến viết thiếu điều kiện $x > 0$ trong tập nghiệm!',
+        ],
       },
     ],
     formulas: [
@@ -310,26 +466,58 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
     ],
     objectives: [
       'Nhận biết khái niệm góc giữa hai đường thẳng trong không gian.',
-      'Nhận biết hai đường thẳng vuông góc trong không gian.',
-      'Chứng minh hai đường thẳng vuông góc trong không gian trong một số trường hợp đơn giản.',
-      'Sử dụng kiến thức về hai đường thẳng vuông góc để mô tả một số hình ảnh trong thực tiễn.',
+      'Nhận biết và chứng minh hai đường thẳng vuông góc trong không gian trong những trường hợp đơn giản.',
+      'Sử dụng kiến thức về hai đường thẳng vuông góc để mô tả hình ảnh thực tiễn.',
     ],
     theorySections: [
       {
         title: '1. Góc giữa hai đường thẳng trong không gian',
-        points: [
-          '**Định nghĩa**: Góc giữa hai đường thẳng $a$ và $b$ trong không gian, kí hiệu $(a, b)$, là góc giữa hai đường thẳng $a\'$ và $b\'$ cùng đi qua một điểm và tương ứng song song (hoặc trùng) với $a$ và $b$.',
-          '**Nhận xét**: Để xác định góc giữa hai đường thẳng $a$ và $b$, ta có thể lấy một điểm $O$ nằm trên một trong hai đường thẳng đó và vẽ đường thẳng song song với đường thẳng còn lại. Góc giữa hai đường thẳng luôn thoả mãn: $0^\\circ \\le (a, b) \\le 90^\\circ$.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa góc giữa hai đường thẳng (SGK)',
+            content:
+              'Góc giữa hai đường thẳng $a$ và $b$ trong không gian, kí hiệu $(a, b)$, là góc giữa hai đường thẳng $a\'$ và $b\'$ cùng đi qua một điểm $O$ và tương ứng song song (hoặc trùng) với $a$ và $b$.\n$$0^\\circ \\le (a, b) \\le 90^\\circ$$',
+          },
         ],
-        note: 'Nếu hai đường thẳng song song hoặc trùng nhau thì góc giữa chúng bằng $0^\\circ$. Góc giữa hai đường thẳng không phụ thuộc vào vị trí điểm $O$ được chọn.',
+        points: [
+          'Để xác định góc giữa hai đường thẳng $a$ và $b$, ta thường chọn điểm $O$ nằm ngay trên một trong hai đường thẳng (chẳng hạn $O \\in a$) rồi kẻ qua $O$ đường thẳng $b\' \\parallel b$; khi đó $(a, b) = (a, b\')$.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai22-h7-2.png',
+            caption: 'Hình 7.2 (SGK Tập 2, tr. 28): Góc $(m, n)$ giữa hai đường thẳng chéo nhau trong không gian.',
+          },
+        ],
+        remarks: [
+          'Góc giữa hai đường thẳng **không phụ thuộc** vào vị trí điểm $O$ được chọn.',
+          'Nếu $a \\parallel b$ hoặc $a \\equiv b$ thì $(a, b) = 0^\\circ$.',
+        ],
+        notes: [
+          'Nếu trong tam giác tính được góc $\\widehat{AOB} = \\alpha > 90^\\circ$ (góc tù) thì góc giữa hai đường thẳng $OA$ và $OB$ là góc nhọn bù với nó: $(OA, OB) = 180^\\circ - \\alpha$.',
+        ],
       },
       {
         title: '2. Hai đường thẳng vuông góc trong không gian',
-        points: [
-          '**Định nghĩa**: Hai đường thẳng $a$ và $b$ được gọi là vuông góc với nhau trong không gian, kí hiệu $a \\perp b$, nếu góc giữa chúng bằng $90^\\circ$, tức là $(a, b) = 90^\\circ$.',
-          '**Tính chất**: Nếu một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó vuông góc với đường thẳng còn lại: $\\begin{cases} a \\parallel b \\\\ c \\perp a \\end{cases} \\Rightarrow c \\perp b$.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa & Tính chất hai đường thẳng vuông góc (SGK)',
+            content:
+              '• **Định nghĩa:** Hai đường thẳng $a$ và $b$ gọi là **vuông góc** với nhau trong không gian, kí hiệu $a \\perp b$, nếu góc giữa chúng bằng $90^\\circ$ ($(a, b) = 90^\\circ$).\n• **Tính chất:** Nếu một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó vuông góc với đường thẳng còn lại:\n$$\\begin{cases} a \\parallel b \\\\ c \\perp a \\end{cases} \\implies c \\perp b$$',
+          },
         ],
-        note: 'Hai đường thẳng vuông góc trong không gian có thể cắt nhau hoặc chéo nhau (không nhất thiết phải đồng phẳng).',
+        points: [
+          'Để chứng minh hai đường thẳng chéo nhau $a$ và $b$ vuông góc, có thể tìm đường thẳng $a\' \\parallel a$ cắt $b$ sao cho $a\' \\perp b$ (hoặc dùng định lí côsin/Pitago đảo trong tam giác).',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai22-h7-6.png',
+            caption: 'Hình 7.6 (SGK Tập 2, tr. 29): Minh hoạ hai đường thẳng vuông góc (chéo nhau) trong hình hộp $ABCD.A^\\prime B^\\prime C^\\prime D^\\prime$.',
+          },
+        ],
+        notes: [
+          'Hai đường thẳng vuông góc trong không gian có thể **cắt nhau** hoặc **chéo nhau** (khác với hình học phẳng là bắt buộc cắt nhau).',
+          'Trong không gian, hai đường thẳng phân biệt cùng vuông góc với đường thẳng thứ ba **KHÔNG nhất thiết song song** với nhau (chúng có thể cắt nhau hoặc chéo nhau).',
+        ],
       },
     ],
     formulas: [
@@ -372,49 +560,111 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
     keyTerms: [
       'Đường thẳng vuông góc với mặt phẳng',
       'Mặt phẳng trung trực của đoạn thẳng',
-      'Tính chất liên hệ giữa quan hệ song song và quan hệ vuông góc',
+      'Liên hệ giữa quan hệ song song và vuông góc',
     ],
     objectives: [
-      'Nhận biết đường thẳng vuông góc với mặt phẳng.',
-      'Xác định điều kiện để đường thẳng vuông góc với mặt phẳng.',
+      'Nhận biết đường thẳng vuông góc với mặt phẳng và điều kiện nhận biết.',
       'Giải thích mối liên hệ giữa tính song song và tính vuông góc của đường thẳng và mặt phẳng.',
-      'Vận dụng kiến thức về đường thẳng vuông góc với mặt phẳng để mô tả một số hình ảnh trong thực tiễn.',
+      'Vận dụng kiến thức về đường thẳng vuông góc với mặt phẳng vào hình học không gian và thực tiễn.',
     ],
     theorySections: [
       {
         title: '1. Định nghĩa đường thẳng vuông góc với mặt phẳng',
-        points: [
-          '**Định nghĩa**: Đường thẳng $d$ được gọi là vuông góc với mặt phẳng $(P)$, kí hiệu $d \\perp (P)$ hoặc $(P) \\perp d$, nếu $d$ vuông góc với mọi đường thẳng $a$ nằm trong mặt phẳng $(P)$.',
-          'Như vậy: $d \\perp (P) \\iff d \\perp a, \\ \\forall a \\subset (P)$.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa $d \\perp (P)$ (SGK)',
+            content:
+              'Đường thẳng $d$ được gọi là **vuông góc với mặt phẳng $(P)$**, kí hiệu $d \\perp (P)$ hoặc $(P) \\perp d$, nếu $d$ vuông góc với **mọi đường thẳng $a$ nằm trong mặt phẳng $(P)$**:\n$$d \\perp (P) \\iff d \\perp a, \\ \\forall a \\subset (P)$$',
+          },
         ],
-        note: 'Để chứng minh hai đường thẳng $d$ và $a$ vuông góc trong không gian, ta thường chứng minh $d$ vuông góc với một mặt phẳng $(P)$ chứa $a$.',
+        points: [
+          'Đây là công cụ mạnh nhất để chứng minh hai đường thẳng $d$ và $a$ vuông góc trong không gian: chỉ cần chứng minh $d \\perp (P)$ với mặt phẳng $(P)$ chứa $a$.',
+        ],
+        notes: [
+          'Nếu $d \\perp (P)$ thì $d$ cắt $(P)$ tại đúng một điểm duy nhất (gọi là **chân đường vuông góc**).',
+        ],
       },
       {
         title: '2. Điều kiện để đường thẳng vuông góc với mặt phẳng',
-        points: [
-          '**Định lí**: Nếu một đường thẳng vuông góc với hai đường thẳng cắt nhau thuộc cùng một mặt phẳng thì nó vuông góc với mặt phẳng đó.',
-          'Tức là: Nếu $a \\subset (P), b \\subset (P), a \\cap b = \\{I\\}$ và $d \\perp a, d \\perp b$ thì $d \\perp (P)$.',
-          '**Hệ quả**: Nếu một đường thẳng vuông góc với hai cạnh của một tam giác thì nó cũng vuông góc với cạnh thứ ba của tam giác đó.',
+        boxedKnowledge: [
+          {
+            title: 'Định lí điều kiện nhận biết $d \\perp (P)$ (SGK)',
+            content:
+              'Nếu một đường thẳng vuông góc với **hai đường thẳng cắt nhau** cùng thuộc một mặt phẳng thì nó vuông góc với mặt phẳng đó:\n$$\\begin{cases} a, b \\subset (P), \\ a \\cap b = \\{I\\} \\\\ d \\perp a, \\ d \\perp b \\end{cases} \\implies d \\perp (P)$$',
+          },
         ],
-        note: 'Hai đường thẳng $a, b$ trong mặt phẳng $(P)$ bắt buộc phải cắt nhau.',
+        points: [
+          '**Hệ quả:** Nếu một đường thẳng vuông góc với hai cạnh của một tam giác thì nó cũng vuông góc với cạnh thứ ba của tam giác đó.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai23-h7-12.png',
+            caption: 'Hình 7.12 (SGK Tập 2, tr. 32): Đường thẳng vuông góc với hai đường thẳng cắt nhau $a, b$ trong $(P)$ thì vuông góc với $(P)$.',
+          },
+        ],
+        notes: [
+          'Khi trình bày chứng minh $d \\perp (P)$ theo định lí trên, **bắt buộc phải nêu đủ 3 ý**: (1) $d \\perp a$ và $d \\perp b$; (2) $a, b \\subset (P)$; (3) **$a$ và $b$ cắt nhau** (nếu $a \\parallel b$ thì không thể kết luận $d \\perp (P)$).',
+        ],
       },
       {
-        title: '3. Tính chất và mặt phẳng trung trực',
-        points: [
-          '**Tính chất 1**: Có duy nhất một mặt phẳng đi qua một điểm cho trước và vuông góc với một đường thẳng cho trước.',
-          '**Mặt phẳng trung trực của đoạn thẳng**: Mặt phẳng đi qua trung điểm $I$ của đoạn thẳng $AB$ và vuông góc với đường thẳng $AB$ được gọi là mặt phẳng trung trực của đoạn thẳng $AB$. Mặt phẳng trung trực của đoạn thẳng $AB$ là tập hợp tất cả các điểm cách đều hai đầu mút $A$ và $B$ ($MA = MB$).',
-          '**Tính chất 2**: Có duy nhất một đường thẳng đi qua một điểm cho trước và vuông góc với một mặt phẳng cho trước.',
+        title: '3. Tính chất và mặt phẳng trung trực của đoạn thẳng',
+        boxedKnowledge: [
+          {
+            title: 'Tính chất tồn tại duy nhất & Mặt phẳng trung trực (SGK)',
+            content:
+              '• **Tính chất 1:** Có **duy nhất một mặt phẳng** đi qua một điểm cho trước và vuông góc với một đường thẳng cho trước.\n• **Tính chất 2:** Có **duy nhất một đường thẳng** đi qua một điểm cho trước và vuông góc với một mặt phẳng cho trước.\n• **Mặt phẳng trung trực của đoạn thẳng $AB$:** Là mặt phẳng đi qua trung điểm $I$ của $AB$ và vuông góc với $AB$. Đó là tập hợp tất cả các điểm $M$ trong không gian cách đều hai đầu mút $A$ và $B$ ($MA = MB$).',
+          },
         ],
-        note: 'Giao điểm của đường thẳng $d$ vuông góc với $(P)$ và mặt phẳng $(P)$ gọi là chân đường vuông góc.',
+        points: [
+          'Mọi đường trung trực của đoạn $AB$ trong các mặt phẳng chứa $AB$ đều nằm trong mặt phẳng trung trực của $AB$.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai23-h7-16.png',
+            caption: 'Hình 7.16 (SGK Tập 2, tr. 33): Có duy nhất một mặt phẳng đi qua điểm cho trước và vuông góc với đường thẳng cho trước.',
+          },
+          {
+            src: '/sgk-figures/bai23-h7-18.png',
+            caption: 'Hình 7.18 (SGK Tập 2, tr. 33): Mặt phẳng trung trực $(\\alpha)$ của đoạn thẳng $AB$ đi qua trung điểm $I$ và vuông góc với $AB$.',
+          },
+        ],
+        remarks: [
+          'Nếu hình chóp $S.ABC$ có $SA = SB = SC$ và $H$ là hình chiếu của $S$ trên $(ABC)$ thì $HA = HB = HC$, tức $H$ là tâm đường tròn ngoại tiếp $\\triangle ABC$.',
+        ],
       },
       {
-        title: '4. Liên hệ giữa quan hệ song song và quan hệ vuông góc của đường thẳng và mặt phẳng',
-        points: [
-          '**Tính chất 3**: (a) Nếu đường thẳng $a$ vuông góc với mặt phẳng $(P)$ thì các đường thẳng song song với $a$ cũng vuông góc với $(P)$. (b) Hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì song song với nhau.',
-          '**Tính chất 4**: (a) Nếu đường thẳng $d$ vuông góc với mặt phẳng $(P)$ thì $d$ cũng vuông góc với các mặt phẳng song song với $(P)$. (b) Hai mặt phẳng phân biệt cùng vuông góc với một đường thẳng thì song song với nhau.',
-          '**Tính chất 5**: (a) Nếu đường thẳng $a$ song song với mặt phẳng $(P)$ thì các đường thẳng vuông góc với $(P)$ đều vuông góc với $a$. (b) Nếu đường thẳng $a$ và mặt phẳng $(P)$ (không chứa $a$) cùng vuông góc với một đường thẳng $d$ thì chúng song song với nhau.',
+        title: '4. Liên hệ giữa quan hệ song song và quan hệ vuông góc',
+        boxedKnowledge: [
+          {
+            title: 'Ba tính chất liên hệ Song song – Vuông góc (SGK)',
+            content:
+              '• **Tính chất 3:** (a) Nếu $a \\perp (P)$ và $b \\parallel a$ thì $b \\perp (P)$. (b) Hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì **song song** với nhau.\n• **Tính chất 4:** (a) Nếu $d \\perp (P)$ và $(Q) \\parallel (P)$ thì $d \\perp (Q)$. (b) Hai mặt phẳng phân biệt cùng vuông góc với một đường thẳng thì **song song** với nhau.\n• **Tính chất 5:** (a) Nếu $a \\parallel (P)$ và $d \\perp (P)$ thì $d \\perp a$. (b) Nếu $a \\not\\subset (P)$ và $a \\perp d, \\ (P) \\perp d$ thì $a \\parallel (P)$.',
+          },
         ],
-        note: 'Các tính chất này cho phép chuyển đổi linh hoạt giữa bài toán chứng minh song song và bài toán chứng minh vuông góc.',
+        points: [
+          'Nhóm tính chất này kết nối trực tiếp hai Chương IV (Song song) và Chương VII (Vuông góc).',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai23-h7-20.png',
+            caption: 'Hình 7.20 (SGK Tập 2, tr. 34): Đường thẳng $a \\perp (P)$ và $b \\parallel a$ thì $b \\perp (P)$.',
+          },
+          {
+            src: '/sgk-figures/bai23-h7-21.png',
+            caption: 'Hình 7.21 (SGK Tập 2, tr. 34): Hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì song song với nhau.',
+          },
+          {
+            src: '/sgk-figures/bai23-h7-23.png',
+            caption: 'Hình 7.23 (SGK Tập 2, tr. 35): Đường thẳng vuông góc với một trong hai mặt phẳng song song thì vuông góc với mặt phẳng kia.',
+          },
+          {
+            src: '/sgk-figures/bai23-h7-24.png',
+            caption: 'Hình 7.24 (SGK Tập 2, tr. 35): Hai mặt phẳng phân biệt cùng vuông góc với một đường thẳng thì song song với nhau.',
+          },
+        ],
+        notes: [
+          'Ở Tính chất 5(b), **không được quên điều kiện $a \\not\\subset (P)$** (nếu $a \\subset (P)$ thì $a$ nằm trong $(P)$ chứ không song song với $(P)$).',
+        ],
       },
     ],
     formulas: [
@@ -458,30 +708,69 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
       'Góc giữa đường thẳng và mặt phẳng',
     ],
     objectives: [
-      'Nhận biết khái niệm phép chiếu vuông góc.',
-      'Xác định được hình chiếu vuông góc của một điểm, một đường thẳng, một tam giác.',
-      'Nhận biết công thức tính diện tích hình chiếu của một tam giác (định lí ba đường vuông góc).',
-      'Xác định và tính được góc giữa đường thẳng và mặt phẳng trong những trường hợp đơn giản (ví dụ: đã biết hình chiếu vuông góc của đường thẳng lên mặt phẳng).',
-      'Vận dụng được kiến thức về góc giữa đường thẳng và mặt phẳng để mô tả một số hình ảnh trong thực tiễn.',
+      'Nhận biết khái niệm phép chiếu vuông góc; xác định hình chiếu vuông góc của điểm, đường thẳng, tam giác.',
+      'Hiểu và vận dụng Định lí ba đường vuông góc.',
+      'Xác định và tính góc giữa đường thẳng và mặt phẳng trong những trường hợp đơn giản.',
     ],
     theorySections: [
       {
-        title: '1. Phép chiếu vuông góc',
-        points: [
-          '**Định nghĩa**: Phép chiếu song song lên mặt phẳng $(P)$ theo phương $l$ vuông góc với $(P)$ được gọi là phép chiếu vuông góc lên mặt phẳng $(P)$.',
-          'Ảnh $H\'$ của hình $H$ qua phép chiếu vuông góc lên mặt phẳng $(P)$ được gọi là hình chiếu vuông góc (hay hình chiếu) của hình $H$ trên mặt phẳng $(P)$.',
-          '**Định lí ba đường vuông góc**: Cho đường thẳng $a$ và mặt phẳng $(P)$ không vuông góc với nhau. Khi đó, một đường thẳng $b$ nằm trong mặt phẳng $(P)$ vuông góc với đường thẳng $a$ khi và chỉ khi $b$ vuông góc với hình chiếu vuông góc $a\'$ của $a$ trên $(P)$.',
+        title: '1. Phép chiếu vuông góc & Định lí ba đường vuông góc',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa phép chiếu vuông góc (SGK)',
+            content:
+              'Phép chiếu song song lên mặt phẳng $(P)$ theo phương $l$ **vuông góc với $(P)$** được gọi là **phép chiếu vuông góc** lên mặt phẳng $(P)$. Ảnh $\\mathcal{H}\'$ của hình $\\mathcal{H}$ gọi là **hình chiếu vuông góc** (hay hình chiếu) của $\\mathcal{H}$ trên $(P)$.',
+          },
+          {
+            title: 'Định lí ba đường vuông góc (SGK)',
+            content:
+              'Cho đường thẳng $a$ và mặt phẳng $(P)$ không vuông góc với nhau; $a\'$ là hình chiếu vuông góc của $a$ trên $(P)$. Khi đó, với mọi đường thẳng $b \\subset (P)$:\n$$b \\perp a \\iff b \\perp a\'$$',
+          },
         ],
-        note: 'Phép chiếu vuông góc là trường hợp đặc biệt của phép chiếu song song nên có đầy đủ các tính chất của phép chiếu song song.',
+        points: [
+          'Phép chiếu vuông góc là trường hợp đặc biệt của phép chiếu song song nên có **đầy đủ mọi tính chất** của phép chiếu song song.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai24-h7-34.png',
+            caption: 'Hình 7.34 (SGK Tập 2, tr. 39): Minh hoạ Định lí ba đường vuông góc ($b \\perp a \\Leftrightarrow b \\perp a^\\prime$).',
+          },
+        ],
+        remarks: [
+          'Định lí ba đường vuông góc cực kì tiện lợi để chứng minh đường thẳng nằm trong đáy vuông góc với cạnh bên (thay vì chứng minh trực tiếp, chỉ cần chứng minh vuông góc với hình chiếu của cạnh bên trên đáy).',
+        ],
+        notes: [
+          'Nếu tam giác $ABC$ nằm trong mặt phẳng $(Q)$ có hình chiếu vuông góc trên $(P)$ là $\\triangle A\'B\'C\'$ và $\\varphi = ((P), (Q))$ thì $S_{\\triangle A\'B\'C\'} = S_{\\triangle ABC} \\cdot \\cos\\varphi$.',
+        ],
       },
       {
         title: '2. Góc giữa đường thẳng và mặt phẳng',
-        points: [
-          '**Định nghĩa**: Nếu đường thẳng $a$ vuông góc với mặt phẳng $(P)$ thì ta nói rằng góc giữa đường thẳng $a$ và mặt phẳng $(P)$ bằng $90^\\circ$. Nếu đường thẳng $a$ không vuông góc với mặt phẳng $(P)$ thì góc giữa $a$ và hình chiếu $a\'$ của nó trên $(P)$ được gọi là góc giữa đường thẳng $a$ và mặt phẳng $(P)$.',
-          '**Nhận xét**: Góc $\\varphi$ giữa đường thẳng $a$ và mặt phẳng $(P)$ luôn thoả mãn $0^\\circ \\le \\varphi \\le 90^\\circ$. Nếu $a \\subset (P)$ hoặc $a \\parallel (P)$ thì góc giữa $a$ và $(P)$ bằng $0^\\circ$.',
-          '**Cách xác định góc giữa đường thẳng $a$ và mặt phẳng $(P)$** (khi $a$ cắt $(P)$ tại $O$ và không vuông góc với $(P)$): Bước 1: Tìm giao điểm $O = a \\cap (P)$. Bước 2: Lấy điểm $A \\in a$ ($A \\neq O$) và tìm hình chiếu vuông góc $H$ của $A$ trên $(P)$ (tức là $AH \\perp (P)$ tại $H$). Bước 3: Khi đó $OH$ là hình chiếu của $OA$ trên $(P)$ và góc giữa $a$ với $(P)$ chính là góc nhọn $\\widehat{AOH}$ trong tam giác vuông $AHO$ tại $H$.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa góc giữa đường thẳng và mặt phẳng (SGK)',
+            content:
+              '• Nếu đường thẳng $a \\perp (P)$ thì góc giữa $a$ và $(P)$ bằng **$90^\\circ$**.\n• Nếu đường thẳng $a$ không vuông góc với $(P)$ thì góc giữa $a$ và **hình chiếu vuông góc $a\'$ của nó trên $(P)$** gọi là góc giữa đường thẳng $a$ và mặt phẳng $(P)$.\n$$0^\\circ \\le (a, (P)) \\le 90^\\circ$$',
+          },
         ],
-        note: 'Nếu tam giác $ABC$ nằm trong mặt phẳng $(Q)$ có hình chiếu vuông góc trên $(P)$ là $\\triangle A\'B\'C\'$ và $\\varphi = ((P), (Q))$ thì $S_{\\triangle A\'B\'C\'} = S_{\\triangle ABC} \\cdot \\cos \\varphi$.',
+        points: [
+          '**Quy trình 3 bước xác định góc giữa $a$ và $(P)$** (khi $a$ cắt $(P)$ tại $O$ và $a \\not\\perp (P)$):\n• *Bước 1:* Tìm giao điểm $O = a \\cap (P)$.\n• *Bước 2:* Chọn điểm $A \\in a$ ($A \\neq O$), hạ đường vuông góc $AH \\perp (P)$ tại $H$.\n• *Bước 3:* Khi đó $OH$ là hình chiếu của $OA$ trên $(P)$ và $(a, (P)) = \\widehat{AOH}$ (góc nhọn trong $\\triangle AHO$ vuông tại $H$, tính bằng $\\sin\\widehat{AOH} = \\frac{AH}{AO}$ hoặc $\\tan\\widehat{AOH} = \\frac{AH}{OH}$).',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai24-h7-38.png',
+            caption: 'Hình 7.38 (SGK Tập 2, tr. 41): Phép chiếu vuông góc của đường thẳng lên mặt phẳng trong các trường hợp vị trí tương đối.',
+          },
+          {
+            src: '/sgk-figures/bai24-h7-39.png',
+            caption: 'Hình 7.39 (SGK Tập 2, tr. 41): Góc giữa đường thẳng $AO$ và mặt phẳng $(P)$ bằng $\\widehat{AOH}$ ($H$ là hình chiếu của $A$ trên $(P)$).',
+          },
+        ],
+        remarks: [
+          'Nếu $a \\subset (P)$ hoặc $a \\parallel (P)$ thì góc giữa $a$ và $(P)$ bằng **$0^\\circ$**.',
+        ],
+        notes: [
+          'Góc giữa đường thẳng $a$ và mặt phẳng $(P)$ chính là **góc nhỏ nhất** trong các góc tạo bởi $a$ và một đường thẳng bất kì nằm trong $(P)$.',
+        ],
       },
     ],
     formulas: [
@@ -528,60 +817,135 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
       'Góc giữa hai mặt phẳng',
       'Hai mặt phẳng vuông góc',
       'Góc nhị diện, góc phẳng nhị diện',
-      'Hình lăng trụ đứng, lăng trụ đều, hình hộp đứng, hình hộp chữ nhật, hình lập phương',
+      'Hình lăng trụ đứng, lăng trụ đều, hình hộp chữ nhật, hình lập phương',
       'Hình chóp đều, hình chóp cụt đều',
     ],
     objectives: [
-      'Nhận biết hai mặt phẳng vuông góc trong không gian.',
-      'Xác định điều kiện để hai mặt phẳng vuông góc.',
-      'Giải thích tính chất cơ bản về hai mặt phẳng vuông góc.',
-      'Nhận biết góc phẳng của góc nhị diện; tính góc phẳng nhị diện trong một số trường hợp đơn giản.',
-      'Nhận biết và giải thích tính chất cơ bản của hình lăng trụ đứng, lăng trụ đều, hình hộp đứng, hình hộp chữ nhật, hình lập phương, hình chóp đều, hình chóp cụt đều.',
-      'Vận dụng kiến thức về hai mặt phẳng vuông góc để mô tả một số hình ảnh trong thực tiễn.',
+      'Nhận biết hai mặt phẳng vuông góc, điều kiện và các tính chất cơ bản.',
+      'Nhận biết góc nhị diện và tính góc phẳng nhị diện trong những trường hợp đơn giản.',
+      'Nhận biết tính chất của hình lăng trụ đứng, lăng trụ đều, hình hộp đứng, hình hộp chữ nhật, hình lập phương, hình chóp đều, hình chóp cụt đều.',
     ],
     theorySections: [
       {
         title: '1. Góc giữa hai mặt phẳng và hai mặt phẳng vuông góc',
-        points: [
-          '**Định nghĩa góc giữa hai mặt phẳng**: Góc giữa hai mặt phẳng $(P)$ và $(Q)$, kí hiệu $((P), (Q))$, là góc giữa hai đường thẳng $a$ và $b$ lần lượt vuông góc với $(P)$ và $(Q)$. Ta luôn có $0^\\circ \\le ((P), (Q)) \\le 90^\\circ$.',
-          'Cách xác định góc giữa hai mặt phẳng cắt nhau theo giao tuyến $c$: Tìm hai đường thẳng $a \\subset (P)$ và $b \\subset (Q)$ cùng vuông góc với giao tuyến $c$ tại một điểm $I \\in c$. Khi đó $((P), (Q)) = (a, b)$.',
-          '**Định nghĩa hai mặt phẳng vuông góc**: Hai mặt phẳng $(P)$ và $(Q)$ được gọi là vuông góc với nhau, kí hiệu $(P) \\perp (Q)$, nếu góc giữa chúng bằng $90^\\circ$.',
-          '**Điều kiện để hai mặt phẳng vuông góc (Định lí)**: Hai mặt phẳng vuông góc với nhau nếu mặt phẳng này chứa một đường thẳng vuông góc với mặt phẳng kia: $\\begin{cases} a \\subset (P) \\\\ a \\perp (Q) \\end{cases} \\Rightarrow (P) \\perp (Q)$.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa góc giữa 2 mặt phẳng & Điều kiện $(P) \\perp (Q)$ (SGK)',
+            content:
+              '• **Góc giữa hai mặt phẳng** $(P)$ và $(Q)$, kí hiệu $((P), (Q))$, là góc giữa hai đường thẳng $a, b$ lần lượt vuông góc với $(P), (Q)$. Luôn có **$0^\\circ \\le ((P), (Q)) \\le 90^\\circ$**.\n• **Hai mặt phẳng vuông góc:** $(P) \\perp (Q) \\iff ((P), (Q)) = 90^\\circ$.\n• **Định lí (Điều kiện nhận biết):** Hai mặt phẳng vuông góc với nhau nếu mặt phẳng này chứa một đường thẳng vuông góc với mặt phẳng kia:\n$$\\begin{cases} a \\subset (P) \\\\ a \\perp (Q) \\end{cases} \\implies (P) \\perp (Q)$$',
+          },
         ],
-        note: 'Nếu hai mặt phẳng song song hoặc trùng nhau thì góc giữa chúng bằng $0^\\circ$.',
+        points: [
+          'Cách xác định góc giữa hai mặt phẳng cắt nhau theo giao tuyến $c$: dựng $a \\subset (P), b \\subset (Q)$ cùng vuông góc với giao tuyến $c$ tại $I \\in c$; khi đó $((P), (Q)) = (a, b)$.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai25-h7-44.png',
+            caption: 'Hình 7.44 (SGK Tập 2, tr. 44): Góc giữa hai mặt phẳng $(P)$ và $(Q)$ bằng góc giữa hai đường thẳng lần lượt vuông góc với $(P)$ và $(Q)$.',
+          },
+          {
+            src: '/sgk-figures/bai25-h7-46.png',
+            caption: 'Hình 7.46 (SGK Tập 2, tr. 45): Xác định góc giữa hai mặt phẳng cắt nhau theo giao tuyến $\\Delta$ qua hai đường thẳng $m, n \\perp \\Delta$.',
+          },
+          {
+            src: '/sgk-figures/bai25-h7-47.png',
+            caption: 'Hình 7.47 (SGK Tập 2, tr. 45): Điều kiện hai mặt phẳng vuông góc: $(Q)$ chứa $a \\perp (P)$ thì $(Q) \\perp (P)$.',
+          },
+        ],
+        remarks: [
+          'Nếu $(P) \\parallel (Q)$ hoặc $(P) \\equiv (Q)$ thì $((P), (Q)) = 0^\\circ$.',
+        ],
       },
       {
         title: '2. Tính chất của hai mặt phẳng vuông góc',
-        points: [
-          '**Tính chất 1**: Với hai mặt phẳng vuông góc với nhau, bất kì đường thẳng nào nằm trong mặt phẳng này mà vuông góc với giao tuyến thì cũng vuông góc với mặt phẳng kia: $\\begin{cases} (P) \\perp (Q), \\ (P) \\cap (Q) = c \\\\ a \\subset (P), \\ a \\perp c \\end{cases} \\Rightarrow a \\perp (Q)$.',
-          '**Tính chất 2**: Nếu hai mặt phẳng cắt nhau và cùng vuông góc với mặt phẳng thứ ba thì giao tuyến của chúng vuông góc với mặt phẳng thứ ba đó: $\\begin{cases} (P) \\cap (Q) = d \\\\ (P) \\perp (R), \\ (Q) \\perp (R) \\end{cases} \\Rightarrow d \\perp (R)$.',
+        boxedKnowledge: [
+          {
+            title: 'Hai tính chất quan trọng của hai mặt phẳng vuông góc (SGK)',
+            content:
+              '• **Tính chất 1:** Với hai mặt phẳng vuông góc với nhau, bất kì đường thẳng nào nằm trong mặt phẳng này mà vuông góc với giao tuyến thì vuông góc với mặt phẳng kia:\n$$\\begin{cases} (P) \\perp (Q), \\ (P) \\cap (Q) = c \\\\ a \\subset (P), \\ a \\perp c \\end{cases} \\implies a \\perp (Q)$$\n• **Tính chất 2:** Nếu hai mặt phẳng cắt nhau và cùng vuông góc với mặt phẳng thứ ba thì giao tuyến của chúng vuông góc với mặt phẳng thứ ba đó:\n$$\\begin{cases} (P) \\cap (Q) = d \\\\ (P) \\perp (R), \\ (Q) \\perp (R) \\end{cases} \\implies d \\perp (R)$$',
+          },
         ],
-        note: 'Hai tính chất này là công cụ quan trọng nhất để xác định đường cao của hình chóp trong các bài toán hình học không gian.',
+        points: [
+          'Hai tính chất này là công cụ số 1 để **xác định đường cao của hình chóp**:\n• Nếu mặt bên $(SAB) \\perp (ABCD)$ thì đường cao $SH$ của $\\triangle SAB$ chính là đường cao hình chóp ($SH \\perp (ABCD)$).\n• Nếu hai mặt bên $(SAB), (SAD)$ cùng vuông góc với đáy $(ABCD)$ thì giao tuyến $SA \\perp (ABCD)$.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai25-h7-49.png',
+            caption: 'Hình 7.49 (SGK Tập 2, tr. 46): Hai mặt phẳng cắt nhau $(P), (Q)$ cùng vuông góc với $(R)$ thì giao tuyến $a$ vuông góc với $(R)$.',
+          },
+        ],
+        notes: [
+          'Trong không gian, hai mặt phẳng phân biệt cùng vuông góc với mặt phẳng thứ ba **KHÔNG nhất thiết song song** (chúng có thể cắt nhau theo giao tuyến vuông góc với mặt phẳng thứ ba).',
+        ],
       },
       {
-        title: '3. Góc nhị diện',
-        points: [
-          '**Khái niệm**: Cho hai nửa mặt phẳng $(P)$ và $(Q)$ có chung bờ là đường thẳng $d$. Hình tạo bởi hai nửa mặt phẳng $(P), (Q)$ và đường thẳng $d$ được gọi là góc nhị diện tạo bởi $(P)$ và $(Q)$, kí hiệu $[P, d, Q]$. Đường thẳng $d$ gọi là cạnh của góc nhị diện, hai nửa mặt phẳng $(P), (Q)$ gọi là hai mặt của góc nhị diện.',
-          'Nếu $A \\in (P) \\setminus d$ và $B \\in (Q) \\setminus d$ thì góc nhị diện $[P, d, Q]$ còn được kí hiệu là $[A, d, B]$.',
-          '**Góc phẳng nhị diện**: Từ một điểm $O$ bất kì thuộc cạnh $d$ của góc nhị diện $[P, d, Q]$, vẽ hai tia $Ox, Oy$ lần lượt thuộc $(P), (Q)$ và cùng vuông góc với $d$. Góc $\\widehat{xOy}$ được gọi là một góc phẳng nhị diện của góc nhị diện đã cho. Số đo của $\\widehat{xOy}$ không phụ thuộc vị trí của $O$ trên $d$ và gọi là số đo của góc nhị diện $[P, d, Q]$.',
+        title: '3. Góc nhị diện và góc phẳng nhị diện',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa góc nhị diện & góc phẳng nhị diện (SGK)',
+            content:
+              '• **Góc nhị diện $[P, d, Q]$:** Là hình tạo bởi hai nửa mặt phẳng $(P), (Q)$ có chung bờ là đường thẳng $d$ ($d$: cạnh nhị diện; $(P), (Q)$: hai mặt nhị diện). Nếu $A \\in (P) \\setminus d, B \\in (Q) \\setminus d$ còn kí hiệu $[A, d, B]$.\n• **Góc phẳng nhị diện:** Lấy $O \\in d$, dựng hai tia $Ox \\subset (P), Oy \\subset (Q)$ cùng vuông góc với $d$. Góc $\\widehat{xOy}$ gọi là một **góc phẳng nhị diện**; số đo của nó không phụ thuộc vị trí $O \\in d$ và là **số đo của góc nhị diện $[P, d, Q]$**.',
+          },
         ],
-        note: 'Số đo của góc nhị diện có thể nhận giá trị từ $0^\\circ$ đến $180^\\circ$ (khác với góc giữa hai mặt phẳng chỉ từ $0^\\circ$ đến $90^\\circ$).',
+        points: [
+          'Góc nhị diện có số đo $90^\\circ$ gọi là **góc nhị diện vuông**.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai25-h7-52.png',
+            caption: 'Hình 7.52 (SGK Tập 2, tr. 47): Góc nhị diện $[P, a, Q]$ gồm cạnh $a$ và hai mặt là hai nửa mặt phẳng $(P), (Q)$.',
+          },
+          {
+            src: '/sgk-figures/bai25-h7-53.png',
+            caption: 'Hình 7.53 (SGK Tập 2, tr. 47): Góc phẳng nhị diện $\\widehat{xOy}$ với $Ox \\subset (P), Oy \\subset (Q)$ cùng vuông góc với cạnh $a$ tại $O$.',
+          },
+        ],
+        notes: [
+          '**Phân biệt cực quan trọng:** Số đo góc nhị diện nhận giá trị từ **$0^\\circ$ đến $180^\\circ$** (có thể là góc tù!), còn góc giữa hai mặt phẳng chỉ nhận giá trị từ **$0^\\circ$ đến $90^\\circ$**.',
+        ],
       },
       {
         title: '4. Một số hình lăng trụ đặc biệt, hình chóp đều và hình chóp cụt đều',
-        points: [
-          '**Hình lăng trụ đứng**: Là hình lăng trụ có các cạnh bên vuông góc với mặt đáy. Các mặt bên là các hình chữ nhật, độ dài cạnh bên bằng chiều cao của lăng trụ.',
-          '**Hình lăng trụ đều**: Là hình lăng trụ đứng có đáy là đa giác đều. Các mặt bên là những hình chữ nhật bằng nhau.',
-          '**Hình hộp đứng**: Là hình lăng trụ đứng có đáy là hình bình hành. **Hình hộp chữ nhật**: Là hình hộp đứng có đáy là hình chữ nhật (6 mặt đều là hình chữ nhật, đường chéo $d = \\sqrt{a^2 + b^2 + c^2}$). **Hình lập phương**: Là hình hộp chữ nhật có tất cả các cạnh bằng nhau (6 mặt đều là hình vuông, đường chéo $d = a\\sqrt{3}$).',
-          '**Hình chóp đều**: Là hình chóp có đáy là một đa giác đều và các cạnh bên bằng nhau. Chân đường cao $SO$ của hình chóp đều trùng với tâm $O$ của đa giác đều đáy; các mặt bên là các tam giác cân bằng nhau.',
-          '**Hình chóp cụt đều**: Cắt hình chóp đều bởi một mặt phẳng song song với đáy, phần hình chóp nằm giữa mặt phẳng đó và mặt đáy gọi là hình chóp cụt đều. Các mặt bên là những hình thang cân bằng nhau; đường thẳng nối tâm hai đáy là đường cao.',
+        boxedKnowledge: [
+          {
+            title: 'Hệ thống các hình khối đặc biệt chuẩn SGK',
+            content:
+              '• **Hình lăng trụ đứng:** Các cạnh bên vuông góc với mặt đáy; các mặt bên là hình chữ nhật; cạnh bên $=$ chiều cao.\n• **Hình lăng trụ đều:** Lăng trụ đứng có đáy là đa giác đều; các mặt bên là hình chữ nhật bằng nhau.\n• **Hình hộp đứng:** Lăng trụ đứng có đáy là hình bình hành.\n• **Hình hộp chữ nhật:** Hình hộp đứng đáy là hình chữ nhật ($6$ mặt hình chữ nhật, đường chéo $d = \\sqrt{a^2 + b^2 + c^2}$).\n• **Hình lập phương:** Hình hộp chữ nhật có tất cả cạnh bằng nhau ($6$ mặt hình vuông, đường chéo $d = a\\sqrt{3}$).\n• **Hình chóp đều:** Đáy là đa giác đều và các cạnh bên bằng nhau (chân đường cao trùng tâm đáy $O$, các mặt bên là tam giác cân bằng nhau).\n• **Hình chóp cụt đều:** Phần hình chóp đều nằm giữa mặt đáy và một mặt phẳng cắt song song với đáy (mặt bên là hình thang cân bằng nhau; đoạn nối tâm hai đáy là đường cao).',
+          },
         ],
-        note: 'Hình chóp có các cạnh bên bằng nhau (hoặc tạo với đáy các góc bằng nhau) thì chân đường cao trùng với tâm đường tròn ngoại tiếp đa giác đáy.',
+        points: [
+          'Trong hình chóp đều, các cạnh bên tạo với mặt đáy các góc bằng nhau và các mặt bên tạo với mặt đáy các góc bằng nhau.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai25-h7-58-59.png',
+            caption: 'Hình 7.58 & 7.59 (SGK Tập 2, tr. 49): Hình lăng trụ đứng và hình lăng trụ đều.',
+          },
+          {
+            src: '/sgk-figures/bai25-h7-60-61.png',
+            caption: 'Hình 7.60 & 7.61 (SGK Tập 2, tr. 49): Hình hộp đứng và hình hộp chữ nhật.',
+          },
+          {
+            src: '/sgk-figures/bai25-h7-63.png',
+            caption: 'Hình 7.63 (SGK Tập 2, tr. 50): Hình lập phương (sáu mặt đều là hình vuông).',
+          },
+          {
+            src: '/sgk-figures/bai25-h7-67.png',
+            caption: 'Hình 7.67 (SGK Tập 2, tr. 51): Hình chóp đều có chân đường cao $O$ là tâm của đa giác đáy.',
+          },
+          {
+            src: '/sgk-figures/bai25-h7-70.png',
+            caption: 'Hình 7.70 (SGK Tập 2, tr. 52): Hình chóp cụt đều với hai đáy là hai đa giác đều đồng dạng và đường cao $HK$.',
+          },
+        ],
+        remarks: [
+          'Hình chóp có các cạnh bên bằng nhau (hoặc tạo với đáy các góc bằng nhau) thì chân đường cao trùng với **tâm đường tròn ngoại tiếp đáy**. Hình chóp có các mặt bên tạo với đáy các góc bằng nhau thì chân đường cao trùng với **tâm đường tròn nội tiếp đáy** (khi chân đường cao nằm trong đáy).',
+        ],
       },
     ],
     formulas: [
       {
-        name: 'Định lí điều kiện và tính chất hai mặt phẳng vuông góc',
+        name: 'Điều kiện và Tính chất hai mặt phẳng vuông góc',
         latex: '\\begin{cases} a \\subset (P) \\\\ a \\perp (Q) \\end{cases} \\Rightarrow (P) \\perp (Q); \\qquad \\begin{cases} (P) \\perp (Q), \\ (P) \\cap (Q) = c \\\\ a \\subset (P), \\ a \\perp c \\end{cases} \\Rightarrow a \\perp (Q)',
         description: 'Điều kiện nhận biết và tính chất đường thẳng nằm trong mặt phẳng vuông góc với giao tuyến.',
       },
@@ -621,44 +985,94 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
     volume: 2,
     pageNumber: 54,
     keyTerms: [
-      'Khoảng cách từ một điểm đến một đường thẳng, đến một mặt phẳng',
+      'Khoảng cách từ một điểm đến đường thẳng, mặt phẳng',
       'Khoảng cách giữa hai đường thẳng song song',
       'Khoảng cách giữa đường thẳng và mặt phẳng song song',
       'Khoảng cách giữa hai mặt phẳng song song',
       'Đường vuông góc chung, khoảng cách giữa hai đường thẳng chéo nhau',
     ],
     objectives: [
-      'Xác định được khoảng cách từ một điểm đến một đường thẳng; khoảng cách từ một điểm đến một mặt phẳng.',
-      'Xác định được khoảng cách giữa hai đường thẳng song song; khoảng cách giữa đường thẳng và mặt phẳng song song; khoảng cách giữa hai mặt phẳng song song trong những trường hợp đơn giản.',
-      'Nhận biết đường vuông góc chung của hai đường thẳng chéo nhau; tính được khoảng cách giữa hai đường thẳng chéo nhau trong những trường hợp đơn giản (ví dụ: có một đường thẳng vuông góc với mặt phẳng chứa đường thẳng còn lại).',
-      'Sử dụng được kiến thức về khoảng cách trong không gian để mô tả một số hình ảnh trong thực tiễn.',
+      'Xác định và tính khoảng cách từ một điểm đến một đường thẳng, đến một mặt phẳng.',
+      'Xác định khoảng cách giữa hai đối tượng song song (đường–đường, đường–mặt, mặt–mặt).',
+      'Nhận biết đường vuông góc chung và tính khoảng cách giữa hai đường thẳng chéo nhau trong trường hợp đơn giản.',
     ],
     theorySections: [
       {
-        title: '1. Khoảng cách từ một điểm đến một đường thẳng, đến một mặt phẳng',
-        points: [
-          '**Khoảng cách từ một điểm đến một đường thẳng**: Cho điểm $M$ và đường thẳng $a$. Gọi $H$ là hình chiếu vuông góc của $M$ trên $a$. Độ dài đoạn thẳng $MH$ được gọi là khoảng cách từ điểm $M$ đến đường thẳng $a$, kí hiệu $d(M, a) = MH$.',
-          '**Khoảng cách từ một điểm đến một mặt phẳng**: Cho điểm $M$ và mặt phẳng $(P)$. Gọi $H$ là hình chiếu vuông góc của $M$ trên mặt phẳng $(P)$. Độ dài đoạn thẳng $MH$ được gọi là khoảng cách từ điểm $M$ đến mặt phẳng $(P)$, kí hiệu $d(M, (P)) = MH$.',
+        title: '1. Khoảng cách từ một điểm đến đường thẳng, đến mặt phẳng',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa $d(M, a)$ và $d(M, (P))$ (SGK)',
+            content:
+              '• **Khoảng cách từ điểm $M$ đến đường thẳng $a$:** Gọi $H$ là hình chiếu vuông góc của $M$ trên $a$. Khi đó $d(M, a) = MH$.\n• **Khoảng cách từ điểm $M$ đến mặt phẳng $(P)$:** Gọi $H$ là hình chiếu vuông góc của $M$ trên $(P)$. Khi đó $d(M, (P)) = MH$.',
+          },
         ],
-        note: 'Khoảng cách từ $M$ đến $a$ (hoặc $(P)$) là khoảng cách nhỏ nhất từ $M$ đến một điểm bất kì thuộc $a$ (hoặc $(P)$). Nếu $M \\in a$ thì $d(M, a) = 0$; nếu $M \\in (P)$ thì $d(M, (P)) = 0$.',
+        points: [
+          '**Mô hình dựng khoảng cách từ chân đường cao $A$ đến mặt bên $(SBC)$** (biết $SA \\perp (ABC)$): Kẻ $AE \\perp BC$ (tại $E$), kẻ $AH \\perp SE$ (tại $H$) $\\implies d(A, (SBC)) = AH$ và $\\frac{1}{AH^2} = \\frac{1}{SA^2} + \\frac{1}{AE^2}$.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai26-h7-74-75.png',
+            caption: 'Hình 7.74 & 7.75 (SGK Tập 2, tr. 54): Khoảng cách từ điểm $M$ đến đường thẳng $a$ và đến mặt phẳng $(P)$.',
+          },
+        ],
+        remarks: [
+          'Khoảng cách từ $M$ đến $a$ (hoặc $(P)$) là **khoảng cách nhỏ nhất** từ $M$ đến một điểm bất kì thuộc $a$ (hoặc $(P)$). Nếu $M \\in a$ thì $d(M, a) = 0$; nếu $M \\in (P)$ thì $d(M, (P)) = 0$.',
+        ],
       },
       {
         title: '2. Khoảng cách giữa các đường thẳng và mặt phẳng song song',
-        points: [
-          '**Khoảng cách giữa đường thẳng và mặt phẳng song song**: Cho đường thẳng $a$ song song với mặt phẳng $(P)$. Khoảng cách giữa đường thẳng $a$ và mặt phẳng $(P)$, kí hiệu $d(a, (P))$, là khoảng cách từ một điểm $M$ bất kì trên $a$ đến mặt phẳng $(P)$: $d(a, (P)) = d(M, (P))$ với $M \\in a$.',
-          '**Khoảng cách giữa hai mặt phẳng song song**: Khoảng cách giữa hai mặt phẳng song song $(P)$ và $(Q)$, kí hiệu $d((P), (Q))$, là khoảng cách từ một điểm $M$ bất kì thuộc mặt phẳng này đến mặt phẳng kia: $d((P), (Q)) = d(M, (Q))$ với $M \\in (P)$.',
-          '**Khoảng cách giữa hai đường thẳng song song**: Là khoảng cách từ một điểm bất kì trên đường thẳng này đến đường thẳng kia.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa khoảng cách giữa các đối tượng song song (SGK)',
+            content:
+              '• **Hai đường thẳng song song $a \\parallel b$:** $d(a, b) = d(M, b)$ với $M \\in a$ bất kì.\n• **Đường thẳng $a \\parallel (P)$:** $d(a, (P)) = d(M, (P))$ với $M \\in a$ bất kì.\n• **Hai mặt phẳng song song $(P) \\parallel (Q)$:** $d((P), (Q)) = d(M, (Q))$ với $M \\in (P)$ bất kì.',
+          },
         ],
-        note: 'Nếu đường thẳng $AM$ cắt mặt phẳng $(P)$ tại $I$ thì tỉ số khoảng cách từ $A$ và $M$ đến $(P)$ bằng tỉ số $\\frac{d(A, (P))}{d(M, (P))} = \\frac{IA}{IM}$ (quy tắc đổi điểm tính khoảng cách).',
+        points: [
+          '**Quy tắc đổi điểm tính khoảng cách (rất hay dùng):**\n• Nếu $AB \\parallel (P)$ thì $d(A, (P)) = d(B, (P))$.\n• Nếu $AB$ cắt $(P)$ tại $I$ thì $\\frac{d(A, (P))}{d(B, (P))} = \\frac{IA}{IB}$.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai26-h7-78.png',
+            caption: 'Hình 7.78 (SGK Tập 2, tr. 55): Khoảng cách giữa đường thẳng $a$ song song với mặt phẳng $(P)$.',
+          },
+          {
+            src: '/sgk-figures/bai26-h7-79.png',
+            caption: 'Hình 7.79 (SGK Tập 2, tr. 56): Khoảng cách giữa hai mặt phẳng song song $(P)$ và $(Q)$.',
+          },
+        ],
+        notes: [
+          'Trong bài toán tính khoảng cách từ một điểm $M$ bất kì tới mặt phẳng $(P)$, hãy ưu tiên dùng **quy tắc đổi điểm** để quy về tính khoảng cách từ **chân đường cao** của hình chóp!',
+        ],
       },
       {
         title: '3. Đường vuông góc chung và khoảng cách giữa hai đường thẳng chéo nhau',
-        points: [
-          '**Định nghĩa đường vuông góc chung**: Đường thẳng $\\Delta$ cắt cả hai đường thẳng chéo nhau $a, b$ và cùng vuông góc với mỗi đường thẳng ấy được gọi là đường vuông góc chung của $a$ và $b$.',
-          '**Khoảng cách giữa hai đường thẳng chéo nhau**: Nếu đường vuông góc chung $\\Delta$ cắt hai đường thẳng chéo nhau $a, b$ lần lượt tại $M, N$ thì độ dài đoạn thẳng $MN$ được gọi là khoảng cách giữa hai đường thẳng chéo nhau $a$ và $b$, kí hiệu $d(a, b) = MN$.',
-          '**Nhận xét**: Khoảng cách giữa hai đường thẳng chéo nhau $a$ và $b$ bằng khoảng cách giữa một trong hai đường thẳng đó và mặt phẳng song song với nó, chứa đường thẳng còn lại; hoặc bằng khoảng cách giữa hai mặt phẳng song song lần lượt chứa $a$ và $b$.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa đường vuông góc chung & $d(a, b)$ (SGK)',
+            content:
+              '• **Đường vuông góc chung:** Đường thẳng $\\Delta$ cắt cả hai đường thẳng chéo nhau $a, b$ và cùng vuông góc với cả $a$ và $b$ gọi là đường vuông góc chung của $a$ và $b$.\n• **Khoảng cách giữa hai đường thẳng chéo nhau:** Nếu $\\Delta$ cắt $a, b$ lần lượt tại $M, N$ thì đoạn $MN$ là **đoạn vuông góc chung** và:\n$$d(a, b) = MN$$',
+          },
         ],
-        note: 'Độ dài đoạn vuông góc chung $MN$ là khoảng cách ngắn nhất giữa một điểm trên $a$ và một điểm trên $b$.',
+        points: [
+          '**Hai cách tính $d(a, b)$ thông dụng:**\n• *Cách 1 (Dựng đoạn vuông góc chung trực tiếp):* Đặc biệt nhanh khi $a \\perp (P)$ tại $I$ và $b \\subset (P)$: chỉ cần hạ $IH \\perp b$ tại $H$ thì $IH$ chính là đoạn vuông góc chung ($d(a, b) = IH$).\n• *Cách 2 (Quy về khoảng cách điểm – mặt):* Dựng mặt phẳng $(P)$ chứa $b$ và song song với $a$; khi đó $d(a, b) = d(a, (P)) = d(M_0, (P))$ với $M_0 \\in a$.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai26-h7-84.png',
+            caption: 'Hình 7.84 (SGK Tập 2, tr. 57): Đường vuông góc chung $\\Delta$ và đoạn vuông góc chung $MN$ của hai đường thẳng chéo nhau $a, b$.',
+          },
+          {
+            src: '/sgk-figures/bai26-h7-85-86.png',
+            caption: 'Hình 7.85 & 7.86 (SGK Tập 2, tr. 58): Tính khoảng cách giữa hai đường thẳng chéo nhau thông qua mặt phẳng song song.',
+          },
+        ],
+        remarks: [
+          'Khoảng cách giữa hai đường thẳng chéo nhau $a$ và $b$ bằng khoảng cách giữa hai mặt phẳng song song lần lượt chứa $a$ và $b$, đồng thời là **khoảng cách ngắn nhất** giữa một điểm trên $a$ và một điểm trên $b$.',
+        ],
+        notes: [
+          'Với hai đường thẳng chéo nhau bất kì, luôn tồn tại **duy nhất một đường vuông góc chung**.',
+        ],
       },
     ],
     formulas: [
@@ -709,29 +1123,54 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
       'Thể tích của khối hộp',
     ],
     objectives: [
-      'Nhận biết công thức tính thể tích của khối chóp, khối lăng trụ, khối hộp, khối chóp cụt đều.',
-      'Tính được thể tích của khối chóp, khối lăng trụ, khối hộp, khối chóp cụt đều trong những trường hợp đơn giản (ví dụ: nhận biết được đường cao và diện tích mặt đáy của khối đa diện).',
-      'Vận dụng được kiến thức về thể tích của các khối đa diện để mô tả một số hình ảnh trong thực tiễn.',
+      'Nhận biết công thức tính thể tích khối chóp, khối lăng trụ, khối hộp, khối chóp cụt đều.',
+      'Tính được thể tích các khối đa diện trong trường hợp đơn giản và vận dụng vào thực tiễn.',
     ],
     theorySections: [
       {
         title: '1. Thể tích của khối chóp và khối chóp cụt đều',
-        points: [
-          '**Công thức tính thể tích khối chóp**: Thể tích $V$ của khối chóp có diện tích đáy $S$ và chiều cao $h$ là: $V = \\frac{1}{3}Sh$.',
-          'Chiều cao $h$ của khối chóp là khoảng cách từ đỉnh tới mặt phẳng đáy.',
-          '**Công thức tính thể tích khối chóp cụt đều**: Thể tích của khối chóp cụt đều có diện tích hai đáy là $S, S\'$ và chiều cao $h$ là: $V = \\frac{1}{3}h\\left(S + S\' + \\sqrt{SS\'}\\right)$.',
+        boxedKnowledge: [
+          {
+            title: 'Công thức thể tích khối chóp & khối chóp cụt đều (SGK)',
+            content:
+              '• **Thể tích khối chóp** có diện tích đáy $S$ và chiều cao $h$ (khoảng cách từ đỉnh đến mặt phẳng đáy):\n$$V = \\frac{1}{3}Sh$$\n• **Thể tích khối chóp cụt đều** có diện tích hai đáy là $S, S\'$ và chiều cao $h$ (khoảng cách giữa hai mặt đáy):\n$$V = \\frac{1}{3}h\\left(S + S\' + \\sqrt{SS\'}\\right)$$',
+          },
         ],
-        note: 'Thể tích của khối tứ diện vuông $OABC$ (có $OA, OB, OC$ đôi một vuông góc tại $O$) là $V = \\frac{1}{6}OA \\cdot OB \\cdot OC$.',
+        points: [
+          '**Các công thức diện tích đáy hay dùng:**\n• Tam giác đều cạnh $a$: $S = \\frac{a^2\\sqrt{3}}{4}$; đường cao $h_{\\triangle} = \\frac{a\\sqrt{3}}{2}$.\n• Hình vuông cạnh $a$: $S = a^2$; đường chéo $d = a\\sqrt{2}$.\n• Hình thoi: $S = \\frac{1}{2}d_1 d_2 = a^2\\sin\\alpha$.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai27-h7-93.png',
+            caption: 'Hình 7.93 (SGK Tập 2, tr. 61): Công thức thể tích khối chóp $V = \\frac{1}{3}Sh$, khối chóp cụt đều $V = \\frac{1}{3}(S + S^\\prime + \\sqrt{SS^\\prime})h$ và khối lăng trụ $V = Sh$.',
+          },
+        ],
+        remarks: [
+          'Thể tích khối tứ diện vuông $OABC$ (có $OA, OB, OC$ đôi một vuông góc tại $O$) là $V = \\frac{1}{6}OA \\cdot OB \\cdot OC$.',
+          'Công thức thể tích khối chóp còn giúp tính nhanh khoảng cách từ một điểm $M$ tới mặt phẳng $(ABC)$: $d(M, (ABC)) = \\frac{3V_{M.ABC}}{S_{\\triangle ABC}}$.',
+        ],
+        notes: [
+          'Trong công thức thể tích khối chóp cụt đều, nhiều học sinh hay quên số hạng **$\\sqrt{SS\'}$** (viết nhầm thành $S + S\'$).',
+        ],
       },
       {
         title: '2. Thể tích của khối lăng trụ và khối hộp',
-        points: [
-          '**Công thức tính thể tích khối lăng trụ**: Thể tích $V$ của khối lăng trụ có diện tích đáy $S$ và chiều cao $h$ là: $V = Sh$.',
-          'Chiều cao $h$ của khối lăng trụ là khoảng cách giữa hai mặt phẳng đáy. Đặc biệt, thể tích của khối lăng trụ đứng có diện tích đáy $S$ và độ dài cạnh bên $b$ là $V = Sb$.',
-          '**Thể tích khối hộp chữ nhật**: Với ba kích thước $a, b, c$, ta có $V = abc$.',
-          '**Thể tích khối lập phương**: Với cạnh bằng $a$, ta có $V = a^3$.',
+        boxedKnowledge: [
+          {
+            title: 'Công thức thể tích khối lăng trụ & khối hộp (SGK)',
+            content:
+              '• **Thể tích khối lăng trụ** có diện tích đáy $S$ và chiều cao $h$ (khoảng cách giữa hai mặt phẳng đáy):\n$$V = Sh$$\n• **Thể tích khối hộp chữ nhật** có 3 kích thước $a, b, c$: $V = abc$.\n• **Thể tích khối lập phương** cạnh $a$: $V = a^3$.',
+          },
         ],
-        note: 'Ba khối chóp có cùng diện tích đáy và cùng chiều cao với khối lăng trụ thì tổng thể tích của chúng bằng thể tích khối lăng trụ ($V_{\\text{chóp}} = \\frac{1}{3}V_{\\text{lăng trụ}}$).',
+        points: [
+          'Đối với **lăng trụ đứng**, chiều cao $h$ bằng đúng độ dài cạnh bên $b$ nên $V = Sb$.',
+        ],
+        remarks: [
+          'Thể tích khối chóp có cùng diện tích đáy và cùng chiều cao với khối lăng trụ bằng đúng $\\frac{1}{3}$ thể tích khối lăng trụ đó ($V_{\\text{chóp}} = \\frac{1}{3}V_{\\text{lăng trụ}}$).',
+        ],
+        notes: [
+          'Với **lăng trụ xiên**, chiều cao $h$ **KHÔNG** bằng độ dài cạnh bên $b$, mà là $h = b\\sin\\varphi$ (với $\\varphi$ là góc giữa cạnh bên và mặt đáy).',
+        ],
       },
     ],
     formulas: [
@@ -785,33 +1224,70 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
     ],
     objectives: [
       'Nhận biết khái niệm biến cố hợp, biến cố giao, biến cố độc lập.',
-      'Xác định được biến cố hợp, biến cố giao của hai biến cố bằng cách mô tả bằng lời hoặc liệt kê các kết quả thuận lợi.',
+      'Xác định biến cố hợp, biến cố giao bằng cách mô tả lời hoặc liệt kê kết quả thuận lợi.',
       'Nhận biết hai biến cố độc lập trong các bài toán xác suất đơn giản.',
     ],
     theorySections: [
       {
         title: '1. Biến cố hợp',
-        points: [
-          '**Định nghĩa**: Cho hai biến cố $A$ và $B$ (cùng liên quan đến một phép thử $T$ và các kết quả của $T$ là đồng khả năng). Biến cố: " $A$ hoặc $B$ xảy ra ", kí hiệu là $A \\cup B$, được gọi là biến cố hợp của $A$ và $B$.',
-          'Biến cố $A \\cup B$ xảy ra khi và chỉ khi có ít nhất một trong hai biến cố $A, B$ xảy ra. Tập hợp các kết quả thuận lợi cho biến cố $A \\cup B$ chính là hợp của hai tập hợp kết quả thuận lợi cho $A$ và cho $B$.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa biến cố hợp $A \\cup B$ (SGK)',
+            content:
+              'Cho hai biến cố $A$ và $B$. Biến cố: **" $A$ hoặc $B$ xảy ra "** (tức có ít nhất một trong hai biến cố $A, B$ xảy ra), kí hiệu là **$A \\cup B$**, được gọi là **biến cố hợp** của $A$ và $B$.',
+          },
         ],
-        note: 'Theo ngôn ngữ tập hợp, $A \\cup B$ là hợp của hai tập con $A$ và $B$ của không gian mẫu $\\Omega$.',
+        points: [
+          'Tập hợp các kết quả thuận lợi cho biến cố $A \\cup B$ là **hợp** của hai tập hợp kết quả thuận lợi cho $A$ và cho $B$ trong không gian mẫu $\\Omega$.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai28-h8-1.png',
+            caption: 'Hình 8.1 (SGK Tập 2, tr. 67): Biểu đồ Ven minh hoạ biến cố hợp $A \\cup B$.',
+          },
+        ],
+        remarks: [
+          'Biến cố đối của biến cố hợp $A \\cup B$ là $\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$ ("Cả $A$ và $B$ đều không xảy ra").',
+        ],
       },
       {
         title: '2. Biến cố giao',
-        points: [
-          '**Định nghĩa**: Cho hai biến cố $A$ và $B$. Biến cố: " Cả $A$ và $B$ đều xảy ra ", kí hiệu là $AB$ (hoặc $A \\cap B$), được gọi là biến cố giao của $A$ và $B$.',
-          'Biến cố $AB$ xảy ra khi và chỉ khi cả hai biến cố $A$ và $B$ đồng thời xảy ra. Tập hợp các kết quả thuận lợi cho biến cố $AB$ chính là giao của hai tập hợp kết quả thuận lợi cho $A$ và cho $B$.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa biến cố giao $AB$ (SGK)',
+            content:
+              'Cho hai biến cố $A$ và $B$. Biến cố: **" Cả $A$ và $B$ đều xảy ra "** (đồng thời xảy ra), kí hiệu là **$AB$** (hoặc $A \\cap B$), được gọi là **biến cố giao** của $A$ và $B$.',
+          },
         ],
-        note: 'Biến cố đối của biến cố hợp $A \\cup B$ là $\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$ (cả $A$ và $B$ đều không xảy ra). Biến cố đối của $AB$ là $\\overline{AB} = \\overline{A} \\cup \\overline{B}$ (ít nhất một trong hai biến cố không xảy ra).',
+        points: [
+          'Tập hợp các kết quả thuận lợi cho biến cố $AB$ là **giao** của hai tập hợp kết quả thuận lợi cho $A$ và cho $B$.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai28-h8-2.png',
+            caption: 'Hình 8.2 (SGK Tập 2, tr. 68): Biểu đồ Ven minh hoạ biến cố giao $A \\cap B$.',
+          },
+        ],
+        remarks: [
+          'Biến cố đối của biến cố giao $AB$ là $\\overline{AB} = \\overline{A} \\cup \\overline{B}$ ("Ít nhất một trong hai biến cố $A, B$ không xảy ra").',
+        ],
       },
       {
         title: '3. Biến cố độc lập',
-        points: [
-          '**Định nghĩa**: Một cách trực quan, hai biến cố $A$ và $B$ được gọi là độc lập nếu việc xảy ra hay không xảy ra của biến cố này không làm ảnh hưởng tới xác suất xảy ra của biến cố kia.',
-          '**Chú ý**: Nếu $A, B$ là hai biến cố độc lập thì mỗi cặp biến cố sau cũng độc lập: $A$ và $\\overline{B}$; $\\overline{A}$ và $B$; $\\overline{A}$ và $\\overline{B}$.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa biến cố độc lập (SGK)',
+            content:
+              'Hai biến cố $A$ và $B$ được gọi là **độc lập** nếu việc xảy ra hay không xảy ra của biến cố này **không làm ảnh hưởng** tới xác suất xảy ra của biến cố kia.',
+          },
         ],
-        note: 'Các phép thử tiến hành độc lập với nhau (như hai người bắn độc lập, gieo hai con xúc xắc độc lập, lấy thẻ có hoàn lại,...) sẽ dẫn đến các biến cố độc lập.',
+        points: [
+          'Các phép thử thực hiện độc lập nhau (gieo hai con xúc xắc khác nhau, hai xạ thủ bắn độc lập, rút thẻ **có hoàn lại**,...) tạo nên các biến cố độc lập.',
+        ],
+        notes: [
+          '**Chú ý quan trọng SGK:** Nếu $A$ và $B$ là hai biến cố độc lập thì mỗi cặp biến cố sau cũng độc lập: **$A$ và $\\overline{B}$; $\\ \\overline{A}$ và $B$; $\\ \\overline{A}$ và $\\overline{B}$**.',
+          'Ngược lại, phép thử rút thẻ/lấy bi **không hoàn lại** làm thay đổi số phần tử còn lại ở lần sau nên thường dẫn đến hai biến cố **không độc lập**.',
+        ],
       },
     ],
     formulas: [
@@ -823,7 +1299,7 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
       {
         name: 'Tính chất bảo toàn tính độc lập với biến cố đối',
         latex: 'A, B \\text{ độc lập} \\iff (A, \\overline{B}), \\ (\\overline{A}, B), \\ (\\overline{A}, \\overline{B}) \\text{ cũng là các cặp biến cố độc lập}',
-        description: 'Chú ý quan trọng SGK trang 70 khi xét các bài toán xác suất.',
+        description: 'Chú ý quan trọng SGK khi xét các bài toán xác suất.',
       },
     ],
   },
@@ -842,26 +1318,54 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
     ],
     objectives: [
       'Nhận biết hai biến cố xung khắc.',
-      'Giải thích được công thức cộng xác suất cho hai biến cố xung khắc và công thức cộng xác suất tổng quát.',
-      'Tính được xác suất của biến cố hợp bằng cách sử dụng công thức cộng xác suất (kết hợp sử dụng sơ đồ hình cây hoặc bảng thống kê 2x2).',
+      'Giải thích và vận dụng công thức cộng xác suất cho hai biến cố xung khắc và công thức cộng xác suất tổng quát.',
+      'Tính xác suất biến cố hợp kết hợp sơ đồ hình cây hoặc bảng thống kê $2 \\times 2$.',
     ],
     theorySections: [
       {
         title: '1. Công thức cộng xác suất cho hai biến cố xung khắc',
-        points: [
-          '**Biến cố xung khắc**: Biến cố $A$ và biến cố $B$ được gọi là xung khắc nếu $A$ và $B$ không đồng thời xảy ra, tức là $A \\cap B = \\varnothing$.',
-          'Hai biến cố $A$ và $B$ là xung khắc khi và chỉ khi nếu biến cố này xảy ra thì biến cố kia không xảy ra.',
-          '**Công thức cộng xác suất cho hai biến cố xung khắc**: Nếu $A$ và $B$ là hai biến cố xung khắc thì xác suất của biến cố $A \\cup B$ bằng tổng xác suất của $A$ và của $B$: $P(A \\cup B) = P(A) + P(B)$.',
+        boxedKnowledge: [
+          {
+            title: 'Biến cố xung khắc & Công thức cộng cho 2 biến cố xung khắc (SGK)',
+            content:
+              '• **Hai biến cố xung khắc:** Hai biến cố $A$ và $B$ gọi là **xung khắc** nếu $A$ và $B$ **không đồng thời xảy ra**, tức $A \\cap B = \\varnothing$.\n• **Công thức cộng cho 2 biến cố xung khắc:** Nếu $A$ và $B$ xung khắc thì:\n$$P(A \\cup B) = P(A) + P(B)$$',
+          },
         ],
-        note: 'Hai biến cố đối nhau $A$ và $\\overline{A}$ luôn là hai biến cố xung khắc và $A \\cup \\overline{A} = \\Omega$, suy ra $P(A) + P(\\overline{A}) = P(\\Omega) = 1 \\iff P(\\overline{A}) = 1 - P(A)$. Tuy nhiên, hai biến cố xung khắc thì chưa chắc đã là hai biến cố đối nhau.',
+        points: [
+          'Hai biến cố $A$ và $B$ xung khắc khi và chỉ khi nếu biến cố này xảy ra thì biến cố kia chắc chắn không xảy ra.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai29-h8-3.png',
+            caption: 'Hình 8.3 (SGK Tập 2, tr. 72): Biểu đồ Ven minh hoạ hai biến cố xung khắc ($A \\cap B = \\emptyset$).',
+          },
+        ],
+        remarks: [
+          'Hai biến cố đối nhau $A$ và $\\overline{A}$ luôn xung khắc và có $A \\cup \\overline{A} = \\Omega$, suy ra $P(A) + P(\\overline{A}) = 1 \\iff P(\\overline{A}) = 1 - P(A)$.',
+        ],
+        notes: [
+          '**Phân biệt xung khắc và đối nhau:** Hai biến cố đối nhau thì chắc chắn xung khắc, nhưng hai biến cố xung khắc thì **chưa chắc là đối nhau** (vì $A \\cup B$ có thể chưa bằng toàn bộ không gian mẫu $\\Omega$).',
+        ],
       },
       {
         title: '2. Công thức cộng xác suất tổng quát',
-        points: [
-          '**Định lí (Công thức cộng xác suất)**: Cho hai biến cố $A$ và $B$ bất kì. Khi đó, ta có: $P(A \\cup B) = P(A) + P(B) - P(AB)$.',
-          '**Hệ quả**: Từ công thức cộng xác suất, ta cũng suy ra cách tính xác suất của biến cố giao khi biết xác suất từng biến cố và biến cố hợp: $P(AB) = P(A) + P(B) - P(A \\cup B)$.',
+        boxedKnowledge: [
+          {
+            title: 'Định lí – Công thức cộng xác suất (SGK)',
+            content:
+              'Cho hai biến cố $A$ và $B$ **bất kì**. Khi đó:\n$$P(A \\cup B) = P(A) + P(B) - P(AB)$$',
+          },
         ],
-        note: 'Công thức cộng xác suất cho hai biến cố xung khắc là hệ quả trực tiếp của công thức cộng xác suất tổng quát khi $AB = \\varnothing \\Rightarrow P(AB) = 0$.',
+        points: [
+          '**Hệ quả hay dùng:** Khi biết $P(A), P(B)$ và $P(A \\cup B)$, ta tính được xác suất biến cố giao: $P(AB) = P(A) + P(B) - P(A \\cup B)$.',
+          'Với bài toán thống kê $2 \\times 2$ (ví dụ phân loại theo hai tiêu chí), công thức cộng giúp tính nhanh tỉ lệ phần tử thoả mãn ít nhất một tiêu chí mà không bị đếm lặp phần giao.',
+        ],
+        remarks: [
+          'Công thức cộng cho hai biến cố xung khắc là trường hợp đặc biệt của công thức cộng tổng quát khi $AB = \\varnothing \\implies P(AB) = 0$.',
+        ],
+        notes: [
+          'Sai lầm rất hay gặp: áp dụng $P(A \\cup B) = P(A) + P(B)$ cho hai biến cố **không xung khắc** (quên trừ đi $P(AB)$).',
+        ],
       },
     ],
     formulas: [
@@ -873,7 +1377,7 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
       {
         name: 'Công thức cộng xác suất cho hai biến cố bất kì',
         latex: 'P(A \\cup B) = P(A) + P(B) - P(AB)',
-        description: 'Công thức cộng xác suất tổng quát chuẩn SGK trang 74.',
+        description: 'Công thức cộng xác suất tổng quát chuẩn SGK.',
       },
     ],
   },
@@ -890,26 +1394,52 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
       'Sơ đồ hình cây',
     ],
     objectives: [
-      'Giải thích được công thức nhân xác suất cho hai biến cố độc lập.',
-      'Tính được xác suất của biến cố giao của hai biến cố độc lập bằng công thức nhân xác suất và sơ đồ hình cây.',
-      'Vận dụng kết hợp công thức cộng xác suất, công thức nhân xác suất và biến cố đối để giải các bài toán thực tiễn.',
+      'Giải thích và vận dụng công thức nhân xác suất cho hai biến cố độc lập.',
+      'Tính xác suất biến cố giao bằng công thức nhân và sơ đồ hình cây.',
+      'Kết hợp công thức cộng, công thức nhân và biến cố đối để giải các bài toán thực tiễn.',
     ],
     theorySections: [
       {
         title: '1. Công thức nhân xác suất cho hai biến cố độc lập',
-        points: [
-          '**Công thức nhân xác suất**: Nếu hai biến cố $A$ và $B$ độc lập với nhau thì xác suất của biến cố giao $AB$ bằng tích xác suất của $A$ và $B$: $P(AB) = P(A) \\cdot P(B)$.',
-          '**Chú ý**: Từ công thức nhân xác suất ta thấy, nếu $P(AB) \\neq P(A)P(B)$ thì hai biến cố $A$ và $B$ không độc lập.',
+        boxedKnowledge: [
+          {
+            title: 'Công thức nhân xác suất cho hai biến cố độc lập (SGK)',
+            content:
+              'Nếu hai biến cố $A$ và $B$ **độc lập** với nhau thì xác suất của biến cố giao $AB$ bằng tích xác suất của $A$ và của $B$:\n$$P(AB) = P(A) \\cdot P(B)$$',
+          },
         ],
-        note: 'Không được nhầm lẫn giữa "hai biến cố độc lập" ($P(AB) = P(A)P(B)$) và "hai biến cố xung khắc" ($AB = \\varnothing \\Rightarrow P(AB) = 0$). Nếu $P(A) > 0, P(B) > 0$ và $A, B$ xung khắc thì $A, B$ không thể độc lập.',
+        points: [
+          '**Dấu hiệu kiểm tra không độc lập (Chú ý SGK):** Nếu $P(AB) \\neq P(A) \\cdot P(B)$ thì hai biến cố $A$ và $B$ **không độc lập**.',
+        ],
+        notes: [
+          '**Không nhầm lẫn "độc lập" và "xung khắc":** Độc lập có $P(AB) = P(A)P(B)$, còn xung khắc có $AB = \\varnothing \\implies P(AB) = 0$. Nếu $P(A) > 0, P(B) > 0$ và $A, B$ xung khắc thì $A, B$ **không thể độc lập**.',
+        ],
       },
       {
         title: '2. Vận dụng sơ đồ hình cây và biến cố đối',
-        points: [
-          'Với các cặp biến cố độc lập $(A, \\overline{B})$, $(\\overline{A}, B)$ và $(\\overline{A}, \\overline{B})$, ta cũng có: $P(A\\overline{B}) = P(A)P(\\overline{B})$, $P(\\overline{A}B) = P(\\overline{A})P(B)$ và $P(\\overline{A}\\overline{B}) = P(\\overline{A})P(\\overline{B})$.',
-          'Để tính xác suất có ít nhất một trong hai biến cố độc lập $A, B$ xảy ra ($A \\cup B$), ngoài công thức $P(A \\cup B) = P(A) + P(B) - P(A)P(B)$, ta thường dùng biến cố đối: $P(A \\cup B) = 1 - P(\\overline{A}\\overline{B}) = 1 - P(\\overline{A})P(\\overline{B})$.',
+        boxedKnowledge: [
+          {
+            title: 'Quy tắc tính xác suất hợp & Mở rộng cho nhiều biến cố độc lập',
+            content:
+              'Với hai biến cố độc lập $A, B$:\n• $P(A\\overline{B}) = P(A)P(\\overline{B})$; $\\quad P(\\overline{A}B) = P(\\overline{A})P(B)$; $\\quad P(\\overline{A}\\overline{B}) = P(\\overline{A})P(\\overline{B})$.\n• Xác suất **có ít nhất một biến cố xảy ra**:\n$$P(A \\cup B) = P(A) + P(B) - P(A)P(B) = 1 - P(\\overline{A})P(\\overline{B})$$',
+          },
         ],
-        note: 'Mở rộng cho $n$ biến cố độc lập từng đôi và độc lập toàn phần $A_1, A_2, \\dots, A_n$: $P(A_1 A_2 \\cdots A_n) = P(A_1)P(A_2)\\cdots P(A_n)$.',
+        points: [
+          '**Sơ đồ hình cây:** Xác suất của mỗi nhánh (kết quả tổ hợp) bằng tích các xác suất dọc theo nhánh đó; xác suất của biến cố là tổng xác suất của các nhánh thuận lợi.',
+          '**Xác suất để có đúng một trong hai biến cố xảy ra:** $P(A\\overline{B} \\cup \\overline{A}B) = P(A)P(\\overline{B}) + P(\\overline{A})P(B)$ (vì $A\\overline{B}$ và $\\overline{A}B$ xung khắc).',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai30-cay.png',
+            caption: 'SGK Tập 2, tr. 77: Sơ đồ hình cây tính xác suất của các biến cố độc lập.',
+          },
+        ],
+        remarks: [
+          'Với các bài toán có cụm từ **"ít nhất một..."** (nhất là từ $3$ biến cố độc lập trở lên), dùng **biến cố đối** $P(\\text{ít nhất 1}) = 1 - P(\\overline{A_1})P(\\overline{A_2})\\cdots P(\\overline{A_n})$ luôn nhanh và ít sai sót nhất.',
+        ],
+        notes: [
+          'Mở rộng cho $n$ biến cố độc lập $A_1, A_2, \\dots, A_n$: $P(A_1 A_2 \\cdots A_n) = P(A_1)P(A_2)\\cdots P(A_n)$.',
+        ],
       },
     ],
     formulas: [
@@ -944,36 +1474,72 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
       'Tiếp tuyến của đồ thị hàm số',
     ],
     objectives: [
-      'Nhận biết một số bài toán dẫn đến khái niệm đạo hàm như: xác định vận tốc tức thời của một vật chuyển động không đều, xác định cường độ tức thời của dòng điện.',
-      'Nhận biết định nghĩa đạo hàm. Tính đạo hàm của một số hàm đơn giản bằng định nghĩa.',
-      'Nhận biết ý nghĩa hình học của đạo hàm. Thiết lập phương trình tiếp tuyến của đồ thị hàm số tại một điểm thuộc đồ thị.',
-      'Vận dụng định nghĩa đạo hàm vào giải quyết một số bài toán thực tiễn.',
+      'Nhận biết các bài toán dẫn đến khái niệm đạo hàm (vận tốc tức thời, cường độ dòng điện tức thời).',
+      'Nhận biết định nghĩa đạo hàm và tính đạo hàm một số hàm đơn giản bằng định nghĩa.',
+      'Nhận biết ý nghĩa hình học của đạo hàm; viết phương trình tiếp tuyến tại một điểm thuộc đồ thị.',
     ],
     theorySections: [
       {
         title: '1. Định nghĩa đạo hàm tại một điểm và trên một khoảng',
-        points: [
-          '**Định nghĩa đạo hàm tại một điểm**: Cho hàm số $y = f(x)$ xác định trên khoảng $(a; b)$ và điểm $x_0 \\in (a; b)$. Nếu tồn tại giới hạn hữu hạn $\\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0}$ thì giới hạn đó được gọi là đạo hàm của hàm số $y = f(x)$ tại điểm $x_0$, kí hiệu bởi $f\'(x_0)$ (hoặc $y\'(x_0)$), tức là: $f\'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0}$.',
-          '**Chú ý**: Đặt $h = x - x_0$ (hay $\\Delta x = x - x_0$ gọi là số gia của đối số và $\\Delta y = f(x_0 + h) - f(x_0)$ gọi là số gia tương ứng của hàm số) thì: $f\'(x_0) = \\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0)}{h}$.',
-          '**Đạo hàm trên một khoảng**: Hàm số $y = f(x)$ được gọi là có đạo hàm trên khoảng $(a; b)$ nếu nó có đạo hàm $f\'(x)$ tại mọi điểm $x$ thuộc khoảng đó, kí hiệu là $y\' = f\'(x)$.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa đạo hàm tại một điểm $x_0$ (SGK)',
+            content:
+              'Cho hàm số $y = f(x)$ xác định trên khoảng $(a; b)$ và điểm $x_0 \\in (a; b)$. Nếu tồn tại **giới hạn hữu hạn**:\n$$f\'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0}$$\nthì giới hạn đó được gọi là **đạo hàm** của hàm số $y = f(x)$ tại điểm $x_0$, kí hiệu $f\'(x_0)$ hoặc $y\'(x_0)$.',
+          },
+          {
+            title: 'Đạo hàm trên một khoảng (SGK)',
+            content:
+              'Hàm số $y = f(x)$ có đạo hàm trên khoảng $(a; b)$ nếu nó có đạo hàm $f\'(x)$ tại mọi điểm $x \\in (a; b)$, kí hiệu $y\' = f\'(x)$.',
+          },
         ],
-        note: 'Nếu hàm số $y = f(x)$ có đạo hàm tại điểm $x_0$ thì nó liên tục tại điểm $x_0$. Chiều ngược lại không đúng (ví dụ hàm số $f(x) = |x|$ liên tục tại $x_0 = 0$ nhưng không có đạo hàm tại $x_0 = 0$).',
+        points: [
+          '**Dạng viết theo số gia:** Đặt $\\Delta x = h = x - x_0$ (số gia đối số) và $\\Delta y = f(x_0 + h) - f(x_0)$ (số gia hàm số) thì $f\'(x_0) = \\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0)}{h} = \\lim_{\\Delta x \\to 0} \\frac{\\Delta y}{\\Delta x}$.',
+        ],
+        remarks: [
+          'Nếu hàm số $y = f(x)$ có đạo hàm tại $x_0$ thì nó **liên tục tại $x_0$**. Tuy nhiên **chiều ngược lại không đúng** (ví dụ $f(x) = |x|$ liên tục tại $x_0 = 0$ nhưng không có đạo hàm tại $x_0 = 0$).',
+        ],
+        notes: [
+          'Giới hạn trong định nghĩa đạo hàm bắt buộc phải là **giới hạn hữu hạn** (nếu tỉ số tiến tới $\\pm\\infty$ thì hàm số không có đạo hàm tại $x_0$).',
+        ],
       },
       {
         title: '2. Ý nghĩa vật lí của đạo hàm',
-        points: [
-          '**Vận tốc tức thời**: Xét chuyển động thẳng xác định bởi phương trình $s = s(t)$, với $s(t)$ là một hàm số có đạo hàm. Vận tốc tức thời của chuyển động tại thời điểm $t_0$ là đạo hàm của hàm số $s = s(t)$ tại $t_0$: $v(t_0) = s\'(t_0)$.',
-          '**Cường độ tức thời của dòng điện**: Nếu điện lượng $Q$ truyền trong dây dẫn theo thời gian $t$ biểu thị bởi hàm số $Q = Q(t)$ thì cường độ tức thời của dòng điện tại thời điểm $t_0$ là: $I(t_0) = Q\'(t_0)$.',
+        boxedKnowledge: [
+          {
+            title: 'Vận tốc tức thời & Cường độ tức thời (SGK)',
+            content:
+              '• **Vận tốc tức thời:** Với chuyển động thẳng có phương trình $s = s(t)$, vận tốc tức thời tại thời điểm $t_0$ là $v(t_0) = s\'(t_0)$.\n• **Cường độ tức thời của dòng điện:** Với điện lượng $Q = Q(t)$, cường độ tức thời tại thời điểm $t_0$ là $I(t_0) = Q\'(t_0)$.',
+          },
         ],
-        note: 'Đạo hàm $f\'(x_0)$ biểu thị tốc độ thay đổi tức thời của đại lượng $y = f(x)$ theo đại lượng $x$ tại điểm $x_0$.',
+        points: [
+          'Tổng quát trong khoa học và kinh tế, đạo hàm $f\'(x_0)$ biểu thị **tốc độ thay đổi tức thời** của đại lượng $y = f(x)$ theo $x$ tại $x_0$.',
+        ],
+        remarks: [
+          'Ý nghĩa vật lí và hình học đều xuất phát từ cùng một giới hạn của tỉ số thay đổi trung bình $\\frac{\\Delta y}{\\Delta x}$ khi $\\Delta x \\to 0$.',
+        ],
       },
       {
         title: '3. Ý nghĩa hình học của đạo hàm',
-        points: [
-          '**Hệ số góc của tiếp tuyến**: Đạo hàm của hàm số $y = f(x)$ tại điểm $x_0$ là hệ số góc $k$ của tiếp tuyến $M_0T$ của đồ thị $(C)$ tại điểm $M_0(x_0; f(x_0))$: $k = f\'(x_0)$.',
-          '**Phương trình tiếp tuyến**: Phương trình tiếp tuyến của đồ thị hàm số $y = f(x)$ tại điểm $M_0(x_0; y_0)$ (với $y_0 = f(x_0)$) là: $y - y_0 = f\'(x_0)(x - x_0)$ hay $y = f\'(x_0)(x - x_0) + f(x_0)$.',
+        boxedKnowledge: [
+          {
+            title: 'Hệ số góc & Phương trình tiếp tuyến tại $M_0(x_0; f(x_0))$ (SGK)',
+            content:
+              '• **Hệ số góc của tiếp tuyến:** Đạo hàm $f\'(x_0)$ là **hệ số góc $k$** của tiếp tuyến của đồ thị $(C): y = f(x)$ tại điểm $M_0(x_0; f(x_0))$: $k = f\'(x_0)$.\n• **Phương trình tiếp tuyến** của đồ thị $(C)$ tại điểm $M_0(x_0; y_0)$ ($y_0 = f(x_0)$) là:\n$$y - y_0 = f\'(x_0)(x - x_0) \\iff y = f\'(x_0)(x - x_0) + f(x_0)$$',
+          },
         ],
-        note: 'Nếu tiếp tuyến song song với đường thẳng $y = ax + b$ thì $f\'(x_0) = a$; nếu tiếp tuyến vuông góc với đường thẳng $y = ax + b$ ($a \\neq 0$) thì $f\'(x_0) \\cdot a = -1 \\iff f\'(x_0) = -\\frac{1}{a}$.',
+        points: [
+          'Ba dạng toán viết phương trình tiếp tuyến cơ bản: (1) Biết tiếp điểm $M_0(x_0; y_0)$; (2) Biết hoành độ $x_0$ (tính $y_0 = f(x_0)$) hoặc tung độ $y_0$ (giải $f(x_0) = y_0$); (3) Biết hệ số góc $k$ (giải $f\'(x_0) = k$).',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai31-h9-3.png',
+            caption: 'Hình 9.3 (SGK Tập 2, tr. 84): Cát tuyến $PQ$ tiến tới tiếp tuyến $t$ tại $P(x_0; f(x_0))$ minh hoạ ý nghĩa hình học của đạo hàm.',
+          },
+        ],
+        notes: [
+          'Nếu tiếp tuyến **song song** đường thẳng $d: y = ax + b$ thì $f\'(x_0) = a$ (lưu ý loại trường hợp tiếp tuyến **trùng** với $d$). Nếu tiếp tuyến **vuông góc** với $d$ ($a \\neq 0$) thì $f\'(x_0) \\cdot a = -1 \\iff f\'(x_0) = -\\frac{1}{a}$.',
+        ],
       },
     ],
     formulas: [
@@ -990,7 +1556,7 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
       {
         name: 'Hệ số góc và phương trình tiếp tuyến tại điểm $M_0(x_0; f(x_0))$',
         latex: 'k = f\'(x_0); \\qquad y - f(x_0) = f\'(x_0)(x - x_0)',
-        description: 'Ý nghĩa hình học của đạo hàm chuẩn SGK trang 86.',
+        description: 'Ý nghĩa hình học của đạo hàm chuẩn SGK.',
       },
     ],
   },
@@ -1008,43 +1574,99 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
       'Bảng đạo hàm của các hàm số sơ cấp cơ bản',
     ],
     objectives: [
-      'Tính đạo hàm của một số hàm số sơ cấp cơ bản (như hàm đa thức, hàm căn thức đơn giản, hàm số lượng giác, hàm số mũ, hàm số lôgarit).',
-      'Sử dụng các công thức tính đạo hàm của tổng, hiệu, tích, thương của các hàm số và đạo hàm của hàm hợp.',
-      'Giải quyết một số vấn đề có liên quan đến môn học khác hoặc thực tiễn gắn với đạo hàm (ví dụ: xác định vận tốc tức thời của một vật chuyển động không đều,...).',
+      'Tính đạo hàm của các hàm số sơ cấp cơ bản (đa thức, căn thức, lượng giác, mũ, lôgarit).',
+      'Sử dụng thành thạo quy tắc đạo hàm tổng, hiệu, tích, thương và đạo hàm hàm hợp.',
+      'Vận dụng đạo hàm vào các bài toán thực tiễn và liên môn.',
     ],
     theorySections: [
       {
-        title: '1. Đạo hàm của một số hàm số thường gặp và quy tắc tổng, hiệu, tích, thương',
-        points: [
-          '**Đạo hàm của hàm số luỹ thừa và căn thức**: $(c)\' = 0$ ($c$ là hằng số); $(x)\' = 1$; $(x^n)\' = n x^{n-1}$ ($n \\in \\mathbb{N}^*$); $(\\sqrt{x})\' = \\frac{1}{2\\sqrt{x}}$ ($x > 0$). Tổng quát: $(x^\\alpha)\' = \\alpha x^{\\alpha - 1}$ ($x > 0, \\alpha \\in \\mathbb{R}$).',
-          '**Đạo hàm của tổng, hiệu, tích, thương**: Giả sử các hàm số $u = u(x), v = v(x)$ có đạo hàm trên khoảng $(a; b)$. Khi đó trên $(a; b)$ ta có: $(u + v)\' = u\' + v\'$; $(u - v)\' = u\' - v\'$; $(uv)\' = u\'v + uv\'$; $(ku)\' = ku\'$ ($k$ là hằng số); $\\left(\\frac{u}{v}\\right)\' = \\frac{u\'v - uv\'}{v^2}$ ($v = v(x) \\neq 0$); $\\left(\\frac{1}{v}\\right)\' = -\\frac{v\'}{v^2}$.',
+        title: '1. Đạo hàm của hàm luỹ thừa & Quy tắc tổng, hiệu, tích, thương',
+        boxedKnowledge: [
+          {
+            title: 'Đạo hàm của tổng, hiệu, tích, thương (SGK)',
+            content:
+              'Cho hai hàm số $u = u(x), v = v(x)$ có đạo hàm trên khoảng $(a; b)$:\n$$(u + v)\' = u\' + v\'; \\qquad (u - v)\' = u\' - v\'; \\qquad (ku)\' = ku\' \\ (k \\in \\mathbb{R})$$\n$$(uv)\' = u\'v + uv\'; \\qquad \\left(\\frac{u}{v}\\right)\' = \\frac{u\'v - uv\'}{v^2} \\ (v \\neq 0); \\qquad \\left(\\frac{1}{v}\\right)\' = -\\frac{v\'}{v^2}$$',
+          },
+          {
+            title: 'Đạo hàm hàm luỹ thừa & căn bậc hai (SGK)',
+            content:
+              '$$(c)\' = 0; \\quad (x)\' = 1; \\quad (x^n)\' = n x^{n-1} \\ (n \\in \\mathbb{N}^*); \\quad (\\sqrt{x})\' = \\frac{1}{2\\sqrt{x}} \\ (x > 0)$$',
+          },
         ],
-        note: 'Mở rộng cho tổng nhiều hàm số: $(u + v - w)\' = u\' + v\' - w\'$; tích 3 hàm số: $(uvw)\' = u\'vw + uv\'w + uvw\'$.',
+        points: [
+          'Mở rộng cho tổng nhiều hàm số: $(u + v - w)\' = u\' + v\' - w\'$; tích 3 hàm số: $(uvw)\' = u\'vw + uv\'w + uvw\'$.',
+          'Công thức tính nhanh đạo hàm hàm phân thức bậc nhất trên bậc nhất: $\\left(\\frac{ax + b}{cx + d}\\right)\' = \\frac{ad - bc}{(cx + d)^2}$.',
+        ],
+        notes: [
+          'Sai lầm rất hay gặp: viết $(uv)\' = u\'v\'$ hoặc $\\left(\\frac{u}{v}\\right)\' = \\frac{u\'}{v\'}$ là **SAI HOÀN TOÀN**!',
+        ],
       },
       {
         title: '2. Đạo hàm của hàm số hợp',
-        points: [
-          '**Khái niệm hàm số hợp**: Cho hàm số $u = g(x)$ xác định trên $(a; b)$ lấy giá trị trên $(c; d)$ và hàm số $y = f(u)$ xác định trên $(c; d)$. Hàm số $y = f(g(x))$ được gọi là hàm số hợp của hàm $y = f(u)$ với $u = g(x)$.',
-          '**Định lí đạo hàm của hàm hợp**: Nếu hàm số $u = g(x)$ có đạo hàm tại $x$ là $u\'_x$ và hàm số $y = f(u)$ có đạo hàm tại $u$ là $y\'_u$ thì hàm hợp $y = f(g(x))$ có đạo hàm tại $x$ là: $y\'_x = y\'_u \\cdot u\'_x$.',
-          'Hệ quả: $(u^n)\' = n u^{n-1} \\cdot u\'$; $(\\sqrt{u})\' = \\frac{u\'}{2\\sqrt{u}}$ ($u > 0$).',
+        boxedKnowledge: [
+          {
+            title: 'Định lí đạo hàm của hàm hợp (SGK)',
+            content:
+              'Nếu hàm số $u = g(x)$ có đạo hàm tại $x$ là $u\'_x$ và hàm số $y = f(u)$ có đạo hàm tại $u$ là $y\'_u$ thì hàm hợp $y = f(g(x))$ có đạo hàm tại $x$ là:\n$$y\'_x = y\'_u \\cdot u\'_x$$\nHệ quả: $(u^n)\' = n u^{n-1} \\cdot u\'$; $\\quad (\\sqrt{u})\' = \\frac{u\'}{2\\sqrt{u}} \\ (u > 0)$.',
+          },
         ],
-        note: 'Khi tính đạo hàm của hàm hợp $f(u(x))$, sau khi áp dụng công thức đạo hàm theo $u$, luôn phải nhân thêm với $u\'(x)$.',
+        points: [
+          'Quy tắc thực hành: Coi $u(x)$ như một biến đơn $u$, tính đạo hàm theo $u$ trước rồi **nhân thêm với $u\'(x)$**.',
+        ],
+        figures: [
+          {
+            src: '/sgk-figures/bai32-h9-8.png',
+            caption: 'Hình 9.8 (SGK Tập 2, tr. 90): Sơ đồ hàm số hợp $x \\mapsto u = g(x) \\mapsto y = f(g(x))$.',
+          },
+        ],
+        notes: [
+          'Khi tính đạo hàm hàm hợp nhiều lớp (ví dụ $\\sin^2(3x + 1)$), phải bóc từng lớp từ ngoài vào trong và nhân liên tiếp đạo hàm từng lớp.',
+        ],
       },
       {
-        title: '3. Đạo hàm của hàm số lượng giác, hàm số mũ và hàm số lôgarit',
-        points: [
-          '**Giới hạn đặc biệt**: $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$; $\\lim_{x \\to 0} (1 + x)^{\\frac{1}{x}} = e$; $\\lim_{x \\to 0} \\frac{\\ln(1 + x)}{x} = 1$; $\\lim_{x \\to 0} \\frac{e^x - 1}{x} = 1$.',
-          '**Đạo hàm của các hàm số lượng giác**: $(\\sin x)\' = \\cos x$; $(\\cos x)\' = -\\sin x$; $(\\tan x)\' = \\frac{1}{\\cos^2 x}$ ($x \\neq \\frac{\\pi}{2} + k\\pi$); $(\\cot x)\' = -\\frac{1}{\\sin^2 x}$ ($x \\neq k\\pi$).',
-          '**Đạo hàm của hàm số mũ và hàm số lôgarit**: $(e^x)\' = e^x$; $(a^x)\' = a^x \\ln a$ ($0 < a \\neq 1$); $(\\ln x)\' = \\frac{1}{x}$ ($x > 0$); $(\\log_a x)\' = \\frac{1}{x \\ln a}$ ($x > 0, 0 < a \\neq 1$).',
+        title: '3. Đạo hàm của hàm lượng giác, hàm mũ và hàm lôgarit',
+        boxedKnowledge: [
+          {
+            title: 'Đạo hàm hàm lượng giác, hàm mũ và hàm lôgarit (SGK)',
+            content:
+              '• **Hàm lượng giác:** $(\\sin x)\' = \\cos x$; $\\ (\\cos x)\' = -\\sin x$; $\\ (\\tan x)\' = \\frac{1}{\\cos^2 x}$; $\\ (\\cot x)\' = -\\frac{1}{\\sin^2 x}$.\n• **Hàm mũ:** $(e^x)\' = e^x$; $\\ (a^x)\' = a^x \\ln a \\ (0 < a \\neq 1)$.\n• **Hàm lôgarit:** $(\\ln x)\' = \\frac{1}{x} \\ (x > 0)$; $\\ (\\log_a x)\' = \\frac{1}{x \\ln a} \\ (x > 0, 0 < a \\neq 1)$.',
+          },
         ],
-        note: 'Với $x \\neq 0$, ta có $(\\ln|x|)\' = \\frac{1}{x}$ và $(\\log_a|x|)\' = \\frac{1}{x \\ln a}$.',
+        points: [
+          '**Các giới hạn đặc biệt dùng để chứng minh (SGK):** $\\lim_{x \\to 0}\\frac{\\sin x}{x} = 1$; $\\ \\lim_{x \\to 0}(1 + x)^{\\frac{1}{x}} = e$; $\\ \\lim_{x \\to 0}\\frac{\\ln(1 + x)}{x} = 1$; $\\ \\lim_{x \\to 0}\\frac{e^x - 1}{x} = 1$.',
+        ],
+        tables: [
+          {
+            title: 'Bảng đạo hàm các hàm số sơ cấp cơ bản & hàm hợp (SGK)',
+            headers: ['Hàm sơ cấp ($x$)', 'Đạo hàm theo $x$', 'Hàm hợp ($u = u(x)$)', 'Đạo hàm theo $x$'],
+            rows: [
+              ['$x^n$', '$nx^{n-1}$', '$u^n$', '$nu^{n-1}u\'$'],
+              ['$\\sqrt{x}$', '$\\frac{1}{2\\sqrt{x}}$', '$\\sqrt{u}$', '$\\frac{u\'}{2\\sqrt{u}}$'],
+              ['$\\sin x$', '$\\cos x$', '$\\sin u$', '$u\'\\cos u$'],
+              ['$\\cos x$', '$-\\sin x$', '$\\cos u$', '$-u\'\\sin u$'],
+              ['$\\tan x$', '$\\frac{1}{\\cos^2 x}$', '$\\tan u$', '$\\frac{u\'}{\\cos^2 u}$'],
+              ['$\\cot x$', '$-\\frac{1}{\\sin^2 x}$', '$\\cot u$', '$-\\frac{u\'}{\\sin^2 u}$'],
+              ['$e^x$', '$e^x$', '$e^u$', '$u\'e^u$'],
+              ['$a^x$', '$a^x\\ln a$', '$a^u$', '$u\'a^u\\ln a$'],
+              ['$\\ln x$', '$\\frac{1}{x}$', '$\\ln u$', '$\\frac{u\'}{u}$'],
+              ['$\\log_a x$', '$\\frac{1}{x\\ln a}$', '$\\log_a u$', '$\\frac{u\'}{u\\ln a}$'],
+            ],
+          },
+        ],
+        remarks: [
+          'Mẹo nhớ dấu trừ trong đạo hàm lượng giác: Đạo hàm của các hàm bắt đầu bằng chữ **"c"** ($\\cos x, \\ \\cot x$) đều có **dấu trừ ($-$)** phía trước!',
+        ],
+        notes: [
+          'Với mọi $x \\neq 0$, ta có $(\\ln|x|)\' = \\frac{1}{x}$ và $(\\log_a|x|)\' = \\frac{1}{x\\ln a}$.',
+          'Trong đạo hàm hàm mũ $(a^x)\' = a^x \\ln a$ thì **nhân** $\\ln a$, còn trong đạo hàm hàm lôgarit $(\\log_a x)\' = \\frac{1}{x\\ln a}$ thì **chia** $\\ln a$.',
+        ],
       },
     ],
     formulas: [
       {
         name: 'Quy tắc tính đạo hàm của tổng, hiệu, tích, thương và hàm hợp',
         latex: '(u \\pm v)\' = u\' \\pm v\'; \\quad (uv)\' = u\'v + uv\'; \\quad \\left(\\frac{u}{v}\\right)\' = \\frac{u\'v - uv\'}{v^2}; \\quad \\left(\\frac{1}{v}\\right)\' = -\\frac{v\'}{v^2}; \\quad y\'_x = y\'_u \\cdot u\'_x',
-        description: 'Các quy tắc tính đạo hàm cốt lõi chuẩn SGK trang 89–90.',
+        description: 'Các quy tắc tính đạo hàm cốt lõi chuẩn SGK.',
       },
       {
         name: 'Đạo hàm của hàm luỹ thừa và căn thức (cơ bản & hàm hợp)',
@@ -1059,7 +1681,7 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
       {
         name: 'Đạo hàm của hàm số mũ và hàm số lôgarit (cơ bản & hàm hợp)',
         latex: '\\begin{cases} (e^x)\' = e^x, & (e^u)\' = u\' e^u \\\\ (a^x)\' = a^x \\ln a, & (a^u)\' = u\' a^u \\ln a \\\\ (\\ln x)\' = \\frac{1}{x}, & (\\ln u)\' = \\frac{u\'}{u} \\\\ (\\log_a x)\' = \\frac{1}{x \\ln a}, & (\\log_a u)\' = \\frac{u\'}{u \\ln a} \\end{cases}',
-        description: 'Bảng đạo hàm của hàm số mũ và lôgarit chuẩn SGK trang 93.',
+        description: 'Bảng đạo hàm của hàm số mũ và lôgarit chuẩn SGK.',
       },
     ],
   },
@@ -1077,24 +1699,47 @@ export const tap2LessonTheory: LessonTheoryContent[] = [
     ],
     objectives: [
       'Nhận biết khái niệm đạo hàm cấp hai của một hàm số.',
-      'Tính đạo hàm cấp hai của một số hàm số đơn giản.',
-      'Vận dụng đạo hàm cấp hai để giải quyết một số bài toán thực tiễn (ví dụ: xác định gia tốc tức thời của chuyển động không đều, dao động điều hoà,...).',
+      'Tính được đạo hàm cấp hai của một số hàm số đơn giản.',
+      'Vận dụng đạo hàm cấp hai để giải quyết bài toán thực tiễn (gia tốc tức thời, dao động điều hoà,...).',
     ],
     theorySections: [
       {
         title: '1. Định nghĩa đạo hàm cấp hai',
-        points: [
-          '**Định nghĩa**: Cho hàm số $y = f(x)$ có đạo hàm $f\'(x)$ tại mọi điểm $x \\in (a; b)$. Nếu hàm số $f\'(x)$ lại có đạo hàm tại $x$ thì ta gọi đạo hàm của $f\'(x)$ là đạo hàm cấp hai của hàm số $y = f(x)$ tại $x$ và kí hiệu là $f\'\'(x)$ hoặc $y\'\'$.',
-          'Như vậy: $f\'\'(x) = [f\'(x)]\'$ hay $y\'\' = (y\')\'$.',
+        boxedKnowledge: [
+          {
+            title: 'Định nghĩa đạo hàm cấp hai $f\'\'(x)$ (SGK)',
+            content:
+              'Cho hàm số $y = f(x)$ có đạo hàm $f\'(x)$ tại mọi điểm $x \\in (a; b)$. Nếu hàm số $f\'(x)$ lại có đạo hàm tại $x$ thì đạo hàm của $f\'(x)$ gọi là **đạo hàm cấp hai** của hàm số $y = f(x)$ tại $x$, kí hiệu $f\'\'(x)$ hoặc $y\'\'$:\n$$f\'\'(x) = \\left[f\'(x)\\right]\' \\qquad \\text{hay} \\qquad y\'\' = (y\')\'$$',
+          },
         ],
-        note: 'Ví dụ: Với $f(x) = \\sin(\\omega t + \\varphi)$ ($\\omega, \\varphi$ là hằng số) thì $f\'(t) = \\omega \\cos(\\omega t + \\varphi)$ và $f\'\'(t) = -\\omega^2 \\sin(\\omega t + \\varphi) = -\\omega^2 f(t)$.',
+        points: [
+          'Tương tự, ta có thể định nghĩa đạo hàm cấp $3$: $y\'\'\' = (y\'\')\'$, và tổng quát đạo hàm cấp $n$: $y^{(n)} = \\left[y^{(n-1)}\\right]\'$.',
+        ],
+        remarks: [
+          'Với hàm dao động điều hoà $x(t) = A\\cos(\\omega t + \\varphi)$ (hoặc $A\\sin(\\omega t + \\varphi)$), ta có hệ thức đặc trưng: $x\'(t) = -A\\omega\\sin(\\omega t + \\varphi)$ và $x\'\'(t) = -\\omega^2 x(t)$.',
+        ],
+        notes: [
+          'Khi tính đạo hàm cấp hai tại một điểm $x_0$, cần tính hàm số $f\'(x)$, lấy đạo hàm tiếp để tìm công thức $f\'\'(x)$, **sau cùng mới thay $x = x_0$** (tuyệt đối không thay $x_0$ vào $f\'(x)$ rồi mới lấy đạo hàm!).',
+        ],
       },
       {
         title: '2. Ý nghĩa cơ học của đạo hàm cấp hai',
-        points: [
-          '**Gia tốc tức thời**: Một chuyển động có phương trình $s = f(t)$ thì đạo hàm cấp hai (nếu có) của hàm số $f(t)$ là gia tốc tức thời của chuyển động. Ta có: $a(t) = v\'(t) = s\'\'(t) = f\'\'(t)$, trong đó $a(t)$ chính là gia tốc tức thời của chuyển động tại thời điểm $t$.',
+        boxedKnowledge: [
+          {
+            title: 'Gia tốc tức thời của chuyển động (SGK)',
+            content:
+              'Một chuyển động có phương trình $s = f(t)$ thì đạo hàm cấp hai (nếu có) của hàm số $f(t)$ là **gia tốc tức thời** của chuyển động tại thời điểm $t$:\n$$a(t) = v\'(t) = s\'\'(t) = f\'\'(t)$$',
+          },
         ],
-        note: 'Nếu biết phương trình chuyển động $s = f(t)$, ta tính vận tốc tức thời $v(t) = s\'(t)$ và gia tốc tức thời $a(t) = v\'(t) = s\'\'(t)$. Tại thời điểm vật dừng lại thì $v(t) = 0$.',
+        points: [
+          'Mối liên hệ ba đại lượng cơ học cơ bản theo thời gian $t$: Quãng đường $s(t) \\xrightarrow{\\text{đạo hàm}} v(t) = s\'(t) \\xrightarrow{\\text{đạo hàm}} a(t) = v\'(t) = s\'\'(t)$.',
+        ],
+        remarks: [
+          'Tại thời điểm vật **dừng lại** (đổi chiều chuyển động hoặc hãm phanh dừng hẳn) thì vận tốc tức thời bằng $0$: **$v(t) = s\'(t) = 0$**.',
+        ],
+        notes: [
+          'Chú ý đơn vị đồng bộ: nếu $s$ tính bằng mét ($\\text{m}$) và $t$ tính bằng giây ($\\text{s}$) thì vận tốc $v(t)$ có đơn vị $\\text{m/s}$ và gia tốc $a(t)$ có đơn vị $\\text{m/s}^2$.',
+        ],
       },
     ],
     formulas: [

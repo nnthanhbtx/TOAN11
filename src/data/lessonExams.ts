@@ -118,7 +118,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Phương trình lượng giác cơ bản',
         fullName: 'Bài 4. Phương trình lượng giác cơ bản',
         isChapterReview: false,
-        pageNumber: 32,
+        pageNumber: 31,
         summary:
           'Phương trình tương đương và công thức nghiệm của các phương trình lượng giác cơ bản sin x = m, cos x = m, tan x = m, cot x = m.',
         keyTopics: [
@@ -245,7 +245,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Mẫu số liệu ghép nhóm',
         fullName: 'Bài 8. Mẫu số liệu ghép nhóm',
         isChapterReview: false,
-        pageNumber: 59,
+        pageNumber: 58,
         summary:
           'Cách đọc, giải thích bảng tần số ghép nhóm và chuyển mẫu số liệu không ghép nhóm sang mẫu số liệu ghép nhóm.',
         keyTopics: [
@@ -263,7 +263,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Các số đặc trưng đo xu thế trung tâm',
         fullName: 'Bài 9. Các số đặc trưng đo xu thế trung tâm',
         isChapterReview: false,
-        pageNumber: 63,
+        pageNumber: 62,
         summary:
           'Số trung bình cộng, trung vị (M_e), tứ phân vị (Q_1, Q_2, Q_3) và mốt (M_o) của mẫu số liệu ghép nhóm.',
         keyTopics: [
@@ -308,7 +308,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Đường thẳng và mặt phẳng trong không gian',
         fullName: 'Bài 10. Đường thẳng và mặt phẳng trong không gian',
         isChapterReview: false,
-        pageNumber: 71,
+        pageNumber: 70,
         summary:
           'Các tính chất thừa nhận của hình học không gian, các cách xác định mặt phẳng, giao tuyến hai mặt phẳng, hình chóp và hình tứ diện.',
         keyTopics: [
@@ -327,7 +327,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Hai đường thẳng song song',
         fullName: 'Bài 11. Hai đường thẳng song song',
         isChapterReview: false,
-        pageNumber: 80,
+        pageNumber: 78,
         summary:
           'Vị trí tương đối của hai đường thẳng trong không gian (song song, cắt nhau, chéo nhau, trùng nhau) và định lí ba đường giao tuyến.',
         keyTopics: [
@@ -345,7 +345,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Đường thẳng và mặt phẳng song song',
         fullName: 'Bài 12. Đường thẳng và mặt phẳng song song',
         isChapterReview: false,
-        pageNumber: 85,
+        pageNumber: 84,
         summary:
           'Vị trí tương đối của đường thẳng và mặt phẳng; dấu hiệu nhận biết và tính chất của đường thẳng song song với mặt phẳng.',
         keyTopics: [
@@ -363,7 +363,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Hai mặt phẳng song song',
         fullName: 'Bài 13. Hai mặt phẳng song song',
         isChapterReview: false,
-        pageNumber: 90,
+        pageNumber: 88,
         summary:
           'Điều kiện và tính chất của hai mặt phẳng song song, định lí Thalès trong không gian, hình lăng trụ và hình hộp.',
         keyTopics: [
@@ -381,7 +381,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Phép chiếu song song',
         fullName: 'Bài 14. Phép chiếu song song',
         isChapterReview: false,
-        pageNumber: 99,
+        pageNumber: 95,
         summary:
           'Định nghĩa phép chiếu song song, các tính chất bảo toàn của phép chiếu song song và hình biểu diễn của một hình không gian trên mặt phẳng.',
         keyTopics: [
@@ -426,7 +426,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Giới hạn của dãy số',
         fullName: 'Bài 15. Giới hạn của dãy số',
         isChapterReview: false,
-        pageNumber: 105,
+        pageNumber: 104,
         summary:
           'Giới hạn hữu hạn của dãy số, định lí về giới hạn hữu hạn, tổng của cấp số nhân lùi vô hạn và giới hạn vô cực của dãy số.',
         keyTopics: [
@@ -444,7 +444,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Giới hạn của hàm số',
         fullName: 'Bài 16. Giới hạn của hàm số',
         isChapterReview: false,
-        pageNumber: 112,
+        pageNumber: 111,
         summary:
           'Giới hạn hữu hạn của hàm số tại một điểm, giới hạn một bên, giới hạn của hàm số tại vô cực và giới hạn vô cực của hàm số.',
         keyTopics: [
@@ -507,7 +507,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Luỹ thừa với số mũ thực',
         fullName: 'Bài 18. Luỹ thừa với số mũ thực',
         isChapterReview: false,
-        pageNumber: 5,
+        pageNumber: 4,
         summary:
           'Khái niệm luỹ thừa với số mũ nguyên, căn bậc n, luỹ thừa với số mũ hữu tỉ, luỹ thừa với số mũ thực và các tính chất biến đổi luỹ thừa.',
         keyTopics: [
@@ -526,7 +526,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Lôgarit',
         fullName: 'Bài 19. Lôgarit',
         isChapterReview: false,
-        pageNumber: 11,
+        pageNumber: 10,
         summary:
           'Khái niệm lôgarit, các quy tắc tính lôgarit (tích, thương, luỹ thừa), công thức đổi cơ số, lôgarit thập phân và lôgarit tự nhiên.',
         keyTopics: [
@@ -563,7 +563,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Phương trình, bất phương trình mũ và lôgarit',
         fullName: 'Bài 21. Phương trình, bất phương trình mũ và lôgarit',
         isChapterReview: false,
-        pageNumber: 21,
+        pageNumber: 20,
         summary:
           'Phương trình mũ và phương trình lôgarit cơ bản; bất phương trình mũ và bất phương trình lôgarit cơ bản kèm điều kiện xác định.',
         keyTopics: [
@@ -608,7 +608,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Hai đường thẳng vuông góc',
         fullName: 'Bài 22. Hai đường thẳng vuông góc',
         isChapterReview: false,
-        pageNumber: 28,
+        pageNumber: 27,
         summary:
           'Góc giữa hai đường thẳng trong không gian (từ 0° đến 90°) và định nghĩa, tính chất của hai đường thẳng vuông góc trong không gian.',
         keyTopics: [
@@ -626,7 +626,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Đường thẳng vuông góc với mặt phẳng',
         fullName: 'Bài 23. Đường thẳng vuông góc với mặt phẳng',
         isChapterReview: false,
-        pageNumber: 32,
+        pageNumber: 31,
         summary:
           'Định nghĩa, điều kiện để đường thẳng vuông góc với mặt phẳng, tính chất và liên hệ giữa quan hệ song song với quan hệ vuông góc.',
         keyTopics: [
@@ -662,7 +662,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Hai mặt phẳng vuông góc',
         fullName: 'Bài 25. Hai mặt phẳng vuông góc',
         isChapterReview: false,
-        pageNumber: 42,
+        pageNumber: 44,
         summary:
           'Góc giữa hai mặt phẳng, góc nhị diện, điều kiện và tính chất của hai mặt phẳng vuông góc; hình lăng trụ đứng, lăng trụ đều, hình hộp đứng, hình hộp chữ nhật, hình lập phương và hình chóp đều, hình chóp cụt đều.',
         keyTopics: [
@@ -680,7 +680,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Khoảng cách',
         fullName: 'Bài 26. Khoảng cách',
         isChapterReview: false,
-        pageNumber: 50,
+        pageNumber: 54,
         summary:
           'Khoảng cách từ một điểm đến một đường thẳng, đến một mặt phẳng; khoảng cách giữa đường thẳng và mặt phẳng song song, giữa hai mặt phẳng song song; đường vuông góc chung và khoảng cách giữa hai đường thẳng chéo nhau.',
         keyTopics: [
@@ -698,7 +698,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Thể tích',
         fullName: 'Bài 27. Thể tích',
         isChapterReview: false,
-        pageNumber: 56,
+        pageNumber: 61,
         summary:
           'Công thức tính thể tích khối chóp, khối chóp cụt đều, khối lăng trụ, khối hộp chữ nhật và khối lập phương.',
         keyTopics: [
@@ -761,7 +761,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Công thức cộng xác suất',
         fullName: 'Bài 29. Công thức cộng xác suất',
         isChapterReview: false,
-        pageNumber: 71,
+        pageNumber: 72,
         summary:
           'Công thức cộng xác suất cho hai biến cố xung khắc P(A U B) = P(A) + P(B) và công thức cộng xác suất tổng quát P(A U B) = P(A) + P(B) - P(AB).',
         keyTopics: [
@@ -779,7 +779,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Công thức nhân xác suất cho hai biến cố độc lập',
         fullName: 'Bài 30. Công thức nhân xác suất cho hai biến cố độc lập',
         isChapterReview: false,
-        pageNumber: 75,
+        pageNumber: 76,
         summary:
           'Công thức nhân xác suất P(AB) = P(A).P(B) cho hai biến cố độc lập, kiểm tra tính độc lập của hai biến cố và kết hợp biến cố đối.',
         keyTopics: [
@@ -841,7 +841,7 @@ export const textbookChapters: TextbookChapter[] = [
         lessonTitle: 'Các quy tắc tính đạo hàm',
         fullName: 'Bài 32. Các quy tắc tính đạo hàm',
         isChapterReview: false,
-        pageNumber: 87,
+        pageNumber: 88,
         summary:
           'Bảng đạo hàm của các hàm số sơ cấp cơ bản (luỹ thừa, căn bậc hai, lượng giác, mũ, lôgarit), đạo hàm của tổng, hiệu, tích, thương và quy tắc tính đạo hàm của hàm số hợp.',
         keyTopics: [

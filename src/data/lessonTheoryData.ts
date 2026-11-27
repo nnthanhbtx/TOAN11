@@ -1,12 +1,22 @@
 import {
+  BoxedKnowledgeItem,
   FormulaCard,
   LessonTheoryContent,
+  TheoryFigure,
   TheorySubsection,
+  TheoryTable,
   tap1LessonTheory,
 } from './theory/tap1Theory';
 import { tap2LessonTheory } from './theory/tap2Theory';
 
-export type { FormulaCard, LessonTheoryContent, TheorySubsection };
+export type {
+  BoxedKnowledgeItem,
+  FormulaCard,
+  LessonTheoryContent,
+  TheoryFigure,
+  TheorySubsection,
+  TheoryTable,
+};
 
 export interface TheoryChapterGroup {
   id: string;
