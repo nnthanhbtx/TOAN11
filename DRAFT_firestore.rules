@@ -1,0 +1,186 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 3 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email == 'nnthanhbtx@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+
+    function isValidRank(r) {
+      return r is string && (
+        r == 'Xuất sắc' ||
+        r == 'Giỏi' ||
+        r == 'Khá' ||
+        r == 'Trung bình' ||
+        r == 'Cần cố gắng'
+      );
+    }
+
+    function isValidExamSubmission(data, docId) {
+      return data.keys().hasAll([
+          'id',
+          'roomCode',
+          'studentName',
+          'className',
+          'examId',
+          'examTitle',
+          'totalScore',
+          'part1Score',
+          'part2Score',
+          'part3Score',
+          'part4Score',
+          'durationSeconds',
+          'rank',
+          'submittedAt',
+          'createdAt',
+          'violationCount',
+          'violationDetails'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'roomCode',
+          'studentName',
+          'className',
+          'examId',
+          'examTitle',
+          'totalScore',
+          'part1Score',
+          'part2Score',
+          'part3Score',
+          'part4Score',
+          'durationSeconds',
+          'rank',
+          'submittedAt',
+          'createdAt',
+          'violationCount',
+          'violationDetails'
+        ]) &&
+        data.id is string &&
+        data.id.size() >= 3 &&
+        data.id.size() <= 128 &&
+        data.id.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.id == docId &&
+        data.roomCode is string &&
+        data.roomCode.size() <= 32 &&
+        data.roomCode == 'toan11_shared' &&
+        data.studentName is string &&
+        data.studentName.size() >= 1 &&
+        data.studentName.size() <= 120 &&
+        data.className is string &&
+        data.className.size() >= 1 &&
+        data.className.size() <= 40 &&
+        data.examId is string &&
+        data.examId.size() >= 1 &&
+        data.examId.size() <= 120 &&
+        data.examTitle is string &&
+        data.examTitle.size() >= 1 &&
+        data.examTitle.size() <= 200 &&
+        (data.totalScore is int || data.totalScore is float) &&
+        data.totalScore >= 0 &&
+        data.totalScore <= 10 &&
+        (data.part1Score is int || data.part1Score is float) &&
+        data.part1Score >= 0 &&
+        data.part1Score <= 10 &&
+        (data.part2Score is int || data.part2Score is float) &&
+        data.part2Score >= 0 &&
+        data.part2Score <= 10 &&
+        (data.part3Score is int || data.part3Score is float) &&
+        data.part3Score >= 0 &&
+        data.part3Score <= 10 &&
+        (data.part4Score is int || data.part4Score is float) &&
+        data.part4Score >= 0 &&
+        data.part4Score <= 10 &&
+        (data.durationSeconds is int || data.durationSeconds is float) &&
+        data.durationSeconds >= 1 &&
+        data.durationSeconds <= 86400 &&
+        isValidRank(data.rank) &&
+        data.submittedAt is string &&
+        data.submittedAt.size() >= 10 &&
+        data.submittedAt.size() <= 64 &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time &&
+        data.violationCount is int &&
+        data.violationCount >= 0 &&
+        data.violationCount <= 500 &&
+        data.violationDetails is string &&
+        data.violationDetails.size() <= 1000;
+    }
+
+    function isValidCustomExam(data, docId) {
+      return data.keys().hasAll([
+          'id',
+          'roomCode',
+          'title',
+          'durationMinutes',
+          'examPayloadJson',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'roomCode',
+          'title',
+          'durationMinutes',
+          'examPayloadJson',
+          'createdAt'
+        ]) &&
+        data.id is string &&
+        data.id.size() >= 3 &&
+        data.id.size() <= 128 &&
+        data.id.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.id == docId &&
+        data.roomCode is string &&
+        data.roomCode.size() <= 32 &&
+        data.roomCode == 'toan11_shared' &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 200 &&
+        data.durationMinutes is int &&
+        data.durationMinutes >= 5 &&
+        data.durationMinutes <= 300 &&
+        data.examPayloadJson is string &&
+        data.examPayloadJson.size() >= 10 &&
+        data.examPayloadJson.size() <= 350000 &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    match /exam_submissions/{submissionId} {
+      allow get: if isValidId(submissionId) && existing().roomCode == 'toan11_shared';
+      allow list: if resource.data.roomCode == 'toan11_shared';
+      allow create: if isValidId(submissionId) && isValidExamSubmission(incoming(), submissionId);
+      allow update: if false;
+      allow delete: if isValidId(submissionId) && (existing().roomCode == 'toan11_shared' || isAdmin());
+    }
+
+    match /custom_exams/{examId} {
+      allow get: if isValidId(examId) && existing().roomCode == 'toan11_shared';
+      allow list: if resource.data.roomCode == 'toan11_shared';
+      allow create: if isValidId(examId) && isValidCustomExam(incoming(), examId);
+      allow update: if false;
+      allow delete: if isValidId(examId) && (existing().roomCode == 'toan11_shared' || isAdmin());
+    }
+  }
+}

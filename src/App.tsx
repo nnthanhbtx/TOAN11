@@ -37,8 +37,16 @@ import {
   sortLeaderboardEntries,
   formatDuration,
 } from './components/LeaderboardModal';
+import { StatisticsModal } from './components/StatisticsModal';
 import { PWAInstallModal } from './components/PWAInstallModal';
 import { usePWAInstall } from './hooks/usePWAInstall';
+import {
+  saveExamSubmissionToCloud,
+  deleteExamSubmissionFromCloud,
+  subscribeToExamSubmissions,
+  saveCustomExamToCloud,
+  fetchCustomExamFromCloud,
+} from './services/firebase';
 import {
   playSubmitFanfare,
   playCorrectSound,
@@ -129,6 +137,13 @@ export default function App() {
 
   const [selectedExamId, setSelectedExamId] = useState<string>(() => {
     try {
+      if (typeof window !== 'undefined') {
+        const params = new URLSearchParams(window.location.search);
+        const examFromUrl = params.get('exam') || params.get('de');
+        if (examFromUrl && examFromUrl.trim()) {
+          return examFromUrl.trim();
+        }
+      }
       const savedProgress = localStorage.getItem(ACTIVE_PROGRESS_STORAGE_KEY);
       if (savedProgress) {
         const parsed = JSON.parse(savedProgress);
@@ -201,6 +216,7 @@ export default function App() {
 
   const [isImportWordOpen, setIsImportWordOpen] = useState(false);
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
+  const [isStatisticsOpen, setIsStatisticsOpen] = useState(false);
   const [isLessonModalOpen, setIsLessonModalOpen] = useState(false);
   const [isStudentModalOpen, setIsStudentModalOpen] = useState(false);
   const [isPWAInfoOpen, setIsPWAInfoOpen] = useState(false);
@@ -283,6 +299,53 @@ export default function App() {
       // ignore
     }
   }, [leaderboardEntries]);
+
+  // Đồng bộ trực tiếp (Real-time) kết quả nộp bài của học sinh từ đám mây Firestore
+  useEffect(() => {
+    const unsubscribe = subscribeToExamSubmissions((cloudEntries) => {
+      setLeaderboardEntries((prevLocal) => {
+        const mergedMap = new Map<string, LeaderboardEntry>();
+        // Ưu tiên dữ liệu từ đám mây
+        cloudEntries.forEach((entry) => {
+          mergedMap.set(entry.id, entry);
+        });
+        // Giữ lại các lượt làm bài offline trên thiết bị nếu chưa kịp đẩy lên
+        prevLocal.forEach((localItem) => {
+          if (!mergedMap.has(localItem.id)) {
+            mergedMap.set(localItem.id, localItem);
+          } else if (localItem.isCurrentUser) {
+            const existing = mergedMap.get(localItem.id)!;
+            mergedMap.set(localItem.id, { ...existing, isCurrentUser: true });
+          }
+        });
+        return Array.from(mergedMap.values()).sort((a, b) =>
+          b.submittedAt.localeCompare(a.submittedAt)
+        );
+      });
+    });
+    return () => unsubscribe();
+  }, []);
+
+  // Nếu học sinh mở link có ?exam=de-custom-... mà máy học sinh chưa có đề tự tạo đó thì tải tự động từ đám mây
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const examParam = (params.get('exam') || params.get('de') || '').trim();
+    if (!examParam) return;
+
+    const existsLocally = allExams.some((e) => e.id === examParam);
+    if (!existsLocally && examParam.startsWith('de-custom-')) {
+      fetchCustomExamFromCloud(examParam).then((cloudExam) => {
+        if (cloudExam) {
+          setAllExams((prev) => {
+            if (prev.some((e) => e.id === cloudExam.id)) return prev;
+            return [cloudExam, ...prev];
+          });
+          setSelectedExamId(cloudExam.id);
+        }
+      });
+    }
+  }, [allExams]);
 
   useEffect(() => {
     try {
@@ -716,6 +779,9 @@ export default function App() {
     setAllExams((prev) => [newExam, ...prev]);
     setSelectedExamId(newExam.id);
     resetSessionState(newExam);
+    saveCustomExamToCloud(newExam).catch(() => {
+      // ignore offline
+    });
   };
 
   // Toggle bookmark
@@ -778,6 +844,11 @@ export default function App() {
       ...prev.map((item) => ({ ...item, isCurrentUser: false })),
     ]);
 
+    // Tự động gửi kết quả làm bài về mục Thống Kê của giáo viên ngay tức thì
+    saveExamSubmissionToCloud(newEntry).catch(() => {
+      // ignore if temporarily offline
+    });
+
     if (isExamStarted && examMode === 'exam') {
       if (result.totalScore >= 5.0) {
         playCorrectSound();
@@ -813,10 +884,16 @@ export default function App() {
       created,
       ...prev.map((item) => ({ ...item, isCurrentUser: false })),
     ]);
+    saveExamSubmissionToCloud(created).catch(() => {
+      // ignore
+    });
   };
 
   const handleDeleteLeaderboardEntry = (id: string) => {
     setLeaderboardEntries((prev) => prev.filter((item) => item.id !== id));
+    deleteExamSubmissionFromCloud(id).catch(() => {
+      // ignore
+    });
   };
 
   const handleResetLeaderboardDefault = () => {
@@ -888,6 +965,7 @@ export default function App() {
         onOpenLessons={() => setIsLessonModalOpen(true)}
         onOpenImportWord={() => setIsImportWordOpen(true)}
         onOpenLeaderboard={() => setIsLeaderboardOpen(true)}
+        onOpenStatistics={() => setIsStatisticsOpen(true)}
         leaderboardCount={leaderboardEntries.length}
         fontSize={fontSize}
         onChangeFontSize={setFontSize}
@@ -1621,6 +1699,17 @@ export default function App() {
         onAddManualEntry={handleAddManualLeaderboardEntry}
         onDeleteEntry={handleDeleteLeaderboardEntry}
         onResetDefault={handleResetLeaderboardDefault}
+      />
+
+      {/* Mục Thống Kê Kết Quả Tức Thì & Gửi Link vercel.app Cho Học Sinh */}
+      <StatisticsModal
+        isOpen={isStatisticsOpen}
+        onClose={() => setIsStatisticsOpen(false)}
+        entries={leaderboardEntries}
+        allExams={allExams}
+        selectedExamId={selectedExamId}
+        onSelectExam={handleSelectExam}
+        onDeleteEntry={handleDeleteLeaderboardEntry}
       />
 
       {/* Danh Mục Bài Học & Đề Ôn (22 câu) theo SGK Toán 11 */}

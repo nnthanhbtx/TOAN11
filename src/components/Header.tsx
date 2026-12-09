@@ -8,6 +8,7 @@ import {
   WifiOff,
   Smartphone,
   Trash2,
+  BarChart3,
 } from 'lucide-react';
 import { ExamSet } from '../types/exam';
 
@@ -26,6 +27,7 @@ interface HeaderProps {
   onOpenImportWord: () => void;
   onOpenLeaderboard: () => void;
   leaderboardCount: number;
+  onOpenStatistics?: () => void;
   onOpenLessons?: () => void;
   fontSize?: 'normal' | 'large' | 'xlarge';
   onChangeFontSize?: (size: 'normal' | 'large' | 'xlarge') => void;
@@ -45,6 +47,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenImportWord,
   onOpenLeaderboard,
   leaderboardCount,
+  onOpenStatistics,
   onOpenLessons,
   isOnline = true,
   onOpenPWAInfo,
@@ -145,6 +148,22 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
           </button>
 
+          {/* Mục Thống Kê & Gửi Link Làm Bài Cho Học Sinh */}
+          {onOpenStatistics && (
+            <button
+              type="button"
+              onClick={onOpenStatistics}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/20 text-indigo-200 border border-indigo-400/60 hover:bg-indigo-500/30 hover:text-white transition-colors whitespace-nowrap font-bold shadow-xs cursor-pointer"
+              title="Thống kê kết quả học sinh theo đề, mỗi học sinh làm những đề nào & gửi link vercel.app"
+            >
+              <BarChart3 className="w-3.5 h-3.5 text-indigo-300" />
+              <span>Thống Kê</span>
+              <span className="px-1.5 py-0.2 rounded-full bg-indigo-400/30 text-indigo-100 text-[10px] font-mono">
+                {leaderboardCount}
+              </span>
+            </button>
+          )}
+
           {/* Chế độ thi / Luyện tập */}
           <button
             type="button"
@@ -217,6 +236,18 @@ export const Header: React.FC<HeaderProps> = ({
                   ))}
                 </select>
               </div>
+            )}
+
+            {onOpenStatistics && (
+              <button
+                type="button"
+                onClick={onOpenStatistics}
+                className="min-h-[36px] px-2 py-1.5 flex items-center gap-1 rounded-xl bg-indigo-500/20 border border-indigo-400/60 text-indigo-200 hover:bg-indigo-500/30 text-xs font-bold shrink-0 active:scale-95"
+                title="Mục Thống kê & Gửi link cho học sinh"
+              >
+                <BarChart3 className="w-3.5 h-3.5 text-indigo-300 shrink-0" />
+                <span className="hidden min-[380px]:inline">Thống Kê</span>
+              </button>
             )}
 
             <button

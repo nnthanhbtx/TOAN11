@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "ExamSubmission": {
+      "title": "ExamSubmission",
+      "description": "Kết quả nộp bài ôn tập Toán 11 của học sinh gửi trực tiếp từ link bài tập (ví dụ ontaptoan11.vercel.app) về hệ thống thống kê thời gian thực.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Mã định danh duy nhất của lượt nộp bài",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomCode": {
+          "type": "string",
+          "description": "Mã phòng thống kê dùng chung cho lớp học",
+          "enum": ["toan11_shared"]
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Họ và tên học sinh làm bài",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "className": {
+          "type": "string",
+          "description": "Lớp của học sinh (ví dụ: 11A1)",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "examId": {
+          "type": "string",
+          "description": "Mã đề ôn tập đã làm",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "examTitle": {
+          "type": "string",
+          "description": "Tên đề ôn tập đã làm",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "totalScore": {
+          "type": "number",
+          "description": "Tổng điểm đạt được trên thang điểm 10"
+        },
+        "part1Score": {
+          "type": "number",
+          "description": "Điểm Phần I (Trắc nghiệm 4 lựa chọn)"
+        },
+        "part2Score": {
+          "type": "number",
+          "description": "Điểm Phần II (Trắc nghiệm Đúng/Sai)"
+        },
+        "part3Score": {
+          "type": "number",
+          "description": "Điểm Phần III (Trả lời ngắn)"
+        },
+        "part4Score": {
+          "type": "number",
+          "description": "Điểm Phần IV (Tự luận ghép bước)"
+        },
+        "durationSeconds": {
+          "type": "number",
+          "description": "Thời gian làm bài tính bằng giây"
+        },
+        "rank": {
+          "type": "string",
+          "description": "Xếp loại kết quả bài làm",
+          "enum": ["Xuất sắc", "Giỏi", "Khá", "Trung bình", "Cần cố gắng"]
+        },
+        "submittedAt": {
+          "type": "string",
+          "description": "Thời điểm nộp bài theo định dạng ISO-8601",
+          "minLength": 10,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp máy chủ Firestore lúc ghi nhận bài nộp"
+        },
+        "violationCount": {
+          "type": "number",
+          "description": "Số lần vi phạm quy chế thi (chuyển tab, dùng AI...)"
+        },
+        "violationDetails": {
+          "type": "string",
+          "description": "Tóm tắt chi tiết các lần vi phạm (nếu có)",
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "id",
+        "roomCode",
+        "studentName",
+        "className",
+        "examId",
+        "examTitle",
+        "totalScore",
+        "part1Score",
+        "part2Score",
+        "part3Score",
+        "part4Score",
+        "durationSeconds",
+        "rank",
+        "submittedAt",
+        "createdAt",
+        "violationCount",
+        "violationDetails"
+      ]
+    },
+    "CustomExamCloud": {
+      "title": "CustomExamCloud",
+      "description": "Đề ôn tập tự tạo từ file Word/PDF được lưu trên đám mây để học sinh mở link làm bài từ mọi thiết bị.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Mã đề tự tạo",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomCode": {
+          "type": "string",
+          "description": "Mã phòng dùng chung",
+          "enum": ["toan11_shared"]
+        },
+        "title": {
+          "type": "string",
+          "description": "Tiêu đề của đề ôn tập",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Thời lượng làm bài (phút)"
+        },
+        "examPayloadJson": {
+          "type": "string",
+          "description": "Nội dung cấu trúc câu hỏi đề ôn tập",
+          "minLength": 10,
+          "maxLength": 350000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm tạo đề trên máy chủ"
+        }
+      },
+      "required": [
+        "id",
+        "roomCode",
+        "title",
+        "durationMinutes",
+        "examPayloadJson",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/exam_submissions/{submissionId}": {
+      "schema": {
+        "$ref": "#/entities/ExamSubmission"
+      },
+      "description": "Lưu trữ toàn bộ kết quả nộp bài ôn tập của học sinh theo thời gian thực để thống kê theo đề và theo học sinh."
+    },
+    "/custom_exams/{examId}": {
+      "schema": {
+        "$ref": "#/entities/CustomExamCloud"
+      },
+      "description": "Lưu trữ các đề ôn tập tự tạo để học sinh truy cập qua link chia sẻ."
+    }
+  }
+}
