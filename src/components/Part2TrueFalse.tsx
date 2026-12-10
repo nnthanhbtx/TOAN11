@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   XCircle,
   Bookmark,
+  Lock,
 } from 'lucide-react';
 import { playAnswerFeedbackSound, playBookmarkSound } from '../utils/audio';
 
@@ -18,7 +19,7 @@ interface Part2TrueFalseProps {
     questionId: string,
     statementLabel: 'a' | 'b' | 'c' | 'd',
     value: boolean
-  ) => void;
+  ) => boolean | void;
   isSubmitted: boolean;
   examMode: 'exam' | 'practice';
   bookmarkedQuestions: Set<string>;
@@ -59,32 +60,38 @@ export const Part2TrueFalse: React.FC<Part2TrueFalseProps> = React.memo(({
     st: { label: 'a' | 'b' | 'c' | 'd'; isCorrect: boolean },
     val: boolean
   ) => {
-    if (isSubmitted) return;
+    const currentAns = answers[qId] || { a: null, b: null, c: null, d: null };
+    // Mỗi ý a, b, c, d chỉ được chọn 1 lần duy nhất là chốt đáp án
+    if (isSubmitted || currentAns[st.label] !== null) return;
+
+    const accepted = onSelectStatement(qId, st.label, val);
+    if (accepted === false) return;
 
     // Phát âm thanh khi làm đúng và khi làm sai
     const isCorrect = val === st.isCorrect;
     playAnswerFeedbackSound(isCorrect);
-
-    onSelectStatement(qId, st.label, val);
   };
 
   return (
     <div className="space-y-5 sm:space-y-6">
       {questions.map((q, idx) => {
         const currentAns = answers[q.id] || { a: null, b: null, c: null, d: null };
-        const showSolution = isSubmitted || examMode === 'practice';
 
         // Count correct statements
         let correctCount = 0;
         let answeredCount = 0;
         q.statements.forEach((st) => {
-          if (currentAns[st.label] !== null) {
+          if (currentAns[st.label] !== null && currentAns[st.label] !== undefined) {
             answeredCount++;
             if (currentAns[st.label] === st.isCorrect) {
               correctCount++;
             }
           }
         });
+
+        const allStatementsLocked = answeredCount === q.statements.length;
+        const showFullSolution =
+          isSubmitted || (examMode === 'practice' && allStatementsLocked);
 
         return (
           <div key={q.id} id={`q-part2-${idx}`} className="space-y-3 transition-all scroll-mt-20">
@@ -108,17 +115,18 @@ export const Part2TrueFalse: React.FC<Part2TrueFalseProps> = React.memo(({
                   {answeredCount > 0 && (
                     <div
                       className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${
-                        showSolution
+                        showFullSolution
                           ? correctCount === 4
                             ? 'border-emerald-400/80 bg-emerald-500/20 text-emerald-300'
                             : 'border-amber-400/80 bg-amber-500/20 text-amber-300'
-                          : 'border-cyan-400/80 bg-cyan-500/20 text-cyan-300'
+                          : 'border-amber-400/80 bg-amber-500/20 text-amber-300'
                       }`}
                     >
+                      <Lock className="w-3.5 h-3.5" />
                       <span>
-                        {showSolution
-                          ? `Đúng ${correctCount}/4 ý`
-                          : `Đã làm ${answeredCount}/4 ý`}
+                        {showFullSolution
+                          ? `Đã chốt • Đúng ${correctCount}/4 ý`
+                          : `Đã chốt ${answeredCount}/4 ý`}
                       </span>
                     </div>
                   )}
@@ -170,17 +178,20 @@ export const Part2TrueFalse: React.FC<Part2TrueFalseProps> = React.memo(({
               <div className="space-y-3">
                 {q.statements.map((st) => {
                   const userChoice = currentAns[st.label];
-                  const hasAnswered = userChoice !== null;
+                  const hasAnswered = userChoice !== null && userChoice !== undefined;
+                  const isStatementLocked = isSubmitted || hasAnswered;
+                  const showStatementSolution =
+                    isSubmitted || (examMode === 'practice' && hasAnswered);
                   const isStatementCorrect = hasAnswered && userChoice === st.isCorrect;
 
                   let borderState =
                     'border-sky-800/60 bg-[#0b1739] hover:bg-[#112353] hover:border-sky-400';
-                  if (showSolution && hasAnswered) {
+                  if (showStatementSolution && hasAnswered) {
                     borderState = isStatementCorrect
                       ? 'border-emerald-500/80 bg-emerald-950/40 ring-1 ring-emerald-500/40'
                       : 'border-rose-500/80 bg-rose-950/40 ring-1 ring-rose-500/40';
                   } else if (hasAnswered) {
-                    borderState = 'border-cyan-500/70 bg-[#0d2250] ring-1 ring-cyan-500/30';
+                    borderState = 'border-amber-400/70 bg-[#0d2250] ring-1 ring-amber-400/30';
                   }
 
                   return (
@@ -207,51 +218,61 @@ export const Part2TrueFalse: React.FC<Part2TrueFalseProps> = React.memo(({
                         {/* Button ĐÚNG */}
                         <button
                           type="button"
-                          disabled={isSubmitted}
+                          disabled={isStatementLocked}
                           onClick={() => handleSelect(q.id, st, true)}
                           className={`min-h-[48px] flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-black text-base transition-colors duration-100 ${
                             userChoice === true
-                              ? showSolution
+                              ? showStatementSolution
                                 ? st.isCorrect
                                   ? 'bg-emerald-500 text-white ring-2 ring-emerald-300 shadow-lg shadow-emerald-950/50'
                                   : 'bg-rose-500 text-white ring-2 ring-rose-300 shadow-lg shadow-rose-950/50'
                                 : 'bg-emerald-500 text-white shadow-lg ring-2 ring-emerald-300'
+                              : isStatementLocked
+                              ? 'bg-sky-950/40 text-slate-500 border border-sky-950 opacity-50'
                               : 'bg-sky-950/80 text-sky-200 border border-sky-800 hover:border-emerald-400 hover:text-white hover:bg-emerald-950/60'
                           } ${
-                            !isSubmitted
+                            !isStatementLocked
                               ? 'cursor-pointer active:scale-95'
                               : 'cursor-default'
                           }`}
                         >
                           <Check className="w-4 h-4 stroke-[3]" />
                           <span>Đúng</span>
+                          {userChoice === true && !showStatementSolution && (
+                            <Lock className="w-3.5 h-3.5 text-white/90" />
+                          )}
                         </button>
 
                         {/* Button SAI */}
                         <button
                           type="button"
-                          disabled={isSubmitted}
+                          disabled={isStatementLocked}
                           onClick={() => handleSelect(q.id, st, false)}
                           className={`min-h-[48px] flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-black text-base transition-colors duration-100 ${
                             userChoice === false
-                              ? showSolution
+                              ? showStatementSolution
                                 ? !st.isCorrect
                                   ? 'bg-emerald-500 text-white ring-2 ring-emerald-300 shadow-lg shadow-emerald-950/50'
                                   : 'bg-rose-500 text-white ring-2 ring-rose-300 shadow-lg shadow-rose-950/50'
                                 : 'bg-rose-500 text-white shadow-lg ring-2 ring-rose-300'
+                              : isStatementLocked
+                              ? 'bg-sky-950/40 text-slate-500 border border-sky-950 opacity-50'
                               : 'bg-sky-950/80 text-sky-200 border border-sky-800 hover:border-rose-400 hover:text-white hover:bg-rose-950/60'
                           } ${
-                            !isSubmitted
+                            !isStatementLocked
                               ? 'cursor-pointer active:scale-95'
                               : 'cursor-default'
                           }`}
                         >
                           <X className="w-4 h-4 stroke-[3]" />
                           <span>Sai</span>
+                          {userChoice === false && !showStatementSolution && (
+                            <Lock className="w-3.5 h-3.5 text-white/90" />
+                          )}
                         </button>
 
                         {/* Feedback Icon */}
-                        {showSolution && hasAnswered && (
+                        {showStatementSolution && hasAnswered && (
                           <div className="col-span-2 sm:col-span-1 flex justify-end sm:ml-1">
                             {isStatementCorrect ? (
                               <CheckCircle2 className="w-6 h-6 text-emerald-400" />
@@ -266,8 +287,8 @@ export const Part2TrueFalse: React.FC<Part2TrueFalseProps> = React.memo(({
                 })}
               </div>
 
-              {/* Explanations for each statement when submitted */}
-              {showSolution && (
+              {/* Explanations for each statement when submitted or all 4 statements locked in practice mode */}
+              {showFullSolution && (
                 <div className="mt-5 pt-4 border-t border-sky-900/60 space-y-2.5">
                   <div className="p-4 rounded-xl bg-sky-950/70 border border-sky-800/80 text-sky-200 text-sm sm:text-base">
                     <div className="font-bold text-cyan-300 mb-2 flex items-center gap-2 text-base sm:text-lg">

@@ -213,6 +213,42 @@ export default function App() {
     }
     return new Set();
   });
+  const [lockedPart3, setLockedPart3] = useState<Set<string>>(() => {
+    try {
+      const savedProgress = localStorage.getItem(ACTIVE_PROGRESS_STORAGE_KEY);
+      if (savedProgress) {
+        const parsed = JSON.parse(savedProgress);
+        if (
+          parsed &&
+          parsed.selectedExamId === currentExam.id &&
+          Array.isArray(parsed.lockedPart3)
+        ) {
+          return new Set(parsed.lockedPart3);
+        }
+      }
+    } catch {
+      // ignore
+    }
+    return new Set();
+  });
+  const [lockedPart4, setLockedPart4] = useState<Set<string>>(() => {
+    try {
+      const savedProgress = localStorage.getItem(ACTIVE_PROGRESS_STORAGE_KEY);
+      if (savedProgress) {
+        const parsed = JSON.parse(savedProgress);
+        if (
+          parsed &&
+          parsed.selectedExamId === currentExam.id &&
+          Array.isArray(parsed.lockedPart4)
+        ) {
+          return new Set(parsed.lockedPart4);
+        }
+      }
+    } catch {
+      // ignore
+    }
+    return new Set();
+  });
 
   const [isImportWordOpen, setIsImportWordOpen] = useState(false);
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
@@ -500,6 +536,8 @@ export default function App() {
             isExamStarted,
             answers,
             interactedPart4: Array.from(interactedPart4),
+            lockedPart3: Array.from(lockedPart3),
+            lockedPart4: Array.from(lockedPart4),
             bookmarked: Array.from(bookmarkedQuestions),
             violations,
             timerElapsedSeconds: timerElapsedSecondsRef.current,
@@ -515,6 +553,8 @@ export default function App() {
     isSubmitted,
     answers,
     interactedPart4,
+    lockedPart3,
+    lockedPart4,
     bookmarkedQuestions,
     violations,
   ]);
@@ -708,6 +748,8 @@ export default function App() {
     setScoreDetail(null);
     setBookmarkedQuestions(new Set());
     setInteractedPart4(new Set());
+    setLockedPart3(new Set());
+    setLockedPart4(new Set());
     setActiveFilterPart('all');
     examStartTimeRef.current = null;
     timerElapsedSecondsRef.current = 0;
@@ -1207,18 +1249,23 @@ export default function App() {
               </div>
             </div>
 
-            {/* Phần I: Trắc nghiệm */}
+            {/* Phần I: Trắc nghiệm (chỉ được chọn đáp án 1 lần là chốt đáp án) */}
             {(activeFilterPart === 'all' || activeFilterPart === 'part1') && (
               <section id="section-part1">
                 <Part1MultipleChoice
                   questions={currentExam.part1}
                   selectedAnswers={answers.part1}
                   onSelectAnswer={(qId, optKey) => {
-                    if (!ensureExamStarted()) return;
-                    setAnswers((prev) => ({
-                      ...prev,
-                      part1: { ...prev.part1, [qId]: optKey },
-                    }));
+                    if (!ensureExamStarted()) return false;
+                    if (answers.part1[qId]) return false;
+                    setAnswers((prev) => {
+                      if (prev.part1[qId]) return prev;
+                      return {
+                        ...prev,
+                        part1: { ...prev.part1, [qId]: optKey },
+                      };
+                    });
+                    return true;
                   }}
                   isSubmitted={isSubmitted}
                   examMode={examMode}
@@ -1230,24 +1277,31 @@ export default function App() {
               </section>
             )}
 
-            {/* Phần II: Đúng / Sai */}
+            {/* Phần II: Đúng / Sai (mỗi ý a, b, c, d chỉ được chọn 1 lần là chốt đáp án) */}
             {(activeFilterPart === 'all' || activeFilterPart === 'part2') && (
               <section id="section-part2">
                 <Part2TrueFalse
                   questions={currentExam.part2}
                   answers={answers.part2}
                   onSelectStatement={(qId, label, val) => {
-                    if (!ensureExamStarted()) return;
-                    setAnswers((prev) => ({
-                      ...prev,
-                      part2: {
-                        ...prev.part2,
-                        [qId]: {
-                          ...prev.part2[qId],
-                          [label]: val,
+                    if (!ensureExamStarted()) return false;
+                    const existing = answers.part2[qId]?.[label];
+                    if (existing !== null && existing !== undefined) return false;
+                    setAnswers((prev) => {
+                      const prevChoice = prev.part2[qId]?.[label];
+                      if (prevChoice !== null && prevChoice !== undefined) return prev;
+                      return {
+                        ...prev,
+                        part2: {
+                          ...prev.part2,
+                          [qId]: {
+                            ...prev.part2[qId],
+                            [label]: val,
+                          },
                         },
-                      },
-                    }));
+                      };
+                    });
+                    return true;
                   }}
                   isSubmitted={isSubmitted}
                   examMode={examMode}
@@ -1259,18 +1313,31 @@ export default function App() {
               </section>
             )}
 
-            {/* Phần III: Trả lời ngắn */}
+            {/* Phần III: Trả lời ngắn (nhập số và bấm Chốt đáp án 1 lần duy nhất) */}
             {(activeFilterPart === 'all' || activeFilterPart === 'part3') && (
               <section id="section-part3">
                 <Part3ShortAnswer
                   questions={currentExam.part3}
                   answers={answers.part3}
                   onAnswerChange={(qId, val) => {
-                    if (!ensureExamStarted()) return;
+                    if (!ensureExamStarted()) return false;
+                    if (lockedPart3.has(qId)) return false;
                     setAnswers((prev) => ({
                       ...prev,
                       part3: { ...prev.part3, [qId]: val },
                     }));
+                    return true;
+                  }}
+                  lockedQuestions={lockedPart3}
+                  onLockQuestion={(qId) => {
+                    if (!ensureExamStarted()) return false;
+                    if (lockedPart3.has(qId)) return false;
+                    setLockedPart3((prev) => {
+                      const next = new Set(prev);
+                      next.add(qId);
+                      return next;
+                    });
+                    return true;
                   }}
                   isSubmitted={isSubmitted}
                   examMode={examMode}
@@ -1282,7 +1349,7 @@ export default function App() {
               </section>
             )}
 
-            {/* Phần IV: Tự luận ghép bước */}
+            {/* Phần IV: Tự luận ghép bước (sắp xếp và bấm Chốt đáp án thứ tự 1 lần duy nhất) */}
             {currentExam.part4 &&
               currentExam.part4.length > 0 &&
               (activeFilterPart === 'all' || activeFilterPart === 'part4') && (
@@ -1291,7 +1358,8 @@ export default function App() {
                     questions={currentExam.part4}
                     answers={answers.part4}
                     onOrderChange={(qId, orderedIds) => {
-                      if (!ensureExamStarted()) return;
+                      if (!ensureExamStarted()) return false;
+                      if (lockedPart4.has(qId)) return false;
                       setInteractedPart4((prev) => {
                         const next = new Set(prev);
                         next.add(qId);
@@ -1301,6 +1369,23 @@ export default function App() {
                         ...prev,
                         part4: { ...prev.part4, [qId]: orderedIds },
                       }));
+                      return true;
+                    }}
+                    lockedQuestions={lockedPart4}
+                    onLockQuestion={(qId) => {
+                      if (!ensureExamStarted()) return false;
+                      if (lockedPart4.has(qId)) return false;
+                      setInteractedPart4((prev) => {
+                        const next = new Set(prev);
+                        next.add(qId);
+                        return next;
+                      });
+                      setLockedPart4((prev) => {
+                        const next = new Set(prev);
+                        next.add(qId);
+                        return next;
+                      });
+                      return true;
                     }}
                     isSubmitted={isSubmitted}
                     examMode={examMode}

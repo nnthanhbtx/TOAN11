@@ -2,13 +2,13 @@ import React from 'react';
 import { MultipleChoiceQuestion } from '../types/exam';
 import { MathRenderer } from './MathRenderer';
 import { TikzFigure } from './TikzFigure';
-import { CheckCircle2, XCircle, Bookmark } from 'lucide-react';
+import { CheckCircle2, XCircle, Bookmark, Lock } from 'lucide-react';
 import { playAnswerFeedbackSound, playBookmarkSound } from '../utils/audio';
 
 interface Part1MultipleChoiceProps {
   questions: MultipleChoiceQuestion[];
   selectedAnswers: Record<string, 'A' | 'B' | 'C' | 'D'>;
-  onSelectAnswer: (questionId: string, answer: 'A' | 'B' | 'C' | 'D') => void;
+  onSelectAnswer: (questionId: string, answer: 'A' | 'B' | 'C' | 'D') => boolean | void;
   isSubmitted: boolean;
   examMode: 'exam' | 'practice';
   bookmarkedQuestions: Set<string>;
@@ -45,20 +45,23 @@ export const Part1MultipleChoice: React.FC<Part1MultipleChoiceProps> = React.mem
       : 'text-[17px] sm:text-lg';
 
   const handleOptionClick = (q: MultipleChoiceQuestion, optKey: 'A' | 'B' | 'C' | 'D') => {
-    if (isSubmitted) return;
+    // Chỉ được chọn đáp án 1 lần là chốt đáp án (không cho phép chọn lại sang phương án khác)
+    if (isSubmitted || selectedAnswers[q.id]) return;
+
+    const accepted = onSelectAnswer(q.id, optKey);
+    if (accepted === false) return;
 
     // Phát âm thanh khi làm đúng và khi làm sai
     const isCorrect = optKey === q.correctAnswer;
     playAnswerFeedbackSound(isCorrect);
-
-    onSelectAnswer(q.id, optKey);
   };
 
   return (
     <div className="space-y-5 sm:space-y-6">
       {questions.map((q, idx) => {
         const currentAnswer = selectedAnswers[q.id];
-        const showSolution = isSubmitted || examMode === 'practice';
+        const isLocked = isSubmitted || Boolean(currentAnswer);
+        const showSolution = isSubmitted || (examMode === 'practice' && Boolean(currentAnswer));
         const isCorrect = currentAnswer === q.correctAnswer;
 
         return (
@@ -97,31 +100,34 @@ export const Part1MultipleChoice: React.FC<Part1MultipleChoiceProps> = React.mem
                     <span className="hidden sm:inline">PHẦN I: Trắc nghiệm nhiều phương án</span>
                   </div>
 
-                  {/* Phản hồi trạng thái Đúng/Sai nếu đã làm */}
+                  {/* Phản hồi trạng thái Chốt đáp án (1 lần duy nhất) */}
                   {currentAnswer && (
                     <div
                       className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border transition-all ${
-                        isCorrect
-                          ? 'border-emerald-400/80 bg-emerald-500/20 text-emerald-300'
-                          : showSolution
-                          ? 'border-rose-400/80 bg-rose-500/20 text-rose-300'
-                          : 'border-cyan-400/80 bg-cyan-500/20 text-cyan-300'
+                        showSolution
+                          ? isCorrect
+                            ? 'border-emerald-400/80 bg-emerald-500/20 text-emerald-300'
+                            : 'border-rose-400/80 bg-rose-500/20 text-rose-300'
+                          : 'border-amber-400/80 bg-amber-500/20 text-amber-300'
                       }`}
                     >
                       {showSolution ? (
                         isCorrect ? (
                           <>
                             <CheckCircle2 className="w-3.5 h-3.5" />
-                            <span>Làm đúng</span>
+                            <span>Đã chốt ({currentAnswer}) • Làm đúng</span>
                           </>
                         ) : (
                           <>
                             <XCircle className="w-3.5 h-3.5" />
-                            <span>Chưa đúng</span>
+                            <span>Đã chốt ({currentAnswer}) • Chưa đúng</span>
                           </>
                         )
                       ) : (
-                        <span>Đã chọn ({currentAnswer})</span>
+                        <>
+                          <Lock className="w-3.5 h-3.5" />
+                          <span>Đã chốt đáp án ({currentAnswer})</span>
+                        </>
                       )}
                     </div>
                   )}
@@ -176,34 +182,35 @@ export const Part1MultipleChoice: React.FC<Part1MultipleChoiceProps> = React.mem
                   const isOptionCorrect = opt.key === q.correctAnswer;
 
                   // Khung lựa chọn
-                  let containerStyle =
-                    'border-sky-800/60 bg-[#0b1739] hover:bg-[#112353] hover:border-sky-400 hover:shadow-xl hover:shadow-sky-950/60';
+                  let containerStyle = isLocked
+                    ? 'border-sky-950 bg-[#071126]/60 opacity-60'
+                    : 'border-sky-800/60 bg-[#0b1739] hover:bg-[#112353] hover:border-sky-400 hover:shadow-xl hover:shadow-sky-950/60';
                   // Huy hiệu chữ cái A, B, C, D (Màu vàng rực rỡ, kích thước lớn)
-                  let badgeStyle =
-                    'bg-[#f59e0b] text-[#0f172a] shadow-lg border-amber-300';
+                  let badgeStyle = isLocked
+                    ? 'bg-slate-700 text-slate-300 border-slate-600'
+                    : 'bg-[#f59e0b] text-[#0f172a] shadow-lg border-amber-300';
                   // Nội dung chữ trắng to nổi bật
-                  let contentTextStyle =
-                    'text-white font-bold font-times tracking-wide [&_.katex]:text-white [&_.katex]:text-[1.1em]';
+                  let contentTextStyle = isLocked
+                    ? 'text-slate-400 font-medium font-times [&_.katex]:text-slate-400 [&_.katex]:text-[1.08em]'
+                    : 'text-white font-bold font-times tracking-wide [&_.katex]:text-white [&_.katex]:text-[1.1em]';
 
                   if (showSolution) {
                     if (isOptionCorrect) {
                       containerStyle =
-                        'border-2 border-emerald-400 bg-emerald-950/70 ring-2 ring-emerald-500/40 shadow-emerald-950/60';
+                        'border-2 border-emerald-400 bg-emerald-950/70 ring-2 ring-emerald-500/40 shadow-emerald-950/60 opacity-100';
                       badgeStyle = 'bg-emerald-500 text-white border-emerald-300';
-                      contentTextStyle = 'text-emerald-200 font-extrabold font-times [&_.katex]:text-emerald-200 [&_.katex]:text-[1.1em]';
+                      contentTextStyle =
+                        'text-emerald-200 font-extrabold font-times [&_.katex]:text-emerald-200 [&_.katex]:text-[1.1em]';
                     } else if (isSelected) {
                       containerStyle =
-                        'border-2 border-rose-500 bg-rose-950/70 ring-2 ring-rose-500/40 shadow-rose-950/60';
+                        'border-2 border-rose-500 bg-rose-950/70 ring-2 ring-rose-500/40 shadow-rose-950/60 opacity-100';
                       badgeStyle = 'bg-rose-500 text-white border-rose-300';
-                      contentTextStyle = 'text-rose-200 font-extrabold font-times [&_.katex]:text-rose-200 [&_.katex]:text-[1.1em]';
-                    } else {
-                      containerStyle = 'border-sky-950 bg-[#071126]/60 opacity-60';
-                      badgeStyle = 'bg-slate-700 text-slate-300 border-slate-600';
-                      contentTextStyle = 'text-slate-400 font-medium font-times [&_.katex]:text-slate-400 [&_.katex]:text-[1.08em]';
+                      contentTextStyle =
+                        'text-rose-200 font-extrabold font-times [&_.katex]:text-rose-200 [&_.katex]:text-[1.1em]';
                     }
                   } else if (isSelected) {
                     containerStyle =
-                      'border-2 border-amber-400 bg-[#0f2358] shadow-xl shadow-amber-950/50 ring-2 ring-amber-400/50';
+                      'border-2 border-amber-400 bg-[#0f2358] shadow-xl shadow-amber-950/50 ring-2 ring-amber-400/50 opacity-100';
                     badgeStyle =
                       'bg-[#f59e0b] text-[#0f172a] ring-2 ring-white/90 scale-105';
                     contentTextStyle =
@@ -215,9 +222,9 @@ export const Part1MultipleChoice: React.FC<Part1MultipleChoiceProps> = React.mem
                       key={opt.key}
                       type="button"
                       onClick={() => handleOptionClick(q, opt.key)}
-                      disabled={isSubmitted}
+                      disabled={isLocked}
                       className={`flex items-center gap-3 sm:gap-4 min-h-[58px] p-3.5 sm:p-5 rounded-2xl border text-left transition-colors duration-100 select-none min-w-0 w-full ${containerStyle} ${
-                        !isSubmitted
+                        !isLocked
                           ? 'cursor-pointer active:scale-[0.99]'
                           : 'cursor-default'
                       }`}
@@ -236,6 +243,9 @@ export const Part1MultipleChoice: React.FC<Part1MultipleChoiceProps> = React.mem
                         <MathRenderer content={opt.content} />
                       </div>
 
+                      {!showSolution && isSelected && (
+                        <Lock className="w-5 h-5 text-amber-300 shrink-0 ml-1" />
+                      )}
                       {showSolution && isOptionCorrect && (
                         <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0 ml-1" />
                       )}
@@ -247,7 +257,7 @@ export const Part1MultipleChoice: React.FC<Part1MultipleChoiceProps> = React.mem
                 })}
               </div>
 
-              {/* Lời giải chi tiết khi nộp bài */}
+              {/* Lời giải chi tiết khi nộp bài hoặc sau khi đã chốt đáp án ở chế độ luyện tập */}
               {showSolution && (
                 <div className="mt-5 pt-4 border-t border-sky-900/60 space-y-2">
                   <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-200 text-sm sm:text-base">
