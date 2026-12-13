@@ -53,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenPWAInfo,
 }) => {
   const generalExams = allExams.filter(
-    (ex) => /^de-0\d+$/.test(ex.id) || ex.id.startsWith('de-custom-')
+    (ex) => /^de-(?:0\d+|ck\d+-\d+)$/.test(ex.id) || ex.id.startsWith('de-custom-')
   );
   const isCurrentLessonExam = !generalExams.some((ex) => ex.id === currentExam.id);
   const isCustomExam = currentExam.id.startsWith('de-custom-');

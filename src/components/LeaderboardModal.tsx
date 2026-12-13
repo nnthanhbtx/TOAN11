@@ -503,7 +503,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({
                 </option>
                 {allExams.map((ex) => {
                   const count = entries.filter((e) => e.examId === ex.id).length;
-                  if (count === 0 && ex.id !== selectedExamId && !/^de-0\d+$/.test(ex.id)) {
+                  if (count === 0 && ex.id !== selectedExamId && !/^de-(?:0\d+|ck\d+-\d+)$/.test(ex.id)) {
                     return null;
                   }
                   return (

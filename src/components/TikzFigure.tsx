@@ -44,6 +44,12 @@ export type TikzDiagramType =
   | 'thales_three_parallel_planes'
   | 'parallel_projection_plane'
   | 'space_two_planes_intersect'
+  | 'prism_abc_a1b1c1_oblique'
+  | 'bookshelf_3tier_thales'
+  | 'pyramid_sabcd_base_ck1_02'
+  | 'pyramid_sabcd_omn_ck1_02'
+  | 'mall_3floor_cables_thales'
+  | 'bouncing_ball_7_hits'
   | 'custom';
 
 interface TikzFigureProps {
@@ -1359,6 +1365,84 @@ export const TikzFigure: React.FC<TikzFigureProps> = React.memo(({
   \\draw[very thick, blue!80!black] (-0.5,1.4) -- (1.5,1.4) node[right] {$a$};
   \\node at (-1.8,-0.8) {$(P)$};
   \\node at (-0.4,1.8) {$(Q)$};
+\\end{tikzpicture}`;
+
+      case 'prism_abc_a1b1c1_oblique':
+        return `% TikZ: Hình lăng trụ tam giác ABC.A'B'C' (nét đứt AC, nét liền các cạnh nhìn thấy)
+\\begin{tikzpicture}[>=stealth, line join=round, line cap=round, scale=0.95]
+  \\coordinate (A) at (0,0);
+  \\coordinate (B) at (1.6,-0.9);
+  \\coordinate (C) at (3.6,0);
+  \\coordinate (A1) at (0.6,2.8);
+  \\coordinate (B1) at (2.2,1.9);
+  \\coordinate (C1) at (4.2,2.8);
+  \\draw[dashed, thick] (A)--(C);
+  \\draw[thick] (A)--(B)--(C) (A)--(A1) (B)--(B1) (C)--(C1) (A1)--(B1)--(C1)--cycle;
+  \\foreach \\p/\\pos in {A/left, B/below, C/right, A1/above left, B1/below left, C1/above right}
+    \\filldraw (\\p) circle (1.5pt) node[\\pos] {$\\p$};
+\\end{tikzpicture}`;
+
+      case 'bookshelf_3tier_thales':
+        return `% TikZ: Kệ sách gỗ 3 tầng nằm trên 3 mặt phẳng song song bị cắt bởi 2 thanh chân gỗ A,B,C và A',B',C'
+\\begin{tikzpicture}[>=stealth, line join=round, line cap=round, scale=0.9]
+  \\foreach \\y/\\name in {0/Tầng 1, 1.8/Tầng 2, 3.6/Tầng 3} {
+    \\draw[thick, fill=brown!25] (0,\\y) -- (4.2,\\y) -- (5.2,\\y+0.7) -- (1.0,\\y+0.7) -- cycle;
+    \\node[right] at (5.3,\\y+0.6) {\\small \\name};
+  }
+  \\draw[very thick, blue!80!black] (0.8,0.2) -- (1.5,3.9);
+  \\draw[very thick, red!80!black] (4.3,0.2) -- (3.3,3.9);
+\\end{tikzpicture}`;
+
+      case 'pyramid_sabcd_base_ck1_02':
+        return `% TikZ: Hình chóp S.ABCD có đáy ABCD là hình bình hành (nét đứt SA, AB, AD)
+\\begin{tikzpicture}[>=stealth, line join=round, line cap=round, scale=0.95]
+  \\coordinate (A) at (0,0);
+  \\coordinate (B) at (-1.5,-1.1);
+  \\coordinate (C) at (2.1,-1.1);
+  \\coordinate (D) at (3.6,0);
+  \\coordinate (S) at (-0.2,3.0);
+  \\draw[dashed, thick] (S)--(A) (A)--(B) (A)--(D);
+  \\draw[thick] (S)--(B) (S)--(C) (S)--(D) (B)--(C)--(D);
+  \\foreach \\p/\\pos in {S/above, A/above left, B/below left, C/below right, D/right}
+    \\filldraw (\\p) circle (1.5pt) node[\\pos] {$\\p$};
+\\end{tikzpicture}`;
+
+      case 'pyramid_sabcd_omn_ck1_02':
+        return `% TikZ: Hình chóp S.ABCD đáy hình bình hành tâm O, M là trung điểm SC, N là trung điểm SD
+\\begin{tikzpicture}[>=stealth, line join=round, line cap=round, scale=0.95]
+  \\coordinate (A) at (0,0);
+  \\coordinate (B) at (-1.5,-1.1);
+  \\coordinate (C) at (2.1,-1.1);
+  \\coordinate (D) at (3.6,0);
+  \\coordinate (O) at (1.05,-0.55);
+  \\coordinate (S) at (-0.2,3.0);
+  \\coordinate (M) at (0.95,0.95);
+  \\coordinate (N) at (1.7,1.5);
+  \\draw[dashed, thick] (S)--(A) (A)--(B) (A)--(D) (A)--(C) (B)--(D);
+  \\draw[dashed, very thick, red!80!black] (O)--(M);
+  \\draw[very thick, blue!80!black] (M)--(N);
+  \\draw[thick] (S)--(B) (S)--(C) (S)--(D) (B)--(C)--(D);
+  \\foreach \\p/\\pos in {S/above, A/above left, B/below left, C/below right, D/right, O/below, M/left, N/above right}
+    \\filldraw (\\p) circle (1.5pt) node[\\pos] {$\\p$};
+\\end{tikzpicture}`;
+
+      case 'mall_3floor_cables_thales':
+        return `% TikZ: Ba mặt phẳng sàn Tầng trệt, Tầng 1, Tầng 2 song song và 2 dây cáp A,B,C và M,N,P
+\\begin{tikzpicture}[>=stealth, line join=round, line cap=round, scale=0.9]
+  \\foreach \\y/\\name in {0/Tầng trệt, 1.8/Tầng 1, 3.6/Tầng 2} {
+    \\draw[thick, fill=cyan!8] (0,\\y) -- (4.2,\\y) -- (5.2,\\y+0.7) -- (1.0,\\y+0.7) -- cycle;
+    \\node[right] at (5.3,\\y+0.6) {\\small \\name};
+  }
+  \\draw[very thick, blue!80!black] (0.8,0.2) -- (1.6,3.9);
+  \\draw[very thick, red!80!black] (4.3,0.2) -- (3.1,3.9);
+\\end{tikzpicture}`;
+
+      case 'bouncing_ball_7_hits':
+        return `% TikZ: Quả bóng thả rơi từ h_0 = 12 m và nảy lên 3/5 độ cao trước đó đến khi chạm đất lần thứ 7
+\\begin{tikzpicture}[>=stealth, scale=0.85]
+  \\draw[thick] (0,0) -- (10.5,0);
+  \\draw[dashed, blue!70!black] (1,4) -- (1,0);
+  \\filldraw[red] (1,4) circle (3pt) node[above] {$h_0 = 12\\text{ m}$};
 \\end{tikzpicture}`;
 
       default:
@@ -3730,6 +3814,473 @@ export const TikzFigure: React.FC<TikzFigureProps> = React.memo(({
             <text x="172" y="60" fill="#0f172a" fontFamily={MATH_SERIF} fontSize="15" fontStyle="italic" fontWeight="bold">
               (Q)
             </text>
+          </svg>
+        );
+
+      case 'prism_abc_a1b1c1_oblique':
+        return (
+          <svg
+            viewBox="0 0 390 270"
+            className="w-full max-w-sm mx-auto h-auto select-none rounded-lg bg-white border border-slate-300 shadow-xs"
+          >
+            {/* Lăng trụ tam giác xiên ABC.A'B'C': A(65,192), B(160,242), C(295,192), A'(98,42), B'(193,92), C'(328,42) */}
+            <polygon points="98,42 193,92 328,42" fill="#f1f5f9" stroke="#0f172a" strokeWidth="1.9" />
+            {/* Cạnh khuất AC nét đứt */}
+            <line x1="65" y1="192" x2="295" y2="192" stroke="#334155" strokeWidth="1.6" strokeDasharray="5 4" />
+            {/* Các cạnh nhìn thấy nét liền */}
+            <line x1="98" y1="42" x2="65" y2="192" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1="193" y1="92" x2="160" y2="242" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1="328" y1="42" x2="295" y2="192" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1="65" y1="192" x2="160" y2="242" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1="160" y1="242" x2="295" y2="192" stroke="#0f172a" strokeWidth="1.9" />
+            {[
+              { x: 65, y: 192, label: 'A', dx: -14, dy: 5 },
+              { x: 160, y: 242, label: 'B', dx: 0, dy: 16 },
+              { x: 295, y: 192, label: 'C', dx: 14, dy: 5 },
+              { x: 98, y: 42, label: "A'", dx: -15, dy: -2 },
+              { x: 193, y: 92, label: "B'", dx: -16, dy: 10 },
+              { x: 328, y: 42, label: "C'", dx: 16, dy: -2 },
+            ].map((pt) => (
+              <g key={pt.label}>
+                <circle cx={pt.x} cy={pt.y} r="3" fill="#0f172a" />
+                <text
+                  x={pt.x + pt.dx}
+                  y={pt.y + pt.dy}
+                  fill="#0f172a"
+                  fontFamily={MATH_SERIF}
+                  fontSize="15"
+                  fontStyle="italic"
+                  fontWeight="bold"
+                  textAnchor="middle"
+                >
+                  {pt.label}
+                </text>
+              </g>
+            ))}
+          </svg>
+        );
+
+      case 'bookshelf_3tier_thales':
+        return (
+          <svg
+            viewBox="0 0 470 295"
+            className="w-full max-w-md mx-auto h-auto select-none rounded-lg bg-white border border-slate-300 shadow-xs"
+          >
+            {/* 3 mặt ván kệ sách gỗ song song: Tầng 1 (dưới), Tầng 2 (giữa), Tầng 3 (trên) */}
+            {[
+              { yFront: 274, yBack: 224, name: 'Tầng 1' },
+              { yFront: 174, yBack: 124, name: 'Tầng 2' },
+              { yFront: 74, yBack: 24, name: 'Tầng 3' },
+            ].map((tier) => (
+              <g key={tier.name}>
+                {/* Mặt trên tấm ván gỗ */}
+                <polygon
+                  points={`30,${tier.yFront} 312,${tier.yFront} 388,${tier.yBack} 106,${tier.yBack}`}
+                  fill="#ead4b7"
+                  stroke="#7c5633"
+                  strokeWidth="1.5"
+                />
+                {/* Độ dày cạnh trước */}
+                <polygon
+                  points={`30,${tier.yFront} 312,${tier.yFront} 312,${tier.yFront + 8} 30,${tier.yFront + 8}`}
+                  fill="#b58352"
+                  stroke="#7c5633"
+                  strokeWidth="1.2"
+                />
+                {/* Độ dày cạnh phải */}
+                <polygon
+                  points={`312,${tier.yFront} 388,${tier.yBack} 388,${tier.yBack + 8} 312,${tier.yFront + 8}`}
+                  fill="#9b6c3e"
+                  stroke="#7c5633"
+                  strokeWidth="1.2"
+                />
+                <text
+                  x="400"
+                  y={tier.yBack + 12}
+                  fill="#1e293b"
+                  fontFamily={MATH_SERIF}
+                  fontSize="14"
+                  fontWeight="bold"
+                >
+                  {tier.name}
+                </text>
+              </g>
+            ))}
+
+            {/* Thanh chân gỗ 1 (màu xanh dương) đi qua A(78,260), B(106,160), C(134,60) */}
+            {/* Đoạn A -> mép sau Tầng 2 (nhìn thấy) */}
+            <line x1="72" y1="281" x2="78" y2="260" stroke="#1d4ed8" strokeWidth="2.6" strokeDasharray="4 3" />
+            <line x1="78" y1="260" x2="101" y2="178" stroke="#1d4ed8" strokeWidth="2.8" />
+            <line x1="101" y1="178" x2="106" y2="160" stroke="#1d4ed8" strokeWidth="2.4" strokeDasharray="4 3" />
+            <line x1="106" y1="160" x2="129" y2="78" stroke="#1d4ed8" strokeWidth="2.8" />
+            <line x1="129" y1="78" x2="134" y2="60" stroke="#1d4ed8" strokeWidth="2.4" strokeDasharray="4 3" />
+            <line x1="134" y1="60" x2="140" y2="38" stroke="#1d4ed8" strokeWidth="2.8" />
+
+            {/* Thanh chân gỗ 2 (màu đỏ) không đồng phẳng đi qua A'(326,256), B'(286,156), C'(246,56) */}
+            <line x1="333" y1="274" x2="326" y2="256" stroke="#dc2626" strokeWidth="2.6" strokeDasharray="4 3" />
+            <line x1="326" y1="256" x2="295" y2="178" stroke="#dc2626" strokeWidth="2.8" />
+            <line x1="295" y1="178" x2="286" y2="156" stroke="#dc2626" strokeWidth="2.4" strokeDasharray="4 3" />
+            <line x1="286" y1="156" x2="255" y2="78" stroke="#dc2626" strokeWidth="2.8" />
+            <line x1="255" y1="78" x2="246" y2="56" stroke="#dc2626" strokeWidth="2.4" strokeDasharray="4 3" />
+            <line x1="246" y1="56" x2="238" y2="36" stroke="#dc2626" strokeWidth="2.8" />
+
+            {/* Nhãn kích thước trong hộp trắng viền màu giống hình SGK/đề thi */}
+            <g>
+              <rect x="103" y="202" width="54" height="22" rx="4" fill="#ffffff" stroke="#1d4ed8" strokeWidth="1.2" />
+              <text x="130" y="217" fill="#1d4ed8" fontFamily={MATH_SERIF} fontSize="13" fontWeight="bold" textAnchor="middle">
+                40 cm
+              </text>
+            </g>
+            <g>
+              <rect x="130" y="102" width="54" height="22" rx="4" fill="#ffffff" stroke="#1d4ed8" strokeWidth="1.2" />
+              <text x="157" y="117" fill="#1d4ed8" fontFamily={MATH_SERIF} fontSize="13" fontWeight="bold" textAnchor="middle">
+                32 cm
+              </text>
+            </g>
+            <g>
+              <rect x="235" y="198" width="54" height="22" rx="4" fill="#ffffff" stroke="#dc2626" strokeWidth="1.2" />
+              <text x="262" y="213" fill="#dc2626" fontFamily={MATH_SERIF} fontSize="13" fontWeight="bold" textAnchor="middle">
+                45 cm
+              </text>
+            </g>
+            <g>
+              <rect x="206" y="98" width="46" height="22" rx="4" fill="#ffffff" stroke="#dc2626" strokeWidth="1.2" />
+              <text x="229" y="113" fill="#dc2626" fontFamily={MATH_SERIF} fontSize="13" fontWeight="bold" textAnchor="middle">
+                ? cm
+              </text>
+            </g>
+
+            {/* Các giao điểm A, B, C và A', B', C' */}
+            {[
+              { x: 78, y: 260, label: 'A', dx: -15, dy: 4, color: '#1d4ed8' },
+              { x: 106, y: 160, label: 'B', dx: -15, dy: 4, color: '#1d4ed8' },
+              { x: 134, y: 60, label: 'C', dx: -15, dy: 4, color: '#1d4ed8' },
+              { x: 326, y: 256, label: "A'", dx: 16, dy: -2, color: '#dc2626' },
+              { x: 286, y: 156, label: "B'", dx: 16, dy: -2, color: '#dc2626' },
+              { x: 246, y: 56, label: "C'", dx: 16, dy: -2, color: '#dc2626' },
+            ].map((pt) => (
+              <g key={pt.label}>
+                <circle cx={pt.x} cy={pt.y} r="3.4" fill={pt.color} stroke="#ffffff" strokeWidth="1" />
+                <text
+                  x={pt.x + pt.dx}
+                  y={pt.y + pt.dy}
+                  fill={pt.color}
+                  fontFamily={MATH_SERIF}
+                  fontSize="15"
+                  fontStyle="italic"
+                  fontWeight="bold"
+                  textAnchor="middle"
+                >
+                  {pt.label}
+                </text>
+              </g>
+            ))}
+          </svg>
+        );
+
+      case 'pyramid_sabcd_base_ck1_02':
+        return (
+          <svg
+            viewBox="0 0 410 265"
+            className="w-full max-w-md mx-auto h-auto select-none rounded-lg bg-white border border-slate-300 shadow-xs"
+          >
+            {/* S(142,32), A(155,172), B(72,228), C(262,228), D(345,172) */}
+            <polygon points="142,32 72,228 262,228 345,172" fill="#f8fafc" stroke="none" />
+            {/* Cạnh khuất SA, AB, AD nét đứt */}
+            <line x1="142" y1="32" x2="155" y2="172" stroke="#334155" strokeWidth="1.6" strokeDasharray="5 4" />
+            <line x1="155" y1="172" x2="72" y2="228" stroke="#334155" strokeWidth="1.6" strokeDasharray="5 4" />
+            <line x1="155" y1="172" x2="345" y2="172" stroke="#334155" strokeWidth="1.6" strokeDasharray="5 4" />
+            {/* Các cạnh nhìn thấy nét liền */}
+            <line x1="142" y1="32" x2="72" y2="228" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1="142" y1="32" x2="262" y2="228" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1="142" y1="32" x2="345" y2="172" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1="72" y1="228" x2="262" y2="228" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1="262" y1="228" x2="345" y2="172" stroke="#0f172a" strokeWidth="1.9" />
+            {[
+              { x: 142, y: 32, label: 'S', dx: 0, dy: -9 },
+              { x: 155, y: 172, label: 'A', dx: -13, dy: -5 },
+              { x: 72, y: 228, label: 'B', dx: -14, dy: 12 },
+              { x: 262, y: 228, label: 'C', dx: 12, dy: 14 },
+              { x: 345, y: 172, label: 'D', dx: 14, dy: 4 },
+            ].map((pt) => (
+              <g key={pt.label}>
+                <circle cx={pt.x} cy={pt.y} r="3" fill="#0f172a" />
+                <text
+                  x={pt.x + pt.dx}
+                  y={pt.y + pt.dy}
+                  fill="#0f172a"
+                  fontFamily={MATH_SERIF}
+                  fontSize="15"
+                  fontStyle="italic"
+                  fontWeight="bold"
+                  textAnchor="middle"
+                >
+                  {pt.label}
+                </text>
+              </g>
+            ))}
+          </svg>
+        );
+
+      case 'pyramid_sabcd_omn_ck1_02':
+        return (
+          <svg
+            viewBox="0 0 420 270"
+            className="w-full max-w-md mx-auto h-auto select-none rounded-lg bg-white border border-slate-300 shadow-xs"
+          >
+            {/* S(142,32), A(155,172), B(72,232), C(262,232), D(345,172), O(208.5,202), M(202,132), N(243.5,102) */}
+            <polygon points="142,32 72,232 262,232 345,172" fill="#f8fafc" stroke="none" />
+            {/* Cạnh khuất SA, AB, AD, AC, BD nét đứt */}
+            <line x1="142" y1="32" x2="155" y2="172" stroke="#334155" strokeWidth="1.6" strokeDasharray="5 4" />
+            <line x1="155" y1="172" x2="72" y2="232" stroke="#334155" strokeWidth="1.6" strokeDasharray="5 4" />
+            <line x1="155" y1="172" x2="345" y2="172" stroke="#334155" strokeWidth="1.6" strokeDasharray="5 4" />
+            <line x1="155" y1="172" x2="262" y2="232" stroke="#475569" strokeWidth="1.4" strokeDasharray="4 4" />
+            <line x1="72" y1="232" x2="345" y2="172" stroke="#475569" strokeWidth="1.4" strokeDasharray="4 4" />
+            {/* Đoạn OM màu đỏ nét đứt (nằm trong hình chóp) */}
+            <line x1="208.5" y1="202" x2="202" y2="132" stroke="#dc2626" strokeWidth="2.1" strokeDasharray="5 3" />
+            {/* Các cạnh nhìn thấy nét liền */}
+            <line x1="142" y1="32" x2="72" y2="232" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1="142" y1="32" x2="262" y2="232" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1="142" y1="32" x2="345" y2="172" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1="72" y1="232" x2="262" y2="232" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1="262" y1="232" x2="345" y2="172" stroke="#0f172a" strokeWidth="1.9" />
+            {/* Đoạn MN màu xanh dương nét liền nằm trên mặt bên (SCD) */}
+            <line x1="202" y1="132" x2="243.5" y2="102" stroke="#1d4ed8" strokeWidth="2.2" />
+            {[
+              { x: 142, y: 32, label: 'S', dx: 0, dy: -9, color: '#0f172a' },
+              { x: 155, y: 172, label: 'A', dx: -13, dy: -5, color: '#0f172a' },
+              { x: 72, y: 232, label: 'B', dx: -14, dy: 12, color: '#0f172a' },
+              { x: 262, y: 232, label: 'C', dx: 12, dy: 14, color: '#0f172a' },
+              { x: 345, y: 172, label: 'D', dx: 14, dy: 4, color: '#0f172a' },
+              { x: 208.5, y: 202, label: 'O', dx: 0, dy: 17, color: '#dc2626' },
+              { x: 202, y: 132, label: 'M', dx: -14, dy: 2, color: '#dc2626' },
+              { x: 243.5, y: 102, label: 'N', dx: 14, dy: -4, color: '#1d4ed8' },
+            ].map((pt) => (
+              <g key={pt.label}>
+                <circle cx={pt.x} cy={pt.y} r="3" fill={pt.color} />
+                <text
+                  x={pt.x + pt.dx}
+                  y={pt.y + pt.dy}
+                  fill={pt.color}
+                  fontFamily={MATH_SERIF}
+                  fontSize="15"
+                  fontStyle="italic"
+                  fontWeight="bold"
+                  textAnchor="middle"
+                >
+                  {pt.label}
+                </text>
+              </g>
+            ))}
+          </svg>
+        );
+
+      case 'mall_3floor_cables_thales':
+        return (
+          <svg
+            viewBox="0 0 475 295"
+            className="w-full max-w-md mx-auto h-auto select-none rounded-lg bg-white border border-slate-300 shadow-xs"
+          >
+            {/* 3 mặt sàn song song: Tầng trệt, Tầng 1, Tầng 2 */}
+            {[
+              { yFront: 274, yBack: 224, name: 'Tầng trệt' },
+              { yFront: 174, yBack: 124, name: 'Tầng 1' },
+              { yFront: 74, yBack: 24, name: 'Tầng 2' },
+            ].map((tier) => (
+              <g key={tier.name}>
+                <polygon
+                  points={`30,${tier.yFront} 312,${tier.yFront} 388,${tier.yBack} 106,${tier.yBack}`}
+                  fill="#e6f2fa"
+                  stroke="#475569"
+                  strokeWidth="1.5"
+                />
+                <polygon
+                  points={`30,${tier.yFront} 312,${tier.yFront} 312,${tier.yFront + 7} 30,${tier.yFront + 7}`}
+                  fill="#94a3b8"
+                  stroke="#475569"
+                  strokeWidth="1.1"
+                />
+                <polygon
+                  points={`312,${tier.yFront} 388,${tier.yBack} 388,${tier.yBack + 7} 312,${tier.yFront + 7}`}
+                  fill="#64748b"
+                  stroke="#475569"
+                  strokeWidth="1.1"
+                />
+                <text
+                  x="398"
+                  y={tier.yBack + 12}
+                  fill="#1e293b"
+                  fontFamily={MATH_SERIF}
+                  fontSize="14"
+                  fontWeight="bold"
+                >
+                  {tier.name}
+                </text>
+              </g>
+            ))}
+
+            {/* Dây cáp 1 (xanh dương) A(88,260), B(116,160), C(144,60) */}
+            <line x1="88" y1="260" x2="111" y2="178" stroke="#1d4ed8" strokeWidth="2.8" />
+            <line x1="111" y1="178" x2="116" y2="160" stroke="#1d4ed8" strokeWidth="2.3" strokeDasharray="4 3" />
+            <line x1="116" y1="160" x2="139" y2="78" stroke="#1d4ed8" strokeWidth="2.8" />
+            <line x1="139" y1="78" x2="144" y2="60" stroke="#1d4ed8" strokeWidth="2.3" strokeDasharray="4 3" />
+            <line x1="144" y1="60" x2="150" y2="40" stroke="#1d4ed8" strokeWidth="2.8" />
+
+            {/* Dây cáp 2 (đỏ) M(324,256), N(284,156), P(244,56) */}
+            <line x1="324" y1="256" x2="293" y2="178" stroke="#dc2626" strokeWidth="2.8" />
+            <line x1="293" y1="178" x2="284" y2="156" stroke="#dc2626" strokeWidth="2.3" strokeDasharray="4 3" />
+            <line x1="284" y1="156" x2="253" y2="78" stroke="#dc2626" strokeWidth="2.8" />
+            <line x1="253" y1="78" x2="244" y2="56" stroke="#dc2626" strokeWidth="2.3" strokeDasharray="4 3" />
+            <line x1="244" y1="56" x2="236" y2="38" stroke="#dc2626" strokeWidth="2.8" />
+
+            {/* Nhãn kích thước */}
+            <g>
+              <rect x="115" y="200" width="52" height="22" rx="4" fill="#ffffff" stroke="#1d4ed8" strokeWidth="1.2" />
+              <text x="141" y="215" fill="#1d4ed8" fontFamily={MATH_SERIF} fontSize="13" fontWeight="bold" textAnchor="middle">
+                3,6 m
+              </text>
+            </g>
+            <g>
+              <rect x="144" y="100" width="52" height="22" rx="4" fill="#ffffff" stroke="#1d4ed8" strokeWidth="1.2" />
+              <text x="170" y="115" fill="#1d4ed8" fontFamily={MATH_SERIF} fontSize="13" fontWeight="bold" textAnchor="middle">
+                4,5 m
+              </text>
+            </g>
+            <g>
+              <rect x="157" y="42" width="76" height="22" rx="4" fill="#fff1f2" stroke="#dc2626" strokeWidth="1.2" />
+              <text x="195" y="57" fill="#dc2626" fontFamily={MATH_SERIF} fontSize="12.5" fontWeight="bold" textAnchor="middle">
+                MP = 10,8 m
+              </text>
+            </g>
+            <g>
+              <rect x="255" y="196" width="44" height="22" rx="4" fill="#ffffff" stroke="#dc2626" strokeWidth="1.2" />
+              <text x="277" y="211" fill="#dc2626" fontFamily={MATH_SERIF} fontSize="13" fontWeight="bold" textAnchor="middle">
+                ? m
+              </text>
+            </g>
+
+            {[
+              { x: 88, y: 260, label: 'A', dx: -15, dy: 4, color: '#1d4ed8' },
+              { x: 116, y: 160, label: 'B', dx: -15, dy: 4, color: '#1d4ed8' },
+              { x: 144, y: 60, label: 'C', dx: -15, dy: 4, color: '#1d4ed8' },
+              { x: 324, y: 256, label: 'M', dx: 16, dy: 2, color: '#dc2626' },
+              { x: 284, y: 156, label: 'N', dx: 16, dy: 2, color: '#dc2626' },
+              { x: 244, y: 56, label: 'P', dx: 16, dy: -2, color: '#dc2626' },
+            ].map((pt) => (
+              <g key={pt.label}>
+                <circle cx={pt.x} cy={pt.y} r="3.4" fill={pt.color} stroke="#ffffff" strokeWidth="1" />
+                <text
+                  x={pt.x + pt.dx}
+                  y={pt.y + pt.dy}
+                  fill={pt.color}
+                  fontFamily={MATH_SERIF}
+                  fontSize="15"
+                  fontStyle="italic"
+                  fontWeight="bold"
+                  textAnchor="middle"
+                >
+                  {pt.label}
+                </text>
+              </g>
+            ))}
+          </svg>
+        );
+
+      case 'bouncing_ball_7_hits':
+        return (
+          <svg
+            viewBox="0 0 510 250"
+            className="w-full max-w-lg mx-auto h-auto select-none rounded-lg bg-white border border-slate-300 shadow-xs"
+          >
+            <defs>
+              <marker id="ball-down-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 L 2 5 z" fill="#1d4ed8" />
+              </marker>
+              <marker id="ball-hit-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 L 2 5 z" fill="#dc2626" />
+              </marker>
+              <pattern id="ground-hatch-ball" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" strokeWidth="1.2" />
+              </pattern>
+            </defs>
+
+            {/* Mặt đất nằm ngang có gạch chéo */}
+            <rect x="20" y="212" width="465" height="9" fill="url(#ground-hatch-ball)" />
+            <line x1="20" y1="212" x2="485" y2="212" stroke="#0f172a" strokeWidth="2" />
+
+            {/* Đường thả rơi thẳng đứng từ h0 = 12 m xuống Lần 1 */}
+            <line x1="65" y1="42" x2="65" y2="206" stroke="#1d4ed8" strokeWidth="2.1" strokeDasharray="5 4" markerEnd="url(#ball-down-arrow)" />
+            <circle cx="65" cy="36" r="7.5" fill="#dc2626" stroke="#991b1b" strokeWidth="1.2" />
+            <text x="82" y="24" fill="#dc2626" fontFamily={MATH_SERIF} fontSize="14" fontWeight="bold" textAnchor="middle">
+              h₀ = 12 m
+            </text>
+
+            {/* 6 cung parabol nảy liên tiếp đến Lần 7 */}
+            {/* h1 = 104px, h2 = 62px, h3 = 37px, h4 = 22px, h5 = 14px, h6 = 9px */}
+            <path d="M 65 212 Q 108 16 151 212" fill="none" stroke="#1d4ed8" strokeWidth="2.1" />
+            <path d="M 151 212 Q 186 92 221 212" fill="none" stroke="#1d4ed8" strokeWidth="2.1" />
+            <path d="M 221 212 Q 251 140 281 212" fill="none" stroke="#1d4ed8" strokeWidth="2.1" />
+            <path d="M 281 212 Q 306 168 331 212" fill="none" stroke="#1d4ed8" strokeWidth="2.1" />
+            <path d="M 331 212 Q 351 184 371 212" fill="none" stroke="#1d4ed8" strokeWidth="2.1" />
+            <path d="M 371 212 Q 388 194 405 212" fill="none" stroke="#1d4ed8" strokeWidth="2.1" />
+
+            {/* Chiều cao đỉnh từng lần nảy */}
+            <circle cx="108" cy="114" r="2.8" fill="#dc2626" />
+            <text x="108" y="102" fill="#1e293b" fontFamily={MATH_SERIF} fontSize="13" fontStyle="italic" fontWeight="bold" textAnchor="middle">
+              h₁ = (3/5)h₀
+            </text>
+            <circle cx="186" cy="152" r="2.5" fill="#dc2626" />
+            <text x="186" y="142" fill="#1e293b" fontFamily={MATH_SERIF} fontSize="13" fontStyle="italic" fontWeight="bold" textAnchor="middle">
+              h₂
+            </text>
+            <circle cx="251" cy="176" r="2.5" fill="#dc2626" />
+            <text x="251" y="166" fill="#1e293b" fontFamily={MATH_SERIF} fontSize="13" fontStyle="italic" fontWeight="bold" textAnchor="middle">
+              h₃
+            </text>
+            <text x="388" y="191" fill="#1e293b" fontFamily={MATH_SERIF} fontSize="12" fontStyle="italic" fontWeight="bold" textAnchor="middle">
+              h₆
+            </text>
+
+            {/* Các điểm chạm đất từ Lần 1 đến Lần 7 */}
+            {[
+              { x: 65, label: 'Lần 1' },
+              { x: 151, label: 'Lần 2' },
+              { x: 221, label: 'Lần 3' },
+              { x: 281, label: '4' },
+              { x: 331, label: '5' },
+              { x: 371, label: '6' },
+              { x: 405, label: 'Lần 7' },
+            ].map((hit, idx) => (
+              <g key={hit.label}>
+                <circle
+                  cx={hit.x}
+                  cy="212"
+                  r={idx === 6 ? 6 : 3}
+                  fill={idx === 6 ? '#dc2626' : '#0f172a'}
+                />
+                <text
+                  x={hit.x}
+                  y="236"
+                  fill={idx === 6 ? '#dc2626' : '#0f172a'}
+                  fontFamily={MATH_SERIF}
+                  fontSize="12.5"
+                  fontWeight={idx === 0 || idx === 6 ? 'bold' : 'normal'}
+                  textAnchor="middle"
+                >
+                  {hit.label}
+                </text>
+              </g>
+            ))}
+
+            {/* Hộp ghi chú Chạm đất lần thứ 7 */}
+            <rect x="392" y="132" width="96" height="36" rx="6" fill="#fff1f2" stroke="#dc2626" strokeWidth="1.4" />
+            <text x="440" y="147" fill="#dc2626" fontFamily={MATH_SERIF} fontSize="12.5" fontWeight="bold" textAnchor="middle">
+              Chạm đất
+            </text>
+            <text x="440" y="162" fill="#dc2626" fontFamily={MATH_SERIF} fontSize="12.5" fontWeight="bold" textAnchor="middle">
+              lần thứ 7
+            </text>
+            <line x1="426" y1="168" x2="409" y2="202" stroke="#dc2626" strokeWidth="1.8" markerEnd="url(#ball-hit-arrow)" />
           </svg>
         );
 
