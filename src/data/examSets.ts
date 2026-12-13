@@ -5723,6 +5723,7 @@ export const examSets: ExamSet[] = [
         topic: 'Quan hệ song song trong hình chóp đáy hình bình hành',
         prompt:
           'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M, N$ lần lượt là trung điểm của các cạnh $SA$ và $SB$. Xét tính đúng sai của các khẳng định sau:',
+        tikzType: 'pyramid_sabcd_omn_sasb_ck1_03',
         statements: [
           {
             id: 'a',
@@ -5814,6 +5815,7 @@ export const examSets: ExamSet[] = [
         topic: 'Định lí Thalès trong không gian',
         prompt:
           'Một kệ trang trí gồm ba mặt phẳng $(\\alpha), (\\beta), (\\gamma)$ đôi một song song với nhau (mặt $(\\beta)$ nằm giữa hai mặt $(\\alpha)$ và $(\\gamma)$). Hai thanh đỡ thẳng $d_1, d_2$ cắt ba mặt phẳng $(\\alpha), (\\beta), (\\gamma)$ lần lượt tại $A, B, C$ và $A\', B\', C\'$. Biết $AB = 24\\text{ cm}$, $BC = 36\\text{ cm}$ và $A\'C\' = 75\\text{ cm}$. Tính độ dài đoạn thẳng $A\'B\'$ (đơn vị: cm).',
+        tikzType: 'shelf_3planes_thales_ck1_03',
         acceptableAnswers: ['30'],
         unit: 'cm',
         explanation:
@@ -5842,6 +5844,7 @@ export const examSets: ExamSet[] = [
         topic: 'Tổng cấp số nhân lùi vô hạn',
         prompt:
           'Một quả bóng cao su được thả rơi thẳng đứng từ độ cao $12\\text{ m}$ so với mặt đất. Sau mỗi lần chạm đất, quả bóng nảy lên độ cao bằng $\\dfrac{3}{5}$ độ cao của lần rơi ngay trước đó. Giả sử quả bóng luôn chuyển động theo phương thẳng đứng và cứ tiếp tục nảy như vậy mãi mãi. Tính tổng quãng đường quả bóng đã đi được (đơn vị: mét).',
+        tikzType: 'bouncing_ball_infinite_ck1_03',
         acceptableAnswers: ['48'],
         unit: 'm',
         explanation:
@@ -5917,6 +5920,7 @@ export const examSets: ExamSet[] = [
         problemStatement:
           'Câu 2 (Tự luận — 0,75 điểm): Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với đáy lớn $AB$ ($AB \\parallel CD$, $AB > CD$). Gọi $M$ là trung điểm của cạnh $SD$.\na) Tìm giao tuyến của hai mặt phẳng $(SAD)$ và $(SBC)$.\nb) Tìm giao điểm của đường thẳng $BM$ và mặt phẳng $(SAC)$.',
         conclusionTarget: 'Xác định giao tuyến $(SAD) \\cap (SBC)$ và giao điểm $BM \\cap (SAC)$.',
+        tikzType: 'pyramid_trapezoid_m_ck1_03',
         steps: [
           {
             id: 'ck1-d3-p4-q2-s1',
@@ -5961,6 +5965,7 @@ export const examSets: ExamSet[] = [
         problemStatement:
           'Câu 3 (Tự luận — 0,75 điểm): Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M, N$ lần lượt là trung điểm của các cạnh $SA$ và $SD$.\na) Chứng minh mặt phẳng $(OMN)$ song song với mặt phẳng $(SBC)$.\nb) Tìm giao tuyến của hai mặt phẳng $(OMN)$ và $(SAB)$.',
         conclusionTarget: 'Chứng minh $(OMN) \\parallel (SBC)$ và xác định giao tuyến $(OMN) \\cap (SAB)$.',
+        tikzType: 'pyramid_sabcd_omn_sasd_ck1_03',
         steps: [
           {
             id: 'ck1-d3-p4-q3-s1',
@@ -6043,7 +6048,574 @@ export const examSets: ExamSet[] = [
       },
     ],
   },
+  // ============================================================================
+  // ĐỀ ÔN CK1 04: ĐỀ ÔN TẬP CUỐI HỌC KÌ I TOÁN 11 — ĐỀ 04
+  // ============================================================================
+  {
+    id: 'de-ck1-04',
+    title: 'đề ôn ck1 04',
+    subtitle: 'Đề Ôn Tập Cuối Học Kỳ I Toán 11 — Lượng Giác, Dãy Số, Thống Kê, Quan Hệ Song Song & Giới Hạn - Liên Tục',
+    grade: 11,
+    durationMinutes: 90,
+    totalPoints: 10,
+    description:
+      'Đề ôn tập cuối học kỳ I môn Toán lớp 11 chuẩn cấu trúc 4 phần (12 câu trắc nghiệm, 2 câu đúng/sai, 4 câu trả lời ngắn, 4 câu tự luận ghép bước): Lượng giác, Dãy số - Cấp số cộng - Cấp số nhân, Mẫu số liệu ghép nhóm, Quan hệ song song trong không gian, Phép chiếu song song, Giới hạn và Hàm số liên tục.',
+    part1: [
+      {
+        id: 'ck1-d4-p1-q1',
+        part: 'part1',
+        number: 1,
+        topic: 'Góc lượng giác (đổi radian sang độ)',
+        prompt: 'Đổi số đo của góc $\\alpha = \\dfrac{5\\pi}{6}$ (radian) sang đơn vị độ ta được',
+        options: [
+          { key: 'A', content: '$120^\\circ$.' },
+          { key: 'B', content: '$150^\\circ$.' },
+          { key: 'C', content: '$135^\\circ$.' },
+          { key: 'D', content: '$210^\\circ$.' },
+        ],
+        correctAnswer: 'B',
+        explanation:
+          'Áp dụng công thức đổi từ radian sang độ: $\\alpha = \\dfrac{5\\pi}{6} \\cdot \\dfrac{180^\\circ}{\\pi} = 5 \\cdot 30^\\circ = 150^\\circ$.',
+        pedagogicalTip: 'Đổi từ radian sang độ bằng cách thay $\\pi$ bằng $180^\\circ$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d4-p1-q2',
+        part: 'part1',
+        number: 2,
+        topic: 'Tập giá trị của hàm số lượng giác',
+        prompt: 'Tập giá trị của hàm số $y = \\sin x$ là',
+        options: [
+          { key: 'A', content: '$[-1; 1]$.' },
+          { key: 'B', content: '$\\mathbb{R}$.' },
+          { key: 'C', content: '$(0; +\\infty)$.' },
+          { key: 'D', content: '$[-1; 1)$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Với mọi $x \\in \\mathbb{R}$, ta luôn có $-1 \\le \\sin x \\le 1$ và $\\sin x$ nhận mọi giá trị trên đoạn $[-1; 1]$. Do đó tập giá trị của hàm số $y = \\sin x$ là $[-1; 1]$.',
+        pedagogicalTip: 'Cả hai hàm số $y = \\sin x$ và $y = \\cos x$ đều có tập xác định $\\mathbb{R}$ và tập giá trị $[-1; 1]$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d4-p1-q3',
+        part: 'part1',
+        number: 3,
+        topic: 'Tính tăng, giảm của dãy số',
+        prompt: 'Trong các dãy số $(u_n)$ cho bởi công thức số hạng tổng quát dưới đây, dãy số nào là dãy số giảm?',
+        options: [
+          { key: 'A', content: '$u_n = 3n + 1$.' },
+          { key: 'B', content: '$u_n = 2^n$.' },
+          { key: 'C', content: '$u_n = \\dfrac{2}{n}$.' },
+          { key: 'D', content: '$u_n = (-2)^n$.' },
+        ],
+        correctAnswer: 'C',
+        explanation:
+          'Với $u_n = \\dfrac{2}{n}$, ta có $u_{n+1} - u_n = \\dfrac{2}{n + 1} - \\dfrac{2}{n} = \\dfrac{-2}{n(n + 1)} < 0$ với mọi $n \\in \\mathbb{N}^*$. Do đó $(u_n)$ là dãy số giảm.',
+        pedagogicalTip: 'Dãy số $(u_n)$ là dãy số giảm khi và chỉ khi $u_{n+1} < u_n$ với mọi $n \\in \\mathbb{N}^*$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d4-p1-q4',
+        part: 'part1',
+        number: 4,
+        topic: 'Nhận biết cấp số cộng',
+        prompt: 'Dãy số nào sau đây là một cấp số cộng?',
+        options: [
+          { key: 'A', content: '$2;\\ 4;\\ 8;\\ 16;\\ 32$.' },
+          { key: 'B', content: '$10;\\ 7;\\ 4;\\ 1;\\ -2$.' },
+          { key: 'C', content: '$1;\\ 4;\\ 9;\\ 16;\\ 25$.' },
+          { key: 'D', content: '$3;\\ -3;\\ 3;\\ -3;\\ 3$.' },
+        ],
+        correctAnswer: 'B',
+        explanation:
+          'Dãy số $10;\\ 7;\\ 4;\\ 1;\\ -2$ có hiệu hai số hạng liên tiếp không đổi: $7 - 10 = 4 - 7 = 1 - 4 = (-2) - 1 = -3$, nên là cấp số cộng với công sai $d = -3$.',
+        pedagogicalTip: 'Kiểm tra hiệu $u_{n+1} - u_n$: nếu bằng hằng số $d$ (có thể dương, âm hoặc bằng $0$) thì là cấp số cộng.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d4-p1-q5',
+        part: 'part1',
+        number: 5,
+        topic: 'Độ dài nhóm của mẫu số liệu ghép nhóm',
+        prompt:
+          'Khảo sát chiều cao (đơn vị: cm) của một số học sinh lớp 11B thu được mẫu số liệu ghép nhóm sau:\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline \\textbf{Chiều cao (cm)} & [150; 155) & [155; 160) & [160; 165) & [165; 170) & [170; 175) \\\\ \\hline \\textbf{Số học sinh} & 6 & 12 & 14 & 8 & 4 \\\\ \\hline \\end{array}$$\nĐộ dài của mỗi nhóm trong mẫu số liệu ghép nhóm trên bằng',
+        options: [
+          { key: 'A', content: '$4$.' },
+          { key: 'B', content: '$5$.' },
+          { key: 'C', content: '$6$.' },
+          { key: 'D', content: '$14$.' },
+        ],
+        correctAnswer: 'B',
+        explanation:
+          'Độ dài của mỗi nhóm $[a_i; a_{i+1})$ bằng hiệu hai đầu mút: $155 - 150 = 160 - 155 = 5$.',
+        pedagogicalTip: 'Độ dài nhóm $[a; b)$ bằng $b - a$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d4-p1-q6',
+        part: 'part1',
+        number: 6,
+        topic: 'Cách xác định mặt phẳng trong không gian',
+        prompt: 'Trong không gian, mệnh đề nào sau đây đúng?',
+        options: [
+          { key: 'A', content: 'Hai đường thẳng phân biệt luôn cùng nằm trong một mặt phẳng.' },
+          { key: 'B', content: 'Có duy nhất một mặt phẳng đi qua một đường thẳng và một điểm không thuộc đường thẳng đó.' },
+          { key: 'C', content: 'Bốn điểm bất kì luôn cùng thuộc một mặt phẳng.' },
+          { key: 'D', content: 'Có duy nhất một mặt phẳng đi qua ba điểm thẳng hàng.' },
+        ],
+        correctAnswer: 'B',
+        explanation:
+          'Theo cách xác định mặt phẳng trong không gian: Có một và chỉ một mặt phẳng đi qua một đường thẳng và một điểm không thuộc đường thẳng đó. Các phương án A (hai đường thẳng có thể chéo nhau), C (4 đỉnh tứ diện không đồng phẳng), D (có vô số mặt phẳng qua 3 điểm thẳng hàng) đều sai.',
+        pedagogicalTip: 'Một điểm không nằm trên đường thẳng $d$ cùng với $d$ xác định duy nhất một mặt phẳng.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d4-p1-q7',
+        part: 'part1',
+        number: 7,
+        topic: 'Định nghĩa hai đường thẳng chéo nhau',
+        prompt: 'Trong không gian, hai đường thẳng được gọi là chéo nhau khi chúng',
+        options: [
+          { key: 'A', content: 'không có điểm chung và cùng nằm trong một mặt phẳng.' },
+          { key: 'B', content: 'có một điểm chung duy nhất.' },
+          { key: 'C', content: 'không cùng nằm trong bất kì mặt phẳng nào.' },
+          { key: 'D', content: 'có vô số điểm chung.' },
+        ],
+        correctAnswer: 'C',
+        explanation:
+          'Theo định nghĩa, hai đường thẳng trong không gian được gọi là chéo nhau nếu chúng không đồng phẳng, tức là không cùng nằm trong bất kì mặt phẳng nào.',
+        pedagogicalTip: 'Hai đường thẳng chéo nhau $\\Leftrightarrow$ không cùng nằm trong bất kì mặt phẳng nào.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d4-p1-q8',
+        part: 'part1',
+        number: 8,
+        topic: 'Tính chất phép chiếu song song',
+        prompt:
+          'Qua phép chiếu song song lên mặt phẳng $(P)$ theo phương $l$ (không song song với $(P)$), hình chiếu của một hình bình hành (nằm trong mặt phẳng không song song với phương chiếu $l$) là',
+        options: [
+          { key: 'A', content: 'một hình bình hành.' },
+          { key: 'B', content: 'một hình tam giác.' },
+          { key: 'C', content: 'một hình thang không phải hình bình hành.' },
+          { key: 'D', content: 'một đường thẳng.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Vì mặt phẳng chứa hình bình hành không song song với phương chiếu $l$, phép chiếu song song bảo toàn tính song song của hai cặp cạnh đối nên hình chiếu thu được là một hình bình hành.',
+        pedagogicalTip: 'Phép chiếu song song biến hình bình hành (không thuộc mặt phẳng song song với phương chiếu) thành hình bình hành.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d4-p1-q9',
+        part: 'part1',
+        number: 9,
+        topic: 'Giới hạn của dãy số hữu tỉ',
+        prompt: 'Giá trị của $\\lim \\dfrac{2n - 5}{n + 1}$ bằng',
+        options: [
+          { key: 'A', content: '$-5$.' },
+          { key: 'B', content: '$2$.' },
+          { key: 'C', content: '$1$.' },
+          { key: 'D', content: '$0$.' },
+        ],
+        correctAnswer: 'B',
+        explanation:
+          'Chia cả tử và mẫu cho $n$, ta được: $\\lim \\dfrac{2n - 5}{n + 1} = \\lim \\dfrac{2 - \\frac{5}{n}}{1 + \\frac{1}{n}} = \\dfrac{2 - 0}{1 + 0} = 2$.',
+        pedagogicalTip: 'Giới hạn của phân thức bậc nhất trên bậc nhất theo $n$ bằng tỉ số hai hệ số của $n$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d4-p1-q10',
+        part: 'part1',
+        number: 10,
+        topic: 'Hàm số liên tục trên một khoảng',
+        prompt: 'Hàm số $y = \\dfrac{2x - 1}{x + 3}$ liên tục trên khoảng nào dưới đây?',
+        options: [
+          { key: 'A', content: '$(-\\infty; 0)$.' },
+          { key: 'B', content: '$(-5; 2)$.' },
+          { key: 'C', content: '$(-3; +\\infty)$.' },
+          { key: 'D', content: '$\\mathbb{R}$.' },
+        ],
+        correctAnswer: 'C',
+        explanation:
+          'Hàm số phân thức hữu tỉ $y = \\dfrac{2x - 1}{x + 3}$ có tập xác định $D = \\mathbb{R} \\setminus \\{-3\\} = (-\\infty; -3) \\cup (-3; +\\infty)$, nên liên tục trên từng khoảng $(-\\infty; -3)$ và $(-3; +\\infty)$. Các khoảng ở A, B, D đều chứa điểm gián đoạn $x = -3$.',
+        pedagogicalTip: 'Hàm phân thức hữu tỉ liên tục trên mọi khoảng không chứa nghiệm của mẫu số.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d4-p1-q11',
+        part: 'part1',
+        number: 11,
+        topic: 'Công thức cộng lượng giác',
+        prompt:
+          'Cho $\\sin\\alpha = \\dfrac{4}{5}$ với $0 < \\alpha < \\dfrac{\\pi}{2}$. Giá trị của $\\cos\\left(\\alpha + \\dfrac{\\pi}{3}\\right)$ bằng',
+        options: [
+          { key: 'A', content: '$\\dfrac{3 - 4\\sqrt{3}}{10}$.' },
+          { key: 'B', content: '$\\dfrac{3 + 4\\sqrt{3}}{10}$.' },
+          { key: 'C', content: '$\\dfrac{4 - 3\\sqrt{3}}{10}$.' },
+          { key: 'D', content: '$\\dfrac{4 + 3\\sqrt{3}}{10}$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Vì $0 < \\alpha < \\dfrac{\\pi}{2}$ nên $\\cos\\alpha > 0$, suy ra $\\cos\\alpha = \\sqrt{1 - \\sin^2\\alpha} = \\sqrt{1 - \\left(\\dfrac{4}{5}\\right)^2} = \\dfrac{3}{5}$. Áp dụng công thức cộng: $\\cos\\left(\\alpha + \\dfrac{\\pi}{3}\\right) = \\cos\\alpha\\cos\\dfrac{\\pi}{3} - \\sin\\alpha\\sin\\dfrac{\\pi}{3} = \\dfrac{3}{5} \\cdot \\dfrac{1}{2} - \\dfrac{4}{5} \\cdot \\dfrac{\\sqrt{3}}{2} = \\dfrac{3 - 4\\sqrt{3}}{10}$.',
+        pedagogicalTip: 'Ghi nhớ dấu trừ trong công thức cộng của côsin: $\\cos(a + b) = \\cos a\\cos b - \\sin a\\sin b$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d4-p1-q12',
+        part: 'part1',
+        number: 12,
+        topic: 'Mốt của mẫu số liệu ghép nhóm',
+        prompt:
+          'Thời gian hoàn thành một bài kiểm tra (đơn vị: phút) của $50$ học sinh được thống kê trong bảng sau:\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline \\textbf{Thời gian (phút)} & [10; 15) & [15; 20) & [20; 25) & [25; 30) & [30; 35) \\\\ \\hline \\textbf{Số học sinh} & 4 & 10 & 16 & 12 & 8 \\\\ \\hline \\end{array}$$\nMốt của mẫu số liệu ghép nhóm trên bằng',
+        options: [
+          { key: 'A', content: '$22$.' },
+          { key: 'B', content: '$22,5$.' },
+          { key: 'C', content: '$23$.' },
+          { key: 'D', content: '$23,5$.' },
+        ],
+        correctAnswer: 'C',
+        explanation:
+          'Nhóm chứa mốt là nhóm $[20; 25)$ có tần số lớn nhất $n_3 = 16$. Ta có $u_3 = 20,\\ h = 5,\\ n_2 = 10,\\ n_4 = 12$. Áp dụng công thức tính mốt: $M_o = 20 + \\dfrac{16 - 10}{(16 - 10) + (16 - 12)} \\cdot 5 = 20 + \\dfrac{6}{10} \\cdot 5 = 23$.',
+        pedagogicalTip: 'Công thức mốt ghép nhóm: $M_o = u_m + \\dfrac{n_m - n_{m-1}}{(n_m - n_{m-1}) + (n_m - n_{m+1})} \\cdot h$.',
+        points: 0.25,
+      },
+    ],
+    part2: [
+      {
+        id: 'ck1-d4-p2-q1',
+        part: 'part2',
+        number: 13,
+        topic: 'Quan hệ song song trong tứ diện',
+        prompt:
+          'Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt là trung điểm của các cạnh $AB$ và $AC$; $P$ là một điểm thuộc cạnh $BD$ ($P$ khác $B$ và $D$). Xét tính đúng sai của các khẳng định sau:',
+        tikzType: 'tetrahedron_abcd_mnp_ck1_04',
+        statements: [
+          {
+            id: 'a',
+            label: 'a',
+            statement: 'Đường thẳng $MN$ song song với đường thẳng $BC$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Trong $\\triangle ABC$, $M$ và $N$ lần lượt là trung điểm của $AB$ và $AC$ nên $MN$ là đường trung bình, suy ra $MN \\parallel BC$.',
+          },
+          {
+            id: 'b',
+            label: 'b',
+            statement: 'Đường thẳng $MN$ song song với mặt phẳng $(BCD)$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Ta có $MN \\parallel BC$, $BC \\subset (BCD)$ và $MN \\not\\subset (BCD)$ nên $MN \\parallel (BCD)$.',
+          },
+          {
+            id: 'c',
+            label: 'c',
+            statement: 'Đường thẳng $MN$ song song với mặt phẳng $(ACD)$.',
+            isCorrect: false,
+            explanation:
+              'Sai. Vì $N$ là trung điểm của $AC$ nên $N \\in AC \\subset (ACD)$, còn $M \\notin (ACD)$. Do đó đường thẳng $MN$ cắt mặt phẳng $(ACD)$ tại điểm $N$.',
+          },
+          {
+            id: 'd',
+            label: 'd',
+            statement:
+              'Giao tuyến của hai mặt phẳng $(MNP)$ và $(BCD)$ là đường thẳng đi qua $P$ và song song với $BC$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Hai mặt phẳng $(MNP)$ và $(BCD)$ có điểm chung là $P$, đồng thời chứa hai đường thẳng song song $MN \\parallel BC$, nên giao tuyến của chúng là đường thẳng đi qua $P$ và song song với $BC$.',
+          },
+        ],
+        pedagogicalTip:
+          'Để kiểm tra đường thẳng $MN$ có song song với $(ACD)$ hay không, chỉ cần xem $MN$ và $(ACD)$ đã có điểm chung nào chưa (điểm $N \\in AC$).',
+      },
+      {
+        id: 'ck1-d4-p2-q2',
+        part: 'part2',
+        number: 14,
+        topic: 'Giới hạn của hàm số tại một điểm và vô cực',
+        prompt:
+          'Cho hai hàm số $f(x) = \\dfrac{3x + 1}{x - 2}$ và $g(x) = \\dfrac{x^2 - 9}{x - 3}$. Xét tính đúng sai của các khẳng định sau:',
+        statements: [
+          {
+            id: 'a',
+            label: 'a',
+            statement: '$\\lim\\limits_{x \\to 3} f(x) = 10$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Vì hàm số $f(x)$ xác định tại $x = 3$ nên $\\lim\\limits_{x \\to 3} f(x) = \\dfrac{3 \\cdot 3 + 1}{3 - 2} = \\dfrac{10}{1} = 10$.',
+          },
+          {
+            id: 'b',
+            label: 'b',
+            statement: '$\\lim\\limits_{x \\to -\\infty} f(x) = 3$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Chia tử và mẫu cho $x$, ta được $\\lim\\limits_{x \\to -\\infty} \\dfrac{3x + 1}{x - 2} = \\lim\\limits_{x \\to -\\infty} \\dfrac{3 + \\frac{1}{x}}{1 - \\frac{2}{x}} = 3$.',
+          },
+          {
+            id: 'c',
+            label: 'c',
+            statement: '$\\lim\\limits_{x \\to 2^-} f(x) = +\\infty$.',
+            isCorrect: false,
+            explanation:
+              'Sai. Khi $x \\to 2^-$, ta có $\\lim\\limits_{x \\to 2^-}(3x + 1) = 7 > 0$, $\\lim\\limits_{x \\to 2^-}(x - 2) = 0$ và $x - 2 < 0$ (vì $x < 2$). Do đó $\\lim\\limits_{x \\to 2^-} f(x) = -\\infty$.',
+          },
+          {
+            id: 'd',
+            label: 'd',
+            statement: '$\\lim\\limits_{x \\to 3} [f(x) - g(x)] = 4$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Ta có $\\lim\\limits_{x \\to 3} f(x) = 10$ và $\\lim\\limits_{x \\to 3} g(x) = \\lim\\limits_{x \\to 3} \\dfrac{(x - 3)(x + 3)}{x - 3} = \\lim\\limits_{x \\to 3}(x + 3) = 6$. Suy ra $\\lim\\limits_{x \\to 3}[f(x) - g(x)] = 10 - 6 = 4$.',
+          },
+        ],
+        pedagogicalTip:
+          'Khi $x \\to 2^-$ thì $x < 2 \\Rightarrow x - 2 < 0$, tử tiến về $7 > 0$ nên thương tiến về $-\\infty$.',
+      },
+    ],
+    part3: [
+      {
+        id: 'ck1-d4-p3-q1',
+        part: 'part3',
+        number: 15,
+        topic: 'Định lí Thalès trong không gian',
+        prompt:
+          'Một khung giá sách treo tường gồm ba mặt phẳng $(\\alpha), (\\beta), (\\gamma)$ đôi một song song với nhau (mặt $(\\beta)$ nằm giữa hai mặt $(\\alpha)$ và $(\\gamma)$). Hai thanh nẹp thẳng $d_1, d_2$ cắt ba mặt phẳng $(\\alpha), (\\beta), (\\gamma)$ lần lượt tại $A, B, C$ và $A\', B\', C\'$. Biết $AB = 18\\text{ cm}$, $AC = 45\\text{ cm}$ và $A\'B\' = 24\\text{ cm}$. Tính độ dài đoạn thẳng $B\'C\'$ (đơn vị: cm).',
+        tikzType: 'bookshelf_3planes_thales_ck1_04',
+        acceptableAnswers: ['36'],
+        unit: 'cm',
+        explanation:
+          'Vì $(\\beta)$ nằm giữa $(\\alpha)$ và $(\\gamma)$ nên $B$ nằm giữa $A$ và $C$, suy ra $BC = AC - AB = 45 - 18 = 27\\text{ (cm)}$. Theo định lí Thalès trong không gian, ta có $\\dfrac{B\'C\'}{BC} = \\dfrac{A\'B\'}{AB} \\Rightarrow B\'C\' = \\dfrac{24 \\cdot 27}{18} = 36\\text{ (cm)}$.',
+        pedagogicalTip: 'Nhớ tính $BC = AC - AB = 45 - 18 = 27\\text{ cm}$ trước khi lập tỉ số Thalès $\\dfrac{B\'C\'}{BC} = \\dfrac{A\'B\'}{AB}$.',
+        points: 0.5,
+      },
+      {
+        id: 'ck1-d4-p3-q2',
+        part: 'part3',
+        number: 16,
+        topic: 'Bài toán thực tế cấp số nhân (tăng trưởng dân số)',
+        prompt:
+          'Dân số của một địa phương năm $2026$ là $120000$ người. Giả sử tỉ lệ tăng dân số hằng năm của địa phương đó luôn giữ ổn định ở mức $2\\%$/năm. Hỏi đến năm $2030$, dân số của địa phương đó là khoảng bao nhiêu nghìn người? (Làm tròn kết quả đến hàng phần mười).',
+        acceptableAnswers: ['129,9', '129.9'],
+        unit: 'nghìn người',
+        explanation:
+          'Từ năm $2026$ đến năm $2030$ là $n = 2030 - 2026 = 4$ năm. Dân số năm $2026$ là $120$ nghìn người. Dân số đến năm $2030$ là $P_4 = 120 \\cdot (1 + 2\\%)^4 = 120 \\cdot (1,02)^4 \\approx 129,8919$ (nghìn người). Làm tròn đến hàng phần mười ta được $129,9$ nghìn người.',
+        pedagogicalTip: 'Chú ý đơn vị đề bài hỏi là "nghìn người" ($120000$ người $= 120$ nghìn người) và số chu kì là $2030 - 2026 = 4$ năm.',
+        points: 0.5,
+      },
+      {
+        id: 'ck1-d4-p3-q3',
+        part: 'part3',
+        number: 17,
+        topic: 'Tổng cấp số nhân lùi vô hạn (dãy hình vuông lồng nhau)',
+        prompt:
+          'Từ một tấm bìa hình vuông $H_1$ có cạnh bằng $8\\text{ cm}$, người ta nối trung điểm bốn cạnh của $H_1$ để tạo thành hình vuông thứ hai $H_2$; tiếp tục nối trung điểm bốn cạnh của $H_2$ để tạo thành hình vuông thứ ba $H_3$, và cứ tiếp tục quá trình như vậy mãi mãi. Tính tổng diện tích của tất cả các hình vuông $H_1, H_2, H_3, \\dots$ (đơn vị: $\\text{cm}^2$).',
+        tikzType: 'nested_squares_midpoints_ck1_04',
+        acceptableAnswers: ['128'],
+        unit: 'cm²',
+        explanation:
+          'Diện tích hình vuông $H_1$ là $S_1 = 8^2 = 64\\text{ (cm}^2)$. Khi nối trung điểm bốn cạnh của một hình vuông cạnh $a$, hình vuông mới có cạnh bằng $\\dfrac{a\\sqrt{2}}{2}$ nên diện tích bằng $\\dfrac{1}{2}$ diện tích hình vuông ngay trước đó. Do đó dãy diện tích $(S_n)$ là cấp số nhân lùi vô hạn có $S_1 = 64$ và công bội $q = \\dfrac{1}{2}$. Tổng diện tích cần tìm là $S = \\dfrac{S_1}{1 - q} = \\dfrac{64}{1 - \\frac{1}{2}} = 128\\text{ (cm}^2)$.',
+        pedagogicalTip: 'Hình vuông tạo bởi trung điểm bốn cạnh của hình vuông trước luôn có diện tích bằng đúng $\\dfrac{1}{2}$ diện tích hình vuông trước.',
+        points: 0.5,
+      },
+      {
+        id: 'ck1-d4-p3-q4',
+        part: 'part3',
+        number: 18,
+        topic: 'Giới hạn hàm số dạng vô định 0/0 chứa căn',
+        prompt:
+          'Biết $\\lim\\limits_{x \\to 2} \\dfrac{\\sqrt{2x + 5} - 3}{x - 2} = \\dfrac{a}{b}$ với $a, b \\in \\mathbb{N}^*$ và $\\dfrac{a}{b}$ là phân số tối giản. Tính giá trị của biểu thức $Q = 3a + b$.',
+        acceptableAnswers: ['6'],
+        explanation:
+          'Nhân tử và mẫu với lượng liên hợp $\\sqrt{2x + 5} + 3$: $\\lim\\limits_{x \\to 2} \\dfrac{\\sqrt{2x + 5} - 3}{x - 2} = \\lim\\limits_{x \\to 2} \\dfrac{(2x + 5) - 9}{(x - 2)(\\sqrt{2x + 5} + 3)} = \\lim\\limits_{x \\to 2} \\dfrac{2(x - 2)}{(x - 2)(\\sqrt{2x + 5} + 3)} = \\lim\\limits_{x \\to 2} \\dfrac{2}{\\sqrt{2x + 5} + 3} = \\dfrac{2}{3 + 3} = \\dfrac{1}{3}$. Suy ra $a = 1,\\ b = 3 \\Rightarrow Q = 3a + b = 3 \\cdot 1 + 3 = 6$.',
+        pedagogicalTip: 'Nhớ rút gọn phân số $\\dfrac{2}{6} = \\dfrac{1}{3}$ về phân số tối giản trước khi xác định $a, b$.',
+        points: 0.5,
+      },
+    ],
+    part4: [
+      {
+        id: 'ck1-d4-p4-q1',
+        part: 'part4',
+        number: 19,
+        topic: 'Giải phương trình lượng giác cos',
+        problemStatement:
+          'Câu 1 (Tự luận — 0,75 điểm): Giải phương trình lượng giác $2\\cos\\left(2x + \\dfrac{\\pi}{3}\\right) + 1 = 0$.',
+        conclusionTarget: 'Tìm tất cả các họ nghiệm của phương trình lượng giác đã cho.',
+        steps: [
+          {
+            id: 'ck1-d4-p4-q1-s1',
+            originalIndex: 1,
+            roleDescription: 'Đưa phương trình về dạng cơ bản cos u = cos α',
+            content:
+              'Biến đổi phương trình: $2\\cos\\left(2x + \\dfrac{\\pi}{3}\\right) + 1 = 0 \\Leftrightarrow \\cos\\left(2x + \\dfrac{\\pi}{3}\\right) = -\\dfrac{1}{2} \\Leftrightarrow \\cos\\left(2x + \\dfrac{\\pi}{3}\\right) = \\cos\\dfrac{2\\pi}{3}$.',
+          },
+          {
+            id: 'ck1-d4-p4-q1-s2',
+            originalIndex: 2,
+            roleDescription: 'Áp dụng công thức nghiệm của phương trình cos u = cos α',
+            content:
+              'Phương trình tương đương với hai trường hợp: $2x + \\dfrac{\\pi}{3} = \\dfrac{2\\pi}{3} + k2\\pi$ hoặc $2x + \\dfrac{\\pi}{3} = -\\dfrac{2\\pi}{3} + k2\\pi\\ (k \\in \\mathbb{Z})$.',
+          },
+          {
+            id: 'ck1-d4-p4-q1-s3',
+            originalIndex: 3,
+            roleDescription: 'Chuyển vế và thu gọn theo 2x',
+            content:
+              'Chuyển $\\dfrac{\\pi}{3}$ sang vế phải, ta được $2x = \\dfrac{\\pi}{3} + k2\\pi$ hoặc $2x = -\\pi + k2\\pi\\ (k \\in \\mathbb{Z})$.',
+          },
+          {
+            id: 'ck1-d4-p4-q1-s4',
+            originalIndex: 4,
+            roleDescription: 'Chia hai vế cho 2 và kết luận tập nghiệm',
+            content:
+              'Chia cả hai vế cho $2$, ta được tất cả các nghiệm của phương trình là $x = \\dfrac{\\pi}{6} + k\\pi$ hoặc $x = -\\dfrac{\\pi}{2} + k\\pi\\ (k \\in \\mathbb{Z})$.',
+          },
+        ],
+        pedagogicalTip:
+          'Phương trình $\\cos u = -\\dfrac{1}{2} = \\cos\\dfrac{2\\pi}{3}$ có hai họ nghiệm $u = \\pm\\dfrac{2\\pi}{3} + k2\\pi\\ (k \\in \\mathbb{Z})$.',
+        teacherAnalysis:
+          'Đưa về $\\cos(2x + \\frac{\\pi}{3}) = \\cos\\frac{2\\pi}{3}$ -> Tách hai họ nghiệm $\\pm\\frac{2\\pi}{3} + k2\\pi$ -> Rút $2x$ -> Chia $2$ được $x = \\frac{\\pi}{6} + k\\pi$ hoặc $x = -\\frac{\\pi}{2} + k\\pi$.',
+        points: 0.75,
+      },
+      {
+        id: 'ck1-d4-p4-q2',
+        part: 'part4',
+        number: 20,
+        topic: 'Tìm giao tuyến và giao điểm trong hình chóp đáy tứ giác lồi',
+        problemStatement:
+          'Câu 2 (Tự luận — 0,75 điểm): Cho hình chóp $S.ABCD$ có đáy $ABCD$ là tứ giác lồi không có cặp cạnh đối nào song song. Gọi $M$ là trung điểm của cạnh $SC$.\na) Tìm giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$.\nb) Tìm giao điểm của đường thẳng $AM$ và mặt phẳng $(SBD)$.',
+        conclusionTarget: 'Xác định giao tuyến $(SAB) \\cap (SCD)$ và giao điểm $AM \\cap (SBD)$.',
+        tikzType: 'pyramid_quad_m_sc_ck1_04',
+        steps: [
+          {
+            id: 'ck1-d4-p4-q2-s1',
+            originalIndex: 1,
+            roleDescription: 'Ý a: Chỉ ra điểm chung S và dựng điểm chung E = AB ∩ CD',
+            content:
+              'Ta có $S$ là điểm chung thứ nhất của $(SAB)$ và $(SCD)$. Trong mặt phẳng $(ABCD)$, vì tứ giác lồi $ABCD$ không có cặp cạnh đối nào song song nên hai đường thẳng $AB$ và $CD$ cắt nhau; gọi $E = AB \\cap CD$.',
+          },
+          {
+            id: 'ck1-d4-p4-q2-s2',
+            originalIndex: 2,
+            roleDescription: 'Ý a: Kết luận giao tuyến (SAB) ∩ (SCD) = SE',
+            content:
+              'Do $E \\in AB \\subset (SAB)$ và $E \\in CD \\subset (SCD)$ nên $E$ là điểm chung thứ hai. Vậy giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là đường thẳng $SE$.',
+          },
+          {
+            id: 'ck1-d4-p4-q2-s3',
+            originalIndex: 3,
+            roleDescription: 'Ý b: Chọn mặt phẳng phụ (SAC) và tìm giao tuyến với (SBD)',
+            content:
+              'Chọn mặt phẳng phụ $(SAC)$ chứa đường thẳng $AM$. Trong mặt phẳng $(ABCD)$, gọi $O = AC \\cap BD$. Khi đó $S$ và $O$ là hai điểm chung của $(SAC)$ và $(SBD)$ nên $(SAC) \\cap (SBD) = SO$.',
+          },
+          {
+            id: 'ck1-d4-p4-q2-s4',
+            originalIndex: 4,
+            roleDescription: 'Ý b: Dựng I = AM ∩ SO trong (SAC) và kết luận',
+            content:
+              'Trong mặt phẳng $(SAC)$, gọi $I = AM \\cap SO$. Vì $I \\in AM$ và $I \\in SO \\subset (SBD)$ nên $I = AM \\cap SO$ chính là giao điểm của đường thẳng $AM$ với mặt phẳng $(SBD)$.',
+          },
+        ],
+        pedagogicalTip:
+          'Chọn mặt phẳng phụ $(SAC)$ chứa $AM$ (vì $M \\in SC$) để tìm ngay giao tuyến $SO$ với mặt phẳng $(SBD)$.',
+        teacherAnalysis:
+          'Ý a: $S$ chung và $E = AB \\cap CD \\Rightarrow (SAB) \\cap (SCD) = SE$. Ý b: Chọn $(SAC) \\supset AM$, dựng $O = AC \\cap BD \\Rightarrow (SAC) \\cap (SBD) = SO$, lấy $I = AM \\cap SO$.',
+        points: 0.75,
+      },
+      {
+        id: 'ck1-d4-p4-q3',
+        part: 'part4',
+        number: 21,
+        topic: 'Chứng minh hai mặt phẳng song song và tìm giao tuyến trong hình hộp',
+        problemStatement:
+          'Câu 3 (Tự luận — 0,75 điểm): Cho hình hộp $ABCD.A\'B\'C\'D\'$.\na) Chứng minh mặt phẳng $(BDA\')$ song song với mặt phẳng $(B\'D\'C)$.\nb) Tìm giao tuyến của hai mặt phẳng $(BDA\')$ và $(CDD\'C\')$.',
+        conclusionTarget: 'Chứng minh $(BDA\') \\parallel (B\'D\'C)$ và xác định giao tuyến $(BDA\') \\cap (CDD\'C\')$.',
+        tikzType: 'box_abcd_bda1_b1d1c_ck1_04',
+        steps: [
+          {
+            id: 'ck1-d4-p4-q3-s1',
+            originalIndex: 1,
+            roleDescription: 'Ý a: Dùng tính chất hình bình hành chứng minh BD // B\'D\' và A\'B // D\'C',
+            content:
+              'Trong hình hộp $ABCD.A\'B\'C\'D\'$, tứ giác $BB\'D\'D$ có $BB\' \\parallel DD\'$ và $BB\' = DD\'$ nên là hình bình hành $\\Rightarrow BD \\parallel B\'D\'$. Tương tự, tứ giác $A\'BCD\'$ có $A\'D\' \\parallel BC$ và $A\'D\' = BC$ nên là hình bình hành $\\Rightarrow A\'B \\parallel D\'C$.',
+          },
+          {
+            id: 'ck1-d4-p4-q3-s2',
+            originalIndex: 2,
+            roleDescription: 'Ý a: Kết luận hai mặt phẳng (BDA\') và (B\'D\'C) song song',
+            content:
+              'Trong mặt phẳng $(BDA\')$ có hai đường thẳng cắt nhau $BD, A\'B$ lần lượt song song với hai đường thẳng $B\'D\', D\'C$ nằm trong $(B\'D\'C)$ (hai mặt phẳng không trùng nhau), suy ra $(BDA\') \\parallel (B\'D\'C)$.',
+          },
+          {
+            id: 'ck1-d4-p4-q3-s3',
+            originalIndex: 3,
+            roleDescription: 'Ý b: Chỉ ra điểm chung D và giao tuyến của (CDD\'C\') với (B\'D\'C)',
+            content:
+              'Xét hai mặt phẳng $(BDA\')$ và $(CDD\'C\')$: ta có $D$ là một điểm chung. Hơn nữa, mặt phẳng $(CDD\'C\')$ cắt hai mặt phẳng song song $(BDA\')$ và $(B\'D\'C)$, trong đó $(CDD\'C\') \\cap (B\'D\'C) = CD\'$.',
+          },
+          {
+            id: 'ck1-d4-p4-q3-s4',
+            originalIndex: 4,
+            roleDescription: 'Ý b: Kết luận giao tuyến (BDA\') ∩ (CDD\'C\')',
+            content:
+              'Theo định lí giao tuyến của một mặt phẳng với hai mặt phẳng song song, giao tuyến của hai mặt phẳng $(BDA\')$ và $(CDD\'C\')$ là đường thẳng đi qua $D$ và song song với đường thẳng $CD\'$ (cũng song song với $A\'B$).',
+          },
+        ],
+        pedagogicalTip:
+          'Trong hình hộp $ABCD.A\'B\'C\'D\'$, các cặp mặt phẳng chéo đối diện $(BDA\')$ và $(B\'D\'C)$ luôn song song với nhau.',
+        teacherAnalysis:
+          'Ý a: Chứng minh $BB\'D\'D$ và $A\'BCD\'$ là hình bình hành $\\Rightarrow BD \\parallel B\'D\'$ và $A\'B \\parallel D\'C \\Rightarrow (BDA\') \\parallel (B\'D\'C)$. Ý b: Điểm chung $D$ và $(CDD\'C\') \\cap (B\'D\'C) = CD\' \\Rightarrow$ giao tuyến qua $D$ và song song $CD\'$.',
+        points: 0.75,
+      },
+      {
+        id: 'ck1-d4-p4-q4',
+        part: 'part4',
+        number: 22,
+        topic: 'Tìm tham số để hàm số liên tục tại một điểm',
+        problemStatement:
+          'Câu 4 (Tự luận — 0,75 điểm): Cho hàm số\n$$f(x) = \\begin{cases} \\dfrac{x^2 - 4x + 3}{x - 1} & \\text{khi } x \\neq 1 \\\\ 3m + 4 & \\text{khi } x = 1 \\end{cases}$$\nTìm tất cả các giá trị thực của tham số $m$ để hàm số $f(x)$ liên tục tại điểm $x_0 = 1$.',
+        conclusionTarget: 'Tìm tất cả các giá trị thực của $m$ để $f(x)$ liên tục tại $x_0 = 1$.',
+        steps: [
+          {
+            id: 'ck1-d4-p4-q4-s1',
+            originalIndex: 1,
+            roleDescription: 'Tính giá trị của hàm số tại x₀ = 1',
+            content:
+              'Hàm số xác định trên $\\mathbb{R}$. Giá trị của hàm số tại điểm $x_0 = 1$ là $f(1) = 3m + 4$.',
+          },
+          {
+            id: 'ck1-d4-p4-q4-s2',
+            originalIndex: 2,
+            roleDescription: 'Phân tích tử thức và rút gọn biểu thức khi x ≠ 1',
+            content:
+              'Với $x \\neq 1$, ta có $f(x) = \\dfrac{x^2 - 4x + 3}{x - 1} = \\dfrac{(x - 1)(x - 3)}{x - 1} = x - 3$.',
+          },
+          {
+            id: 'ck1-d4-p4-q4-s3',
+            originalIndex: 3,
+            roleDescription: 'Tính giới hạn của hàm số khi x tiến tới 1',
+            content:
+              'Suy ra $\\lim\\limits_{x \\to 1} f(x) = \\lim\\limits_{x \\to 1} (x - 3) = 1 - 3 = -2$.',
+          },
+          {
+            id: 'ck1-d4-p4-q4-s4',
+            originalIndex: 4,
+            roleDescription: 'Áp dụng điều kiện liên tục và giải tìm tham số m',
+            content:
+              'Hàm số $f(x)$ liên tục tại $x_0 = 1 \\Leftrightarrow \\lim\\limits_{x \\to 1} f(x) = f(1) \\Leftrightarrow 3m + 4 = -2 \\Leftrightarrow 3m = -6 \\Leftrightarrow m = -2$.',
+          },
+        ],
+        pedagogicalTip:
+          'Phân tích tam thức bậc hai $x^2 - 4x + 3 = (x - 1)(x - 3)$ để khử nhân tử $(x - 1)$ trước khi tính giới hạn khi $x \\to 1$.',
+        teacherAnalysis:
+          'Tính $f(1) = 3m + 4$ -> Rút gọn $\\frac{(x-1)(x-3)}{x-1} = x - 3$ -> Tính $\\lim_{x \\to 1} f(x) = -2$ -> Giải $3m + 4 = -2 \\Rightarrow m = -2$.',
+        points: 0.75,
+      },
+    ],
+  },
 ];
+
 
 
 
