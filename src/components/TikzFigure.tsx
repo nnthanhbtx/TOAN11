@@ -5345,13 +5345,117 @@ export const TikzFigure: React.FC<TikzFigureProps> = React.memo(({
   };
 
   const renderedSvg = React.useMemo(() => renderSvgDiagram(), [type, tikzCode]);
+  const [isZoomOpen, setIsZoomOpen] = React.useState(false);
+  const [zoomLevel, setZoomLevel] = React.useState(1.35);
+
+  React.useEffect(() => {
+    if (!isZoomOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsZoomOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isZoomOpen]);
+
   if (!renderedSvg) return null;
 
   return (
-    <div className={`rounded-xl border border-sky-900/60 bg-[#060e20] p-3 sm:p-4 shadow-inner my-3 ${className}`}>
-      <div className="flex justify-center items-center overflow-x-auto">
-        {renderedSvg}
+    <>
+      <div className={`relative group rounded-xl border border-sky-900/60 bg-[#060e20] p-3 sm:p-4 shadow-inner my-3 ${className}`}>
+        <button
+          type="button"
+          onClick={() => {
+            setZoomLevel(1.35);
+            setIsZoomOpen(true);
+          }}
+          className="absolute top-2 right-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0b1739]/90 hover:bg-sky-800/90 text-sky-200 hover:text-white border border-sky-700/70 text-[11px] font-semibold transition-all shadow-sm"
+          title="Phóng to hình vẽ để xem rõ hơn"
+        >
+          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            <line x1="11" y1="8" x2="11" y2="14" />
+            <line x1="8" y1="11" x2="14" y2="11" />
+          </svg>
+          <span>Phóng to</span>
+        </button>
+        <div
+          onClick={() => {
+            setZoomLevel(1.35);
+            setIsZoomOpen(true);
+          }}
+          className="flex justify-center items-center overflow-x-auto cursor-zoom-in"
+          title="Nhấn để phóng to hình vẽ"
+        >
+          {renderedSvg}
+        </div>
       </div>
-    </div>
+
+      {isZoomOpen && (
+        <div
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm"
+          onClick={() => setIsZoomOpen(false)}
+        >
+          <div
+            className="w-full max-w-4xl rounded-2xl bg-[#071126] border border-sky-700/80 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-[#0b1739] border-b border-sky-900">
+              <span className="text-xs sm:text-sm font-bold text-sky-200">
+                Xem phóng to hình vẽ
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setZoomLevel((z) => Math.max(0.8, Number((z - 0.25).toFixed(2))))}
+                  className="px-2.5 py-1 rounded-lg bg-[#071126] hover:bg-sky-900 text-sky-200 border border-sky-800 text-xs font-bold"
+                  title="Thu nhỏ"
+                >
+                  −
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoomLevel(1)}
+                  className="px-2.5 py-1 rounded-lg bg-[#071126] hover:bg-sky-900 text-sky-200 border border-sky-800 text-xs font-mono font-bold min-w-[54px]"
+                  title="Kích thước mặc định"
+                >
+                  {Math.round(zoomLevel * 100)}%
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoomLevel((z) => Math.min(2.5, Number((z + 0.25).toFixed(2))))}
+                  className="px-2.5 py-1 rounded-lg bg-[#071126] hover:bg-sky-900 text-sky-200 border border-sky-800 text-xs font-bold"
+                  title="Phóng to thêm"
+                >
+                  +
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsZoomOpen(false)}
+                  className="ml-1 px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-500/50 text-xs font-bold"
+                  title="Đóng"
+                >
+                  Đóng ✕
+                </button>
+              </div>
+            </div>
+            <div className="overflow-auto p-4 sm:p-6 flex-1 flex items-center justify-center bg-[#060e20]">
+              <div
+                style={{
+                  transform: `scale(${zoomLevel})`,
+                  transformOrigin: 'center center',
+                  transition: 'transform 150ms ease-out',
+                }}
+                className="inline-flex justify-center items-center p-4"
+              >
+                {renderedSvg}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 });
