@@ -6614,7 +6614,1114 @@ export const examSets: ExamSet[] = [
       },
     ],
   },
+  {
+    id: 'de-ck1-05',
+    title: 'đề ôn ck1 05',
+    subtitle: 'Đề ôn tập Cuối Học Kì 1 Toán 11 — Số 05 (Đề 1 đính kèm)',
+    grade: 11,
+    durationMinutes: 90,
+    totalPoints: 10,
+    description:
+      'Đề ôn tập Cuối Học Kì 1 Toán 11 biên soạn theo Đề 1 đính kèm, chuẩn cấu trúc 4 phần (22 câu — 10,0 điểm) giống đề ôn ck1 04: 12 câu TN, 2 câu Đúng/Sai, 4 câu trả lời ngắn và 4 câu tự luận sắp xếp bước kèm hình vẽ minh hoạ đầy đủ.',
+    part1: [
+      {
+        id: 'ck1-d5-p1-q1',
+        part: 'part1',
+        number: 1,
+        topic: 'Đổi đơn vị đo góc lượng giác',
+        prompt: 'Góc có số đo $270^\\circ$ đổi sang radian là',
+        options: [
+          { key: 'A', content: '$\\pi$.' },
+          { key: 'B', content: '$\\dfrac{3\\pi}{2}$.' },
+          { key: 'C', content: '$2\\pi$.' },
+          { key: 'D', content: '$\\dfrac{3\\pi}{4}$.' },
+        ],
+        correctAnswer: 'B',
+        explanation:
+          'Áp dụng công thức đổi từ độ sang radian: $270^\\circ = 270 \\cdot \\dfrac{\\pi}{180} = \\dfrac{3\\pi}{2}\\text{ rad}$.',
+        pedagogicalTip: 'Ghi nhớ quy tắc đổi độ sang radian: nhân số đo độ với $\\dfrac{\\pi}{180}$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d5-p1-q2',
+        part: 'part1',
+        number: 2,
+        topic: 'Phương trình lượng giác cơ bản',
+        prompt: 'Phương trình $\\cos x = 1$ có tập nghiệm là',
+        options: [
+          { key: 'A', content: '$\\{k2\\pi,\\ k \\in \\mathbb{Z}\\}$.' },
+          { key: 'B', content: '$\\{k\\pi,\\ k \\in \\mathbb{Z}\\}$.' },
+          { key: 'C', content: '$\\left\\{-\\dfrac{\\pi}{2} + k2\\pi,\\ k \\in \\mathbb{Z}\\right\\}$.' },
+          { key: 'D', content: '$\\left\\{\\dfrac{\\pi}{2} + k2\\pi,\\ k \\in \\mathbb{Z}\\right\\}$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Theo công thức nghiệm đặc biệt của phương trình lượng giác cơ bản: $\\cos x = 1 \\Leftrightarrow x = k2\\pi\\ (k \\in \\mathbb{Z})$.',
+        pedagogicalTip: 'Trên đường tròn lượng giác, chỉ có đúng $1$ điểm ứng với $\\cos x = 1$ là điểm gốc $A(1; 0)$, nên chu kì là $k2\\pi$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d5-p1-q3',
+        part: 'part1',
+        number: 3,
+        topic: 'Phương trình lượng giác sin x = m',
+        prompt: 'Phương trình $\\sin x = \\dfrac{1}{2}$ có tập nghiệm là',
+        options: [
+          { key: 'A', content: '$\\left\\{\\dfrac{\\pi}{6} + k2\\pi;\\ \\dfrac{5\\pi}{6} + k2\\pi,\\ k \\in \\mathbb{Z}\\right\\}$.' },
+          { key: 'B', content: '$\\left\\{\\dfrac{\\pi}{6} + k2\\pi;\\ -\\dfrac{5\\pi}{6} + k2\\pi,\\ k \\in \\mathbb{Z}\\right\\}$.' },
+          { key: 'C', content: '$\\left\\{\\dfrac{\\pi}{6} + k\\pi;\\ \\dfrac{5\\pi}{6} + k\\pi,\\ k \\in \\mathbb{Z}\\right\\}$.' },
+          { key: 'D', content: '$\\left\\{\\dfrac{\\pi}{6} + k2\\pi;\\ -\\dfrac{\\pi}{6} + k2\\pi,\\ k \\in \\mathbb{Z}\\right\\}$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Ta có $\\sin x = \\dfrac{1}{2} \\Leftrightarrow \\sin x = \\sin\\dfrac{\\pi}{6} \\Leftrightarrow x = \\dfrac{\\pi}{6} + k2\\pi$ hoặc $x = \\pi - \\dfrac{\\pi}{6} + k2\\pi = \\dfrac{5\\pi}{6} + k2\\pi\\ (k \\in \\mathbb{Z})$.',
+        pedagogicalTip: 'Với $\\sin x = \\sin\\alpha$, hai họ nghiệm là $\\alpha + k2\\pi$ và $(\\pi - \\alpha) + k2\\pi$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d5-p1-q4',
+        part: 'part1',
+        number: 4,
+        topic: 'Giới hạn của hàm đa thức tại một điểm',
+        prompt: 'Kết quả của $\\lim\\limits_{x \\to 5} (16x - 9)$ bằng',
+        options: [
+          { key: 'A', content: '$71$.' },
+          { key: 'B', content: '$73$.' },
+          { key: 'C', content: '$80$.' },
+          { key: 'D', content: '$69$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Hàm đa thức $16x - 9$ liên tục tại $x = 5$, nên $\\lim\\limits_{x \\to 5} (16x - 9) = 16 \\cdot 5 - 9 = 80 - 9 = 71$.',
+        pedagogicalTip: 'Với hàm đa thức, chỉ cần thay trực tiếp $x = 5$ vào biểu thức.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d5-p1-q5',
+        part: 'part1',
+        number: 5,
+        topic: 'Giới hạn dạng vô định 0/0',
+        prompt: 'Kết quả của $\\lim\\limits_{x \\to -2} \\dfrac{x^2 - 4}{x + 2}$ bằng',
+        options: [
+          { key: 'A', content: '$-4$.' },
+          { key: 'B', content: '$4$.' },
+          { key: 'C', content: '$0$.' },
+          { key: 'D', content: '$-\\infty$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Ta có $\\lim\\limits_{x \\to -2} \\dfrac{x^2 - 4}{x + 2} = \\lim\\limits_{x \\to -2} \\dfrac{(x - 2)(x + 2)}{x + 2} = \\lim\\limits_{x \\to -2} (x - 2) = -2 - 2 = -4$.',
+        pedagogicalTip: 'Phân tích $x^2 - 4 = (x - 2)(x + 2)$ để khử nhân tử $(x + 2)$ ở mẫu.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d5-p1-q6',
+        part: 'part1',
+        number: 6,
+        topic: 'Giới hạn của hàm số tại vô cực',
+        prompt:
+          'Kết quả của $\\lim\\limits_{x \\to +\\infty} \\dfrac{\\sqrt{3}\\,x^2 + 4}{2x^2 + 5} = \\dfrac{\\sqrt{a}}{b}$; với $a, b$ là các số nguyên dương và $\\dfrac{a}{b}$ tối giản. Khi đó giá trị của $a^2 - 2b$ bằng',
+        options: [
+          { key: 'A', content: '$5$.' },
+          { key: 'B', content: '$-1$.' },
+          { key: 'C', content: '$4$.' },
+          { key: 'D', content: '$2$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Chia cả tử và mẫu cho $x^2$: $\\lim\\limits_{x \\to +\\infty} \\dfrac{\\sqrt{3}\\,x^2 + 4}{2x^2 + 5} = \\lim\\limits_{x \\to +\\infty} \\dfrac{\\sqrt{3} + \\frac{4}{x^2}}{2 + \\frac{5}{x^2}} = \\dfrac{\\sqrt{3}}{2}$. Suy ra $a = 3,\\ b = 2$, do đó $a^2 - 2b = 3^2 - 2 \\cdot 2 = 9 - 4 = 5$.',
+        pedagogicalTip: 'Khi bậc tử bằng bậc mẫu, giới hạn tại $+\\infty$ bằng tỉ số hệ số của số hạng bậc cao nhất.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d5-p1-q7',
+        part: 'part1',
+        number: 7,
+        topic: 'Số hạng tổng quát của cấp số cộng',
+        prompt: 'Cho cấp số cộng $(u_n)$ với số hạng đầu $u_1$ và công sai $d$. Số hạng tổng quát của cấp số cộng là',
+        options: [
+          { key: 'A', content: '$u_n = u_1 + (n - 1)d$.' },
+          { key: 'B', content: '$u_n = u_1 + (n + 1)d$.' },
+          { key: 'C', content: '$u_n = u_1 + 2d$.' },
+          { key: 'D', content: '$u_n = u_1 + nd$.' },
+        ],
+        correctAnswer: 'A',
+        explanation: 'Số hạng tổng quát của cấp số cộng $(u_n)$ là $u_n = u_1 + (n - 1)d$ với mọi $n \\ge 1$.',
+        pedagogicalTip: 'Kiểm tra nhanh với $n = 1$: $u_1 = u_1 + (1 - 1)d = u_1$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d5-p1-q8',
+        part: 'part1',
+        number: 8,
+        topic: 'Số hạng của cấp số nhân',
+        prompt:
+          'Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1 = 3$ và công bội $q = 2$. Giá trị của $u_5$ là một số thực thuộc tập hợp nào trong các tập hợp sau?',
+        options: [
+          { key: 'A', content: '$(47; 50)$.' },
+          { key: 'B', content: '$(43; 46)$.' },
+          { key: 'C', content: '$(50; 53)$.' },
+          { key: 'D', content: '$(54; 58)$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Ta có $u_5 = u_1 \\cdot q^4 = 3 \\cdot 2^4 = 3 \\cdot 16 = 48$. Vì $47 < 48 < 50$ nên $u_5 \\in (47; 50)$.',
+        pedagogicalTip: 'Công thức số hạng tổng quát cấp số nhân: $u_n = u_1 \\cdot q^{n - 1}$ nên $u_5 = u_1 q^4$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d5-p1-q9',
+        part: 'part1',
+        number: 9,
+        topic: 'Giao tuyến của hai mặt phẳng trong hình chóp',
+        prompt:
+          'Cho hình chóp $S.ABCD$ với $ABCD$ là hình thang có đáy lớn $AB$. Gọi $O$ là giao điểm của $AC$ và $BD$. Khi đó, giao tuyến của hai mặt phẳng $(SAC)$ và $(ABCD)$ là',
+        options: [
+          { key: 'A', content: 'Đường thẳng $AC$.' },
+          { key: 'B', content: 'Đường thẳng $SD$.' },
+          { key: 'C', content: 'Đường thẳng $SC$.' },
+          { key: 'D', content: 'Đường thẳng $SO$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Hai điểm $A$ và $C$ đều thuộc cả hai mặt phẳng $(SAC)$ và $(ABCD)$, nên giao tuyến của $(SAC)$ và $(ABCD)$ là đường thẳng $AC$.',
+        pedagogicalTip: 'Nhìn nhanh hai chữ cái chung trong tên hai mặt phẳng $(SAC)$ và $(ABCD)$ là $A$ và $C$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d5-p1-q10',
+        part: 'part1',
+        number: 10,
+        topic: 'Vị trí tương đối của hai đường thẳng trong không gian',
+        prompt: 'Cho tứ diện $ABCD$. Khi đó, $AC$ và $BD$ là hai đường thẳng',
+        options: [
+          { key: 'A', content: 'Chéo nhau.' },
+          { key: 'B', content: 'Song song.' },
+          { key: 'C', content: 'Trùng nhau.' },
+          { key: 'D', content: 'Cắt nhau.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Trong tứ diện $ABCD$, bốn đỉnh $A, B, C, D$ không đồng phẳng nên hai cạnh đối $AC$ và $BD$ không cùng nằm trong bất kì mặt phẳng nào, tức chúng chéo nhau.',
+        pedagogicalTip: 'Trong một tứ diện, mọi cặp cạnh đối diện ($AB$ và $CD$, $AC$ và $BD$, $AD$ và $BC$) đều chéo nhau.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d5-p1-q11',
+        part: 'part1',
+        number: 11,
+        topic: 'Hai mặt phẳng song song trong hình hộp',
+        prompt: 'Cho hình hộp $ABCD.A\'B\'C\'D\'$. Mặt phẳng $(ABA\')$ song song với mặt phẳng nào sau đây?',
+        tikzType: 'box_abcd_aba1_ck1_05',
+        options: [
+          { key: 'A', content: '$(AA\'C\')$.' },
+          { key: 'B', content: '$(CC\'D\')$.' },
+          { key: 'C', content: '$(ADD\')$.' },
+          { key: 'D', content: '$(BB\'A\')$.' },
+        ],
+        correctAnswer: 'B',
+        explanation:
+          'Mặt phẳng $(ABA\')$ chính là mặt bên $(ABB\'A\')$ của hình hộp, song song với mặt bên đối diện $(CDD\'C\')$, hay chính là mặt phẳng $(CC\'D\')$.',
+        pedagogicalTip: 'Hai mặt bên đối diện của hình hộp luôn song song với nhau: $(ABB\'A\') \\parallel (CDD\'C\')$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d5-p1-q12',
+        part: 'part1',
+        number: 12,
+        topic: 'Đường thẳng song song với mặt phẳng',
+        prompt:
+          'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông. Gọi $H, F$ lần lượt là trung điểm của $SA, SD$. Khẳng định nào sau đây là **đúng**?',
+        options: [
+          { key: 'A', content: '$HF \\parallel (SBC)$.' },
+          { key: 'B', content: '$HF \\parallel (SAD)$.' },
+          { key: 'C', content: '$HF \\parallel (SBD)$.' },
+          { key: 'D', content: '$HF \\parallel (SAC)$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Trong $\\triangle SAD$, $H$ và $F$ là trung điểm của $SA$ và $SD$ nên $HF$ là đường trung bình $\\Rightarrow HF \\parallel AD$. Mặt khác $ABCD$ là hình vuông nên $AD \\parallel BC$, suy ra $HF \\parallel BC$. Vì $BC \\subset (SBC)$ và $HF \\not\\subset (SBC)$ nên $HF \\parallel (SBC)$.',
+        pedagogicalTip: 'Tìm đường trung bình $HF \\parallel AD$, rồi nối tiếp $AD \\parallel BC \\subset (SBC)$.',
+        points: 0.25,
+      },
+    ],
+    part2: [
+      {
+        id: 'ck1-d5-p2-q1',
+        part: 'part2',
+        number: 13,
+        topic: 'Quan hệ song song, giao tuyến và thiết diện trong hình chóp',
+        prompt:
+          'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M, N, P$ lần lượt là trung điểm của $SA, AB, SD$. Xét tính đúng sai của các khẳng định sau:',
+        tikzType: 'pyramid_sabcd_mnp_ck1_05',
+        statements: [
+          {
+            id: 'a',
+            label: 'a',
+            statement: 'Giao điểm giữa đường thẳng $NP$ và mặt phẳng $(ABCD)$ là điểm $N$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Vì $N \\in AB \\subset (ABCD)$ còn $P \\in SD$ nên $P \\notin (ABCD)$. Do đó $NP \\cap (ABCD) = N$.',
+          },
+          {
+            id: 'b',
+            label: 'b',
+            statement: 'Đường thẳng $MN$ song song với mặt phẳng $(SAB)$.',
+            isCorrect: false,
+            explanation:
+              'Sai. Vì $M \\in SA \\subset (SAB)$ và $N \\in AB \\subset (SAB)$ nên đường thẳng $MN$ nằm trong mặt phẳng $(SAB)$ (tức $MN \\subset (SAB)$, không song song).',
+          },
+          {
+            id: 'c',
+            label: 'c',
+            statement: 'Giao tuyến giữa mặt phẳng $(MNP)$ và $(ABCD)$ là đường thẳng đi qua $N$ và song song với $BC$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Trong $\\triangle SAD$, $MP$ là đường trung bình nên $MP \\parallel AD \\parallel BC$. Hai mặt phẳng $(MNP)$ và $(ABCD)$ có điểm chung là $N$ và chứa hai đường thẳng song song $MP \\parallel BC$, suy ra giao tuyến của chúng là đường thẳng đi qua $N$ và song song với $BC$.',
+          },
+          {
+            id: 'd',
+            label: 'd',
+            statement:
+              'Gọi mặt phẳng $(\\alpha)$ là mặt phẳng đi qua $M, N, P$. Khi đó mặt phẳng $(\\alpha)$ cắt hình chóp $S.ABCD$ tạo ra thiết diện là hình bình hành.',
+            isCorrect: false,
+            explanation:
+              'Sai. Giao tuyến của $(\\alpha) = (MNP)$ với $(ABCD)$ đi qua trung điểm $N$ của $AB$ và song song $AD$, cắt $CD$ tại trung điểm $Q$ của $CD$. Khi đó $MP \\parallel NQ$ nhưng $MP = \\dfrac{1}{2}AD = \\dfrac{1}{2}NQ \\neq NQ$. Vậy thiết diện $MNQP$ là **hình thang**, không phải hình bình hành.',
+          },
+        ],
+        pedagogicalTip:
+          'Nhớ phân biệt: thiết diện $MNQP$ có $MP \\parallel NQ$ nhưng $MP = \\dfrac{1}{2}NQ$ nên chỉ là hình thang, không phải hình bình hành.',
+      },
+      {
+        id: 'ck1-d5-p2-q2',
+        part: 'part2',
+        number: 14,
+        topic: 'Giới hạn một bên và tính liên tục của hàm số tại một điểm',
+        prompt:
+          'Cho hàm số\n$$f(x) = \\begin{cases} \\dfrac{4x^2 - 3x - 1}{3x - 3} & \\text{khi } x < 1 \\\\ 3x - 5 & \\text{khi } x \\ge 1 \\end{cases}$$\nXét tính đúng sai của các khẳng định sau:',
+        statements: [
+          {
+            id: 'a',
+            label: 'a',
+            statement: '$f(0) = -5$.',
+            isCorrect: false,
+            explanation:
+              'Sai. Vì $x = 0 < 1$ nên ta phải thay vào nhánh trên: $f(0) = \\dfrac{4 \\cdot 0^2 - 3 \\cdot 0 - 1}{3 \\cdot 0 - 3} = \\dfrac{-1}{-3} = \\dfrac{1}{3} \\neq -5$.',
+          },
+          {
+            id: 'b',
+            label: 'b',
+            statement: '$\\lim\\limits_{x \\to 1^+} f(x) = -2$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Khi $x \\to 1^+$ (tức $x > 1$), ta dùng nhánh $f(x) = 3x - 5$, suy ra $\\lim\\limits_{x \\to 1^+} f(x) = 3 \\cdot 1 - 5 = -2$.',
+          },
+          {
+            id: 'c',
+            label: 'c',
+            statement: '$\\lim\\limits_{x \\to 1^-} f(x) = \\dfrac{5}{12}$.',
+            isCorrect: false,
+            explanation:
+              'Sai. Khi $x \\to 1^-$ (tức $x < 1$), phân tích $4x^2 - 3x - 1 = (x - 1)(4x + 1)$, ta được $\\lim\\limits_{x \\to 1^-} \\dfrac{(x - 1)(4x + 1)}{3(x - 1)} = \\lim\\limits_{x \\to 1^-} \\dfrac{4x + 1}{3} = \\dfrac{5}{3} \\neq \\dfrac{5}{12}$.',
+          },
+          {
+            id: 'd',
+            label: 'd',
+            statement: 'Hàm số $y = f(x)$ không liên tục tại $x = 1$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Vì $\\lim\\limits_{x \\to 1^+} f(x) = -2 \\neq \\dfrac{5}{3} = \\lim\\limits_{x \\to 1^-} f(x)$ nên không tồn tại $\\lim\\limits_{x \\to 1} f(x)$, suy ra hàm số không liên tục tại $x = 1$.',
+          },
+        ],
+        pedagogicalTip:
+          'Luôn kiểm tra điều kiện miền xác định ($x < 1$ hay $x \\ge 1$) trước khi thay $x = 0$ vào hàm phân nhánh!',
+      },
+    ],
+    part3: [
+      {
+        id: 'ck1-d5-p3-q1',
+        part: 'part3',
+        number: 15,
+        topic: 'Giới hạn hàm số dạng vô định 0/0',
+        prompt:
+          'Kết quả của $\\lim\\limits_{x \\to -3} \\dfrac{x^2 + 4x + 3}{\\sqrt{5}\\,x + 3\\sqrt{5}} = \\dfrac{-a}{\\sqrt{b}}$; với $a, b$ là các số nguyên dương và $\\dfrac{a}{b}$ tối giản. Tính giá trị của $3a - b^2$.',
+        acceptableAnswers: ['-19'],
+        explanation:
+          'Ta có $\\lim\\limits_{x \\to -3} \\dfrac{x^2 + 4x + 3}{\\sqrt{5}\\,x + 3\\sqrt{5}} = \\lim\\limits_{x \\to -3} \\dfrac{(x + 3)(x + 1)}{\\sqrt{5}(x + 3)} = \\lim\\limits_{x \\to -3} \\dfrac{x + 1}{\\sqrt{5}} = \\dfrac{-2}{\\sqrt{5}}$. Do $a, b \\in \\mathbb{N}^*$ và $\\dfrac{a}{b}$ tối giản nên $a = 2,\\ b = 5$. Suy ra $3a - b^2 = 3 \\cdot 2 - 5^2 = 6 - 25 = -19$.',
+        pedagogicalTip: 'Đặt nhân tử chung $\\sqrt{5}$ ở mẫu: $\\sqrt{5}\\,x + 3\\sqrt{5} = \\sqrt{5}(x + 3)$.',
+        points: 0.5,
+      },
+      {
+        id: 'ck1-d5-p3-q2',
+        part: 'part3',
+        number: 16,
+        topic: 'Tìm tham số để hàm số liên tục trên R',
+        prompt:
+          'Cho hàm số\n$$y = f(x) = \\begin{cases} \\dfrac{x^2 - x}{3 - \\sqrt{x + 8}} & \\text{khi } x > 1 \\\\ 4x - m & \\text{khi } x \\le 1 \\end{cases}$$\nTìm giá trị của tham số $m$ để hàm số đã cho liên tục trên $\\mathbb{R}$.',
+        acceptableAnswers: ['10'],
+        explanation:
+          'Hàm số liên tục trên $(-\\infty; 1)$ và $(1; +\\infty)$, nên liên tục trên $\\mathbb{R}$ khi và chỉ khi liên tục tại $x = 1$. Ta có $f(1) = \\lim\\limits_{x \\to 1^-} f(x) = 4 \\cdot 1 - m = 4 - m$. Nhân liên hợp ở nhánh $x > 1$: $\\lim\\limits_{x \\to 1^+} \\dfrac{x(x - 1)(3 + \\sqrt{x + 8})}{9 - (x + 8)} = \\lim\\limits_{x \\to 1^+} \\dfrac{x(x - 1)(3 + \\sqrt{x + 8})}{1 - x} = \\lim\\limits_{x \\to 1^+} [-x(3 + \\sqrt{x + 8})] = -1 \\cdot (3 + 3) = -6$. Điều kiện liên tục: $4 - m = -6 \\Leftrightarrow m = 10$.',
+        pedagogicalTip: 'Cẩn thận dấu trừ khi rút gọn $\\dfrac{x - 1}{1 - x} = -1$ sau khi nhân liên hợp.',
+        points: 0.5,
+      },
+      {
+        id: 'ck1-d5-p3-q3',
+        part: 'part3',
+        number: 17,
+        topic: 'Bài toán thực tế tổng cấp số nhân (quả bóng nảy)',
+        prompt:
+          'Từ độ cao $55,8\\text{ m}$ của tháp nghiêng Pisa nước Italia người ta thả một quả bóng cao su chạm xuống đất. Giả sử mỗi lần chạm đất quả bóng lại nảy lên độ cao bằng $\\dfrac{1}{5}$ độ cao mà quả bóng đạt trước đó. Tính tổng độ dài hành trình của quả bóng được thả từ lúc ban đầu cho đến khi quả bóng chạm đất lần thứ $8$ (đơn vị: m, làm tròn kết quả đến hàng phần chục).',
+        tikzType: 'pisa_ball_bounce_ck1_05',
+        acceptableAnswers: ['83,7', '83.7'],
+        unit: 'm',
+        explanation:
+          'Gọi $h_0 = 55,8\\text{ (m)}$. Từ lúc thả đến khi chạm đất lần thứ nhất, bóng rơi quãng đường $h_0$. Giữa lần chạm đất thứ $k$ và thứ $k + 1$ ($k = 1, 2, \\dots, 7$), bóng nảy lên rồi rơi xuống tổng quãng đường $2h_k = 2h_0 \\cdot \\left(\\dfrac{1}{5}\\right)^k$. Tổng quãng đường đến khi chạm đất lần thứ $8$ là:\n$$S = h_0 + 2h_0 \\sum_{k=1}^{7} \\left(\\dfrac{1}{5}\\right)^k = 55,8 \\left[1 + 2 \\cdot \\dfrac{\\frac{1}{5}\\left(1 - (\\frac{1}{5})^7\\right)}{1 - \\frac{1}{5}}\\right] = 55,8 \\left[1 + \\dfrac{1}{2}\\left(1 - \\dfrac{1}{5^7}\\right)\\right] \\approx 83,6996 \\approx 83,7\\text{ (m)}.$$',
+        pedagogicalTip: 'Chạm đất lần thứ $8$ gồm $1$ lần rơi ban đầu và $7$ chu kì nảy lên – rơi xuống (cấp số nhân $7$ số hạng với $q = \\dfrac{1}{5}$).',
+        points: 0.5,
+      },
+      {
+        id: 'ck1-d5-p3-q4',
+        part: 'part3',
+        number: 18,
+        topic: 'Giao tuyến song song và tính độ dài đoạn thẳng trong hình chóp',
+        prompt:
+          'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $AB = 8$. Gọi $M, N$ lần lượt là trung điểm $SB, SD$ và $P$ là điểm thuộc đoạn $DC$ sao cho $3DP = PC$. Giao tuyến giữa mặt phẳng $(MNP)$ và mặt phẳng $(ABCD)$ là đường thẳng $d$, biết đường thẳng $d$ cắt $BC$ tại $K$. Tính độ dài đoạn $PK$ (làm tròn kết quả đến hàng phần chục).',
+        tikzType: 'pyramid_square_mnpk_ck1_05',
+        acceptableAnswers: ['8,5', '8.5'],
+        explanation:
+          'Trong $\\triangle SBD$, $MN$ là đường trung bình nên $MN \\parallel BD$. Hai mặt phẳng $(MNP)$ và $(ABCD)$ có điểm chung là $P$ và chứa hai đường thẳng song song $MN \\parallel BD$ nên giao tuyến $d = PK$ song song với $BD$. Vì $3DP = PC$ và $DP + PC = DC = 8$ nên $DP = 2,\\ PC = 6$. Trong $\\triangle BCD$ vuông cân tại $C$, vì $PK \\parallel BD$ nên $CK = CP = 6$. Do đó $PK = \\sqrt{PC^2 + CK^2} = \\sqrt{6^2 + 6^2} = 6\\sqrt{2} \\approx 8,485 \\approx 8,5$.',
+        pedagogicalTip: 'Do $PK \\parallel BD$ và đáy là hình vuông nên $\\triangle PCK$ vuông cân tại $C \\Rightarrow PK = PC\\sqrt{2}$.',
+        points: 0.5,
+      },
+    ],
+    part4: [
+      {
+        id: 'ck1-d5-p4-q1',
+        part: 'part4',
+        number: 19,
+        topic: 'Tính giới hạn hàm số tại vô cực',
+        problemStatement:
+          'Câu 1 (Tự luận — 0,75 điểm): Tính giới hạn $L = \\lim\\limits_{x \\to +\\infty} \\dfrac{4x^2 + x + 4}{2x^2 - 3x - 5}$.',
+        conclusionTarget: 'Tìm giá trị chính xác của giới hạn $L$.',
+        steps: [
+          {
+            id: 'ck1-d5-p4-q1-s1',
+            originalIndex: 1,
+            roleDescription: 'Xác định bậc cao nhất và chia tử, mẫu cho x²',
+            content:
+              'Vì $x \\to +\\infty$ nên $x \\neq 0$. Chia cả tử thức và mẫu thức cho lũy thừa bậc cao nhất là $x^2$, ta được $L = \\lim\\limits_{x \\to +\\infty} \\dfrac{\\frac{4x^2 + x + 4}{x^2}}{\\frac{2x^2 - 3x - 5}{x^2}}$.',
+          },
+          {
+            id: 'ck1-d5-p4-q1-s2',
+            originalIndex: 2,
+            roleDescription: 'Rút gọn từng hạng tử ở tử và mẫu',
+            content:
+              'Thu gọn từng phân thức ở tử và mẫu: $L = \\lim\\limits_{x \\to +\\infty} \\dfrac{4 + \\frac{1}{x} + \\frac{4}{x^2}}{2 - \\frac{3}{x} - \\frac{5}{x^2}}$.',
+          },
+          {
+            id: 'ck1-d5-p4-q1-s3',
+            originalIndex: 3,
+            roleDescription: 'Áp dụng các giới hạn cơ bản khi x → +∞',
+            content:
+              'Do $\\lim\\limits_{x \\to +\\infty} \\dfrac{1}{x} = 0$ và $\\lim\\limits_{x \\to +\\infty} \\dfrac{1}{x^2} = 0$, ta suy ra tử tiến về $4 + 0 + 0 = 4$ và mẫu tiến về $2 - 0 - 0 = 2$.',
+          },
+          {
+            id: 'ck1-d5-p4-q1-s4',
+            originalIndex: 4,
+            roleDescription: 'Tính thương và kết luận kết quả',
+            content:
+              'Vậy $L = \\dfrac{4}{2} = 2$.',
+          },
+        ],
+        pedagogicalTip: 'Khi chia cả tử và mẫu cho $x^2$, mọi phân thức dạng $\\dfrac{c}{x^k}\\ (k \\ge 1)$ đều tiến về $0$ khi $x \\to +\\infty$.',
+        teacherAnalysis: 'Chia tử mẫu cho $x^2$ -> Rút gọn -> Dùng giới hạn cơ bản $\\lim \\frac{1}{x^k} = 0$ -> Kết luận $L = \\frac{4}{2} = 2$.',
+        points: 0.75,
+      },
+      {
+        id: 'ck1-d5-p4-q2',
+        part: 'part4',
+        number: 20,
+        topic: 'Tính giới hạn hàm số dạng vô định 0/0',
+        problemStatement:
+          'Câu 2 (Tự luận — 0,75 điểm): Tính giới hạn $K = \\lim\\limits_{x \\to 3} \\dfrac{x^2 - 4x + 3}{x - 3}$.',
+        conclusionTarget: 'Khử dạng vô định và tìm giá trị của giới hạn $K$.',
+        steps: [
+          {
+            id: 'ck1-d5-p4-q2-s1',
+            originalIndex: 1,
+            roleDescription: 'Nhận dạng dạng vô định 0/0 tại x = 3',
+            content:
+              'Khi thay $x = 3$ vào tử và mẫu ta thấy tử bằng $3^2 - 4 \\cdot 3 + 3 = 0$ và mẫu bằng $3 - 3 = 0$, nên giới hạn có dạng vô định $\\dfrac{0}{0}$.',
+          },
+          {
+            id: 'ck1-d5-p4-q2-s2',
+            originalIndex: 2,
+            roleDescription: 'Phân tích tam thức bậc hai ở tử thức thành nhân tử',
+            content:
+              'Phân tích tử thức thành nhân tử: $x^2 - 4x + 3 = (x - 3)(x - 1)$, do đó $K = \\lim\\limits_{x \\to 3} \\dfrac{(x - 3)(x - 1)}{x - 3}$.',
+          },
+          {
+            id: 'ck1-d5-p4-q2-s3',
+            originalIndex: 3,
+            roleDescription: 'Rút gọn nhân tử chung (x - 3) khi x ≠ 3',
+            content:
+              'Vì $x \\to 3$ nên $x \\neq 3$, ta rút gọn nhân tử chung $(x - 3)$ ở cả tử và mẫu, được $K = \\lim\\limits_{x \\to 3} (x - 1)$.',
+          },
+          {
+            id: 'ck1-d5-p4-q2-s4',
+            originalIndex: 4,
+            roleDescription: 'Thay x = 3 và kết luận giá trị giới hạn',
+            content:
+              'Thay $x = 3$ vào biểu thức sau khi rút gọn, ta được $K = 3 - 1 = 2$.',
+          },
+        ],
+        pedagogicalTip: 'Tam thức $x^2 - 4x + 3$ có hai nghiệm $x = 1$ và $x = 3$ nên phân tích được ngay thành $(x - 1)(x - 3)$.',
+        teacherAnalysis: 'Nhận dạng $\\frac{0}{0}$ -> Phân tích tử $(x - 3)(x - 1)$ -> Rút gọn còn $x - 1$ -> Thay $x = 3$ được $K = 2$.',
+        points: 0.75,
+      },
+      {
+        id: 'ck1-d5-p4-q3',
+        part: 'part4',
+        number: 21,
+        topic: 'Tính giá trị lượng giác của góc và công thức nhân đôi, công thức cộng',
+        problemStatement:
+          'Câu 3 (Tự luận — 0,75 điểm): Cho góc $\\alpha$ thỏa mãn $\\dfrac{\\pi}{2} < \\alpha < \\pi$ và $\\tan\\alpha = -2$. Tính giá trị của $\\cos\\alpha$, $\\sin\\alpha$, $\\tan 2\\alpha$ và $\\tan\\left(\\alpha + \\dfrac{\\pi}{4}\\right)$.',
+        conclusionTarget: 'Tính chính xác các giá trị $\\cos\\alpha,\\ \\sin\\alpha,\\ \\tan 2\\alpha$ và $\\tan\\left(\\alpha + \\dfrac{\\pi}{4}\\right)$.',
+        steps: [
+          {
+            id: 'ck1-d5-p4-q3-s1',
+            originalIndex: 1,
+            roleDescription: 'Áp dụng hệ thức liên hệ giữa tan α và cos α để tính cos²α',
+            content:
+              'Áp dụng công thức $1 + \\tan^2\\alpha = \\dfrac{1}{\\cos^2\\alpha}$, ta có $\\cos^2\\alpha = \\dfrac{1}{1 + \\tan^2\\alpha} = \\dfrac{1}{1 + (-2)^2} = \\dfrac{1}{5}$.',
+          },
+          {
+            id: 'ck1-d5-p4-q3-s2',
+            originalIndex: 2,
+            roleDescription: 'Xác định dấu ở góc phần tư thứ II để tìm cos α và sin α',
+            content:
+              'Vì $\\dfrac{\\pi}{2} < \\alpha < \\pi$ nên $\\cos\\alpha < 0$ và $\\sin\\alpha > 0$. Suy ra $\\cos\\alpha = -\\dfrac{1}{\\sqrt{5}} = -\\dfrac{\\sqrt{5}}{5}$ và $\\sin\\alpha = \\tan\\alpha \\cdot \\cos\\alpha = (-2)\\left(-\\dfrac{\\sqrt{5}}{5}\\right) = \\dfrac{2\\sqrt{5}}{5}$.',
+          },
+          {
+            id: 'ck1-d5-p4-q3-s3',
+            originalIndex: 3,
+            roleDescription: 'Áp dụng công thức nhân đôi tính tan 2α',
+            content:
+              'Áp dụng công thức nhân đôi: $\\tan 2\\alpha = \\dfrac{2\\tan\\alpha}{1 - \\tan^2\\alpha} = \\dfrac{2 \\cdot (-2)}{1 - (-2)^2} = \\dfrac{-4}{-3} = \\dfrac{4}{3}$.',
+          },
+          {
+            id: 'ck1-d5-p4-q3-s4',
+            originalIndex: 4,
+            roleDescription: 'Áp dụng công thức cộng tính tan(α + π/4) và kết luận',
+            content:
+              'Áp dụng công thức cộng: $\\tan\\left(\\alpha + \\dfrac{\\pi}{4}\\right) = \\dfrac{\\tan\\alpha + \\tan\\frac{\\pi}{4}}{1 - \\tan\\alpha\\tan\\frac{\\pi}{4}} = \\dfrac{-2 + 1}{1 - (-2) \\cdot 1} = -\\dfrac{1}{3}$.',
+          },
+        ],
+        pedagogicalTip: 'Ở góc phần tư thứ II ($\\frac{\\pi}{2} < \\alpha < \\pi$), luôn nhớ $\\sin\\alpha > 0$ và $\\cos\\alpha < 0$.',
+        teacherAnalysis: 'Tính $\\cos^2\\alpha = \\frac{1}{5}$ -> Xét dấu được $\\cos\\alpha = -\\frac{\\sqrt{5}}{5},\\ \\sin\\alpha = \\frac{2\\sqrt{5}}{5}$ -> Tính $\\tan 2\\alpha = \\frac{4}{3}$ và $\\tan(\\alpha + \\frac{\\pi}{4}) = -\\frac{1}{3}$.',
+        points: 0.75,
+      },
+      {
+        id: 'ck1-d5-p4-q4',
+        part: 'part4',
+        number: 22,
+        topic: 'Tìm giao tuyến của hai mặt phẳng trong hình chóp đáy tứ giác lồi',
+        problemStatement:
+          'Câu 4 (Tự luận — 0,75 điểm): Cho hình chóp $S.ABCD$ với đáy $ABCD$ là tứ giác lồi có các cạnh đối không song song. Gọi $M$ là một điểm trên cạnh $SA$ sao cho $AM = 2MS$; $N$ là trung điểm $SB$; $O$ là giao điểm của $AC$ và $BD$. Tìm giao tuyến của hai mặt phẳng $(MNO)$ và $(SAD)$.',
+        conclusionTarget: 'Xác định đường thẳng giao tuyến của hai mặt phẳng $(MNO)$ và $(SAD)$.',
+        tikzType: 'pyramid_quad_mno_sad_ck1_05',
+        steps: [
+          {
+            id: 'ck1-d5-p4-q4-s1',
+            originalIndex: 1,
+            roleDescription: 'Chỉ ra điểm chung thứ nhất M của hai mặt phẳng',
+            content:
+              'Ta có $M \\in (MNO)$ và $M \\in SA \\subset (SAD)$, suy ra $M$ là điểm chung thứ nhất của hai mặt phẳng $(MNO)$ và $(SAD)$.',
+          },
+          {
+            id: 'ck1-d5-p4-q4-s2',
+            originalIndex: 2,
+            roleDescription: 'Trong (SAB), dựng điểm E = MN ∩ AB',
+            content:
+              'Trong mặt phẳng $(SAB)$, vì $AM = 2MS \\Rightarrow \\dfrac{SM}{SA} = \\dfrac{1}{3} \\neq \\dfrac{1}{2} = \\dfrac{SN}{SB}$ nên $MN$ không song song với $AB$. Do đó $MN$ cắt $AB$ tại một điểm $E = MN \\cap AB$.',
+          },
+          {
+            id: 'ck1-d5-p4-q4-s3',
+            originalIndex: 3,
+            roleDescription: 'Trong (ABCD), nối EO cắt AD tại điểm chung thứ hai F',
+            content:
+              'Ta có $E \\in MN \\subset (MNO)$ và $E \\in AB \\subset (ABCD)$, đồng thời $O \\in (MNO) \\cap (ABCD)$ nên $EO = (MNO) \\cap (ABCD)$. Trong mặt phẳng $(ABCD)$, gọi $F = EO \\cap AD$.',
+          },
+          {
+            id: 'ck1-d5-p4-q4-s4',
+            originalIndex: 4,
+            roleDescription: 'Khẳng định F là điểm chung thứ hai và kết luận giao tuyến MF',
+            content:
+              'Vì $F \\in EO \\subset (MNO)$ và $F \\in AD \\subset (SAD)$ nên $F$ là điểm chung thứ hai của $(MNO)$ và $(SAD)$. Vậy giao tuyến của hai mặt phẳng $(MNO)$ và $(SAD)$ là đường thẳng $MF$.',
+          },
+        ],
+        pedagogicalTip: 'Chú ý giả thiết $AM = 2MS$ đảm bảo tỉ số $\\dfrac{SM}{SA} = \\dfrac{1}{3} \\neq \\dfrac{1}{2} = \\dfrac{SN}{SB}$, nhờ đó $MN$ chắc chắn cắt $AB$ tại $E$.',
+        teacherAnalysis: 'Điểm chung $M$ -> Dựng $E = MN \\cap AB$ trong $(SAB)$ -> Dựng $F = EO \\cap AD$ trong $(ABCD)$ -> Kết luận $(MNO) \\cap (SAD) = MF$.',
+        points: 0.75,
+      },
+    ],
+  },
+  {
+    id: 'de-ck1-06',
+    title: 'đề ôn ck1 06',
+    subtitle: 'Đề ôn tập Cuối Học Kì 1 Toán 11 — Số 06 (Đề 2 đính kèm)',
+    grade: 11,
+    durationMinutes: 90,
+    totalPoints: 10,
+    description:
+      'Đề ôn tập Cuối Học Kì 1 Toán 11 biên soạn theo Đề 2 đính kèm, chuẩn cấu trúc 4 phần (22 câu — 10,0 điểm) giống đề ôn ck1 04: 12 câu TN, 2 câu Đúng/Sai, 4 câu trả lời ngắn và 4 câu tự luận sắp xếp bước kèm hình vẽ minh hoạ đầy đủ.',
+    part1: [
+      {
+        id: 'ck1-d6-p1-q1',
+        part: 'part1',
+        number: 1,
+        topic: 'Đổi đơn vị đo góc lượng giác',
+        prompt: 'Góc có số đo $\\dfrac{5\\pi}{2}\\text{ rad}$ đổi sang đơn vị độ là',
+        options: [
+          { key: 'A', content: '$450^\\circ$.' },
+          { key: 'B', content: '$350^\\circ$.' },
+          { key: 'C', content: '$550^\\circ$.' },
+          { key: 'D', content: '$250^\\circ$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Áp dụng công thức đổi radian sang độ: $\\dfrac{5\\pi}{2} \\cdot \\dfrac{180^\\circ}{\\pi} = 5 \\cdot 90^\\circ = 450^\\circ$.',
+        pedagogicalTip: 'Thay nhanh $\\pi = 180^\\circ$ để đổi từ radian sang độ: $\\dfrac{5 \\cdot 180^\\circ}{2} = 450^\\circ$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d6-p1-q2',
+        part: 'part1',
+        number: 2,
+        topic: 'Phương trình lượng giác cơ bản',
+        prompt: 'Phương trình $\\sin x = 1$ có tập nghiệm là',
+        options: [
+          { key: 'A', content: '$\\left\\{\\dfrac{\\pi}{3} + k2\\pi,\\ k \\in \\mathbb{Z}\\right\\}$.' },
+          { key: 'B', content: '$\\{k\\pi,\\ k \\in \\mathbb{Z}\\}$.' },
+          { key: 'C', content: '$\\left\\{\\dfrac{\\pi}{2} + k\\pi,\\ k \\in \\mathbb{Z}\\right\\}$.' },
+          { key: 'D', content: '$\\left\\{\\dfrac{\\pi}{2} + k2\\pi,\\ k \\in \\mathbb{Z}\\right\\}$.' },
+        ],
+        correctAnswer: 'D',
+        explanation:
+          'Theo công thức nghiệm đặc biệt: $\\sin x = 1 \\Leftrightarrow x = \\dfrac{\\pi}{2} + k2\\pi\\ (k \\in \\mathbb{Z})$.',
+        pedagogicalTip: 'Phân biệt $\\sin x = 1 \\Leftrightarrow x = \\dfrac{\\pi}{2} + k2\\pi$ (chu kì $k2\\pi$) với $\\cos x = 0 \\Leftrightarrow x = \\dfrac{\\pi}{2} + k\\pi$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d6-p1-q3',
+        part: 'part1',
+        number: 3,
+        topic: 'Phương trình lượng giác cos x = m',
+        prompt: 'Phương trình $\\cos x = \\dfrac{\\sqrt{2}}{2}$ có tập nghiệm là',
+        options: [
+          { key: 'A', content: '$\\left\\{\\dfrac{\\pi}{4} + k2\\pi;\\ -\\dfrac{\\pi}{4} + k2\\pi,\\ k \\in \\mathbb{Z}\\right\\}$.' },
+          { key: 'B', content: '$\\left\\{\\dfrac{\\pi}{4} + k\\pi;\\ -\\dfrac{\\pi}{4} + k\\pi,\\ k \\in \\mathbb{Z}\\right\\}$.' },
+          { key: 'C', content: '$\\left\\{\\dfrac{\\pi}{4} + k\\pi;\\ -\\dfrac{3\\pi}{4} + k\\pi,\\ k \\in \\mathbb{Z}\\right\\}$.' },
+          { key: 'D', content: '$\\left\\{\\dfrac{\\pi}{4} + k2\\pi;\\ -\\dfrac{3\\pi}{4} + k2\\pi,\\ k \\in \\mathbb{Z}\\right\\}$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Ta có $\\cos x = \\dfrac{\\sqrt{2}}{2} = \\cos\\dfrac{\\pi}{4} \\Leftrightarrow x = \\pm\\dfrac{\\pi}{4} + k2\\pi\\ (k \\in \\mathbb{Z})$.',
+        pedagogicalTip: 'Nghiệm của $\\cos x = \\cos\\alpha$ là hai họ đối nhau $x = \\pm\\alpha + k2\\pi$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d6-p1-q4',
+        part: 'part1',
+        number: 4,
+        topic: 'Giới hạn của hàm đa thức tại một điểm',
+        prompt: 'Kết quả của $\\lim\\limits_{x \\to 6} (15x + 8)$ bằng',
+        options: [
+          { key: 'A', content: '$98$.' },
+          { key: 'B', content: '$89$.' },
+          { key: 'C', content: '$78$.' },
+          { key: 'D', content: '$99$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Thay trực tiếp $x = 6$ vào hàm đa thức: $\\lim\\limits_{x \\to 6} (15x + 8) = 15 \\cdot 6 + 8 = 90 + 8 = 98$.',
+        pedagogicalTip: 'Hàm đa thức luôn liên tục trên $\\mathbb{R}$, chỉ cần thế trực tiếp $x = 6$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d6-p1-q5',
+        part: 'part1',
+        number: 5,
+        topic: 'Giới hạn dạng vô định 0/0',
+        prompt: 'Kết quả của $\\lim\\limits_{x \\to -6} \\dfrac{x^2 - 36}{x + 6}$ bằng',
+        options: [
+          { key: 'A', content: '$-12$.' },
+          { key: 'B', content: '$12$.' },
+          { key: 'C', content: '$0$.' },
+          { key: 'D', content: '$+\\infty$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Ta có $\\lim\\limits_{x \\to -6} \\dfrac{x^2 - 36}{x + 6} = \\lim\\limits_{x \\to -6} \\dfrac{(x - 6)(x + 6)}{x + 6} = \\lim\\limits_{x \\to -6} (x - 6) = -6 - 6 = -12$.',
+        pedagogicalTip: 'Dùng hằng đẳng thức $x^2 - 36 = (x - 6)(x + 6)$ để rút gọn $(x + 6)$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d6-p1-q6',
+        part: 'part1',
+        number: 6,
+        topic: 'Giới hạn của hàm số tại vô cực',
+        prompt:
+          'Kết quả của $\\lim\\limits_{x \\to +\\infty} \\dfrac{\\sqrt{5}\\,x^3 + 9}{4 + 2x^3} = \\dfrac{\\sqrt{a}}{b}$; với $a, b$ là các số nguyên dương và $\\dfrac{a}{b}$ tối giản. Khi đó giá trị của $a^2 - 3b$ bằng',
+        options: [
+          { key: 'A', content: '$19$.' },
+          { key: 'B', content: '$4$.' },
+          { key: 'C', content: '$13$.' },
+          { key: 'D', content: '$-1$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Chia cả tử và mẫu cho $x^3$: $\\lim\\limits_{x \\to +\\infty} \\dfrac{\\sqrt{5} + \\frac{9}{x^3}}{\\frac{4}{x^3} + 2} = \\dfrac{\\sqrt{5}}{2}$. Suy ra $a = 5,\\ b = 2$, do đó $a^2 - 3b = 5^2 - 3 \\cdot 2 = 25 - 6 = 19$.',
+        pedagogicalTip: 'Chú ý thứ tự mẫu thức là $4 + 2x^3$, hệ số của $x^3$ dưới mẫu là $2$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d6-p1-q7',
+        part: 'part1',
+        number: 7,
+        topic: 'Tổng n số hạng đầu của cấp số cộng',
+        prompt:
+          'Cho cấp số cộng $(u_n)$ với công sai $d$. Đặt $S_n = u_1 + u_2 + \\dots + u_n$. Khẳng định nào sau đây đúng?',
+        options: [
+          { key: 'A', content: '$S_n = \\dfrac{n(u_1 + u_n)}{2}$.' },
+          { key: 'B', content: '$S_n = \\dfrac{n[u_1 + (n - 1)d]}{2}$.' },
+          { key: 'C', content: '$S_n = \\dfrac{n(u_1 - d)}{2}$.' },
+          { key: 'D', content: '$S_n = \\dfrac{n(u_1 - u_n)}{2}$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Tổng $n$ số hạng đầu của cấp số cộng $(u_n)$ là $S_n = \\dfrac{n(u_1 + u_n)}{2} = \\dfrac{n[2u_1 + (n - 1)d]}{2}$. Do đó phương án A đúng (phương án B thiếu hệ số $2$ trước $u_1$).',
+        pedagogicalTip: 'Nhớ công thức tổng cấp số cộng: $S_n = \\dfrac{n(u_1 + u_n)}{2}$ hoặc $S_n = \\dfrac{n[2u_1 + (n-1)d]}{2}$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d6-p1-q8',
+        part: 'part1',
+        number: 8,
+        topic: 'Số hạng của cấp số nhân',
+        prompt:
+          'Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1 = 2$ và công bội $q = 3$. Giá trị của $u_4$ là một số thực thuộc tập hợp nào trong các tập hợp sau?',
+        options: [
+          { key: 'A', content: '$(52; 56)$.' },
+          { key: 'B', content: '$(48; 51)$.' },
+          { key: 'C', content: '$(56; 59)$.' },
+          { key: 'D', content: '$(60; 64)$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Ta có $u_4 = u_1 \\cdot q^3 = 2 \\cdot 3^3 = 2 \\cdot 27 = 54$. Vì $52 < 54 < 56$ nên $u_4 \\in (52; 56)$.',
+        pedagogicalTip: 'Tính $u_4 = u_1 q^3 = 2 \\cdot 27 = 54$, cẩn thận không nhầm thành $q^4$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d6-p1-q9',
+        part: 'part1',
+        number: 9,
+        topic: 'Giao tuyến của hai mặt phẳng trong hình chóp',
+        prompt:
+          'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $H$ là giao điểm của $AC$ và $BD$. Khi đó, giao tuyến của hai mặt phẳng $(ABCD)$ và $(SBD)$ là',
+        options: [
+          { key: 'A', content: 'Đường thẳng $BD$.' },
+          { key: 'B', content: 'Đường thẳng $SH$.' },
+          { key: 'C', content: 'Đường thẳng $AC$.' },
+          { key: 'D', content: 'Đường thẳng $SB$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Hai điểm $B$ và $D$ cùng thuộc hai mặt phẳng $(ABCD)$ và $(SBD)$ nên $(ABCD) \\cap (SBD) = BD$.',
+        pedagogicalTip: 'Hai chữ cái chung của $(ABCD)$ và $(SBD)$ là $B$ và $D$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d6-p1-q10',
+        part: 'part1',
+        number: 10,
+        topic: 'Vị trí tương đối của hai đường thẳng trong không gian',
+        prompt: 'Cho tứ diện $ABCD$. Khi đó, $AB$ và $CD$ là hai đường thẳng',
+        options: [
+          { key: 'A', content: 'Chéo nhau.' },
+          { key: 'B', content: 'Song song.' },
+          { key: 'C', content: 'Trùng nhau.' },
+          { key: 'D', content: 'Cắt nhau.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Trong tứ diện $ABCD$, hai cạnh đối $AB$ và $CD$ không đồng phẳng nên chúng chéo nhau.',
+        pedagogicalTip: 'Mọi cặp cạnh đối diện của một tứ diện đều chéo nhau.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d6-p1-q11',
+        part: 'part1',
+        number: 11,
+        topic: 'Hai mặt phẳng song song trong hình hộp',
+        prompt: 'Cho hình hộp $ABCD.A\'B\'C\'D\'$. Mặt phẳng $(BCB\')$ song song với mặt phẳng nào sau đây?',
+        tikzType: 'box_abcd_bcb1_ck1_06',
+        options: [
+          { key: 'A', content: '$(BA\'C\')$.' },
+          { key: 'B', content: '$(DC\'D\')$.' },
+          { key: 'C', content: '$(ADD\')$.' },
+          { key: 'D', content: '$(ABC)$.' },
+        ],
+        correctAnswer: 'C',
+        explanation:
+          'Mặt phẳng $(BCB\')$ chính là mặt bên $(BCC\'B\')$ của hình hộp, song song với mặt bên đối diện $(ADD\'A\')$, tức mặt phẳng $(ADD\')$.',
+        pedagogicalTip: 'Trong hình hộp $ABCD.A\'B\'C\'D\'$, ta có $(BCC\'B\') \\parallel (ADD\'A\')$.',
+        points: 0.25,
+      },
+      {
+        id: 'ck1-d6-p1-q12',
+        part: 'part1',
+        number: 12,
+        topic: 'Đường thẳng song song với mặt phẳng',
+        prompt:
+          'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật. Gọi $P, Q$ lần lượt là trung điểm của $SC, SD$. Khẳng định nào sau đây là **đúng**?',
+        options: [
+          { key: 'A', content: '$PQ \\parallel (SAB)$.' },
+          { key: 'B', content: '$PQ \\parallel (SBD)$.' },
+          { key: 'C', content: '$PQ \\parallel (SCD)$.' },
+          { key: 'D', content: '$PQ \\parallel (SAC)$.' },
+        ],
+        correctAnswer: 'A',
+        explanation:
+          'Trong $\\triangle SCD$, $PQ$ là đường trung bình nên $PQ \\parallel CD$. Vì $ABCD$ là hình chữ nhật nên $CD \\parallel AB$, suy ra $PQ \\parallel AB$. Do $AB \\subset (SAB)$ và $PQ \\not\\subset (SAB)$ nên $PQ \\parallel (SAB)$.',
+        pedagogicalTip: 'Dùng tính chất đường trung bình: $PQ \\parallel CD \\parallel AB \\subset (SAB)$.',
+        points: 0.25,
+      },
+    ],
+    part2: [
+      {
+        id: 'ck1-d6-p2-q1',
+        part: 'part2',
+        number: 13,
+        topic: 'Quan hệ song song, giao tuyến và thiết diện trong hình chóp',
+        prompt:
+          'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M, N, K$ lần lượt là trung điểm của $SA, SD, DC$. Xét tính đúng sai của các khẳng định sau:',
+        tikzType: 'pyramid_sabcd_mnk_ck1_06',
+        statements: [
+          {
+            id: 'a',
+            label: 'a',
+            statement: 'Giao điểm giữa đường thẳng $MK$ và mặt phẳng $(ABCD)$ là điểm $K$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Vì $K \\in DC \\subset (ABCD)$ còn $M \\in SA$ nên $M \\notin (ABCD)$, suy ra $MK \\cap (ABCD) = K$.',
+          },
+          {
+            id: 'b',
+            label: 'b',
+            statement: 'Đường thẳng $NK$ song song với mặt phẳng $(SDC)$.',
+            isCorrect: false,
+            explanation:
+              'Sai. Vì $N \\in SD \\subset (SDC)$ và $K \\in DC \\subset (SDC)$ nên đường thẳng $NK$ nằm hoàn toàn trong mặt phẳng $(SDC)$ ($NK \\subset (SDC)$).',
+          },
+          {
+            id: 'c',
+            label: 'c',
+            statement: 'Giao tuyến giữa mặt phẳng $(MNK)$ và $(ABCD)$ là đường thẳng đi qua $K$ và song song với $AD$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Trong $\\triangle SAD$, $MN$ là đường trung bình nên $MN \\parallel AD$. Hai mặt phẳng $(MNK)$ và $(ABCD)$ có điểm chung là $K$ và chứa hai đường thẳng song song $MN \\parallel AD$ nên giao tuyến của chúng là đường thẳng đi qua $K$ và song song với $AD$.',
+          },
+          {
+            id: 'd',
+            label: 'd',
+            statement:
+              'Gọi mặt phẳng $(\\alpha)$ là mặt phẳng đi qua $M, N, K$. Khi đó mặt phẳng $(\\alpha)$ cắt hình chóp $S.ABCD$ tạo ra thiết diện là hình bình hành.',
+            isCorrect: false,
+            explanation:
+              'Sai. Giao tuyến của $(\\alpha) = (MNK)$ với $(ABCD)$ đi qua trung điểm $K$ của $DC$ và song song $AD$, cắt $AB$ tại trung điểm $H$ của $AB$. Khi đó $MN \\parallel HK$ nhưng $MN = \\dfrac{1}{2}AD = \\dfrac{1}{2}HK \\neq HK$, nên thiết diện $MNKH$ là **hình thang**, không phải hình bình hành.',
+          },
+        ],
+        pedagogicalTip:
+          'Thiết diện $MNKH$ có hai đáy song song $MN \\parallel HK$ nhưng $MN = \\dfrac{1}{2}HK$, vì thế chỉ là hình thang.',
+      },
+      {
+        id: 'ck1-d6-p2-q2',
+        part: 'part2',
+        number: 14,
+        topic: 'Giới hạn một bên và tính liên tục của hàm số tại một điểm',
+        prompt:
+          'Cho hàm số\n$$f(x) = \\begin{cases} \\dfrac{5x^2 - 4x - 1}{2x - 2} & \\text{khi } x > 1 \\\\ 4x - 5 & \\text{khi } x \\le 1 \\end{cases}$$\nXét tính đúng sai của các khẳng định sau:',
+        statements: [
+          {
+            id: 'a',
+            label: 'a',
+            statement: '$f(0) = -5$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Vì $x = 0 \\le 1$ nên ta dùng nhánh dưới: $f(0) = 4 \\cdot 0 - 5 = -5$.',
+          },
+          {
+            id: 'b',
+            label: 'b',
+            statement: '$\\lim\\limits_{x \\to 1^+} f(x) = \\dfrac{3}{5}$.',
+            isCorrect: false,
+            explanation:
+              'Sai. Khi $x \\to 1^+$ (tức $x > 1$), phân tích $5x^2 - 4x - 1 = (x - 1)(5x + 1)$, ta được $\\lim\\limits_{x \\to 1^+} \\dfrac{(x - 1)(5x + 1)}{2(x - 1)} = \\lim\\limits_{x \\to 1^+} \\dfrac{5x + 1}{2} = \\dfrac{6}{2} = 3 \\neq \\dfrac{3}{5}$.',
+          },
+          {
+            id: 'c',
+            label: 'c',
+            statement: '$\\lim\\limits_{x \\to 1^-} f(x) = -1$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Khi $x \\to 1^-$ (tức $x < 1$), ta dùng nhánh $4x - 5$, suy ra $\\lim\\limits_{x \\to 1^-} f(x) = 4 \\cdot 1 - 5 = -1$.',
+          },
+          {
+            id: 'd',
+            label: 'd',
+            statement: 'Hàm số $y = f(x)$ không liên tục tại $x = 1$.',
+            isCorrect: true,
+            explanation:
+              'Đúng. Vì $\\lim\\limits_{x \\to 1^+} f(x) = 3 \\neq -1 = \\lim\\limits_{x \\to 1^-} f(x)$ nên không tồn tại $\\lim\\limits_{x \\to 1} f(x)$, suy ra hàm số không liên tục tại $x = 1$.',
+          },
+        ],
+        pedagogicalTip:
+          'So sánh hai giới hạn một bên $\\lim\\limits_{x \\to 1^+} f(x) = 3$ và $\\lim\\limits_{x \\to 1^-} f(x) = -1$ để kết luận ngay tính gián đoạn tại $x = 1$.',
+      },
+    ],
+    part3: [
+      {
+        id: 'ck1-d6-p3-q1',
+        part: 'part3',
+        number: 15,
+        topic: 'Giới hạn hàm số dạng vô định 0/0',
+        prompt:
+          'Kết quả của $\\lim\\limits_{x \\to -4} \\dfrac{x^2 + 5x + 4}{\\sqrt{7}\\,x + 4\\sqrt{7}} = \\dfrac{-a}{\\sqrt{b}}$; với $a, b$ là các số nguyên dương và $\\dfrac{a}{b}$ tối giản. Tính giá trị của $3b - a^3$.',
+        acceptableAnswers: ['-6'],
+        explanation:
+          'Ta có $\\lim\\limits_{x \\to -4} \\dfrac{x^2 + 5x + 4}{\\sqrt{7}\\,x + 4\\sqrt{7}} = \\lim\\limits_{x \\to -4} \\dfrac{(x + 4)(x + 1)}{\\sqrt{7}(x + 4)} = \\lim\\limits_{x \\to -4} \\dfrac{x + 1}{\\sqrt{7}} = \\dfrac{-3}{\\sqrt{7}}$. Suy ra $a = 3,\\ b = 7$, do đó $3b - a^3 = 3 \\cdot 7 - 3^3 = 21 - 27 = -6$.',
+        pedagogicalTip: 'Đặt $\\sqrt{7}$ làm nhân tử chung ở mẫu và phân tích $x^2 + 5x + 4 = (x + 4)(x + 1)$.',
+        points: 0.5,
+      },
+      {
+        id: 'ck1-d6-p3-q2',
+        part: 'part3',
+        number: 16,
+        topic: 'Tìm tham số để hàm số liên tục trên R',
+        prompt:
+          'Cho hàm số\n$$y = f(x) = \\begin{cases} \\dfrac{x^2 - 2x}{4 - \\sqrt{x + 14}} & \\text{khi } x > 2 \\\\ 3x - m & \\text{khi } x \\le 2 \\end{cases}$$\nTìm giá trị của tham số $m$ để hàm số đã cho liên tục trên $\\mathbb{R}$.',
+        acceptableAnswers: ['22'],
+        explanation:
+          'Hàm số liên tục trên $\\mathbb{R}$ khi và chỉ khi liên tục tại $x = 2$. Ta có $f(2) = \\lim\\limits_{x \\to 2^-} f(x) = 3 \\cdot 2 - m = 6 - m$. Nhân liên hợp ở nhánh $x > 2$: $\\lim\\limits_{x \\to 2^+} \\dfrac{x(x - 2)(4 + \\sqrt{x + 14})}{16 - (x + 14)} = \\lim\\limits_{x \\to 2^+} \\dfrac{x(x - 2)(4 + \\sqrt{x + 14})}{2 - x} = \\lim\\limits_{x \\to 2^+} [-x(4 + \\sqrt{x + 14})] = -2 \\cdot (4 + 4) = -16$. Điều kiện liên tục: $6 - m = -16 \\Leftrightarrow m = 22$.',
+        pedagogicalTip: 'Rút gọn $\\dfrac{x - 2}{2 - x} = -1$, sau đó thay $x = 2$ được $-2(4 + 4) = -16$.',
+        points: 0.5,
+      },
+      {
+        id: 'ck1-d6-p3-q3',
+        part: 'part3',
+        number: 17,
+        topic: 'Bài toán thực tế tổng cấp số nhân (quả bóng nảy)',
+        prompt:
+          'Từ độ cao $55,8\\text{ m}$ của tháp nghiêng Pisa nước Italia người ta thả một quả bóng cao su chạm xuống đất. Giả sử mỗi lần chạm đất quả bóng lại nảy lên độ cao bằng $\\dfrac{1}{8}$ độ cao mà quả bóng đạt trước đó. Tính tổng độ dài hành trình của quả bóng được thả từ lúc ban đầu cho đến khi quả bóng chạm đất lần thứ $8$ (đơn vị: m, làm tròn kết quả đến hàng phần chục).',
+        tikzType: 'pisa_ball_bounce_ck1_06',
+        acceptableAnswers: ['71,7', '71.7'],
+        unit: 'm',
+        explanation:
+          'Gọi $h_0 = 55,8\\text{ (m)}$. Từ lúc thả đến khi chạm đất lần thứ $8$, quả bóng rơi ban đầu một đoạn $h_0$ và thực hiện $7$ chu kì nảy lên – rơi xuống với tỉ số $q = \\dfrac{1}{8}$. Tổng quãng đường đi được là:\n$$S = h_0 + 2h_0 \\sum_{k=1}^{7} \\left(\\dfrac{1}{8}\\right)^k = 55,8 \\left[1 + 2 \\cdot \\dfrac{\\frac{1}{8}\\left(1 - (\\frac{1}{8})^7\\right)}{1 - \\frac{1}{8}}\\right] = 55,8 \\left[1 + \\dfrac{2}{7}\\left(1 - \\dfrac{1}{8^7}\\right)\\right] \\approx 71,7428 \\approx 71,7\\text{ (m)}.$$',
+        pedagogicalTip: 'Áp dụng công thức $S = h_0 \\left[1 + \\dfrac{2q(1 - q^7)}{1 - q}\\right]$ với $h_0 = 55,8$ và $q = \\dfrac{1}{8}$.',
+        points: 0.5,
+      },
+      {
+        id: 'ck1-d6-p3-q4',
+        part: 'part3',
+        number: 18,
+        topic: 'Giao tuyến song song và tính độ dài đoạn thẳng trong hình chóp',
+        prompt:
+          'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $AB = 8$. Gọi $M, N$ lần lượt là trung điểm $SB, SD$ và $P$ là điểm thuộc đoạn $DC$ sao cho $4DP = PC$. Giao tuyến giữa mặt phẳng $(MNP)$ và mặt phẳng $(ABCD)$ là đường thẳng $d$, biết đường thẳng $d$ cắt $BC$ tại $K$. Tính độ dài đoạn $PK$ (làm tròn kết quả đến hàng phần chục).',
+        tikzType: 'pyramid_square_mnpk_ck1_06',
+        acceptableAnswers: ['9,1', '9.1'],
+        explanation:
+          'Vì $MN$ là đường trung bình $\\triangle SBD$ nên $MN \\parallel BD$. Hai mặt phẳng $(MNP)$ và $(ABCD)$ có điểm chung là $P$ và chứa hai đường thẳng song song $MN \\parallel BD$ nên giao tuyến $d = PK$ song song với $BD$. Từ $4DP = PC$ và $DP + PC = 8$ suy ra $5DP = 8 \\Rightarrow DP = 1,6$ và $PC = 6,4$. Trong $\\triangle BCD$ vuông cân tại $C$, vì $PK \\parallel BD$ nên $CK = CP = 6,4$. Do đó $PK = \\sqrt{PC^2 + CK^2} = 6,4\\sqrt{2} \\approx 9,051 \\approx 9,1$.',
+        pedagogicalTip: 'Từ $4DP = PC$ suy ra $PC = \\dfrac{4}{5}DC = 6,4$, rồi áp dụng $PK = PC\\sqrt{2} = 6,4\\sqrt{2} \\approx 9,1$.',
+        points: 0.5,
+      },
+    ],
+    part4: [
+      {
+        id: 'ck1-d6-p4-q1',
+        part: 'part4',
+        number: 19,
+        topic: 'Tính giới hạn của dãy số hữu tỉ',
+        problemStatement:
+          'Câu 1 (Tự luận — 0,75 điểm): Tính giới hạn dãy số $L = \\lim \\dfrac{5n^2 - 3n + 4}{2n^2 + n - 3}$.',
+        conclusionTarget: 'Tìm giá trị chính xác của giới hạn dãy số $L$.',
+        steps: [
+          {
+            id: 'ck1-d6-p4-q1-s1',
+            originalIndex: 1,
+            roleDescription: 'Chia cả tử và mẫu cho lũy thừa bậc cao nhất n²',
+            content:
+              'Chia cả tử và mẫu của phân thức cho $n^2$ (với $n \\in \\mathbb{N}^*$), ta được $L = \\lim \\dfrac{\\frac{5n^2 - 3n + 4}{n^2}}{\\frac{2n^2 + n - 3}{n^2}}$.',
+          },
+          {
+            id: 'ck1-d6-p4-q1-s2',
+            originalIndex: 2,
+            roleDescription: 'Thu gọn từng hạng tử ở tử và mẫu',
+            content:
+              'Rút gọn từng hạng tử: $L = \\lim \\dfrac{5 - \\frac{3}{n} + \\frac{4}{n^2}}{2 + \\frac{1}{n} - \\frac{3}{n^2}}$.',
+          },
+          {
+            id: 'ck1-d6-p4-q1-s3',
+            originalIndex: 3,
+            roleDescription: 'Sử dụng các giới hạn cơ bản lim(1/n) = 0 và lim(1/n²) = 0',
+            content:
+              'Vì $\\lim \\dfrac{1}{n} = 0$ và $\\lim \\dfrac{1}{n^2} = 0$, nên tử thức có giới hạn là $5 - 0 + 0 = 5$ và mẫu thức có giới hạn là $2 + 0 - 0 = 2$.',
+          },
+          {
+            id: 'ck1-d6-p4-q1-s4',
+            originalIndex: 4,
+            roleDescription: 'Tính kết quả cuối cùng của giới hạn',
+            content:
+              'Vậy $L = \\dfrac{5}{2}$.',
+          },
+        ],
+        pedagogicalTip: 'Tử và mẫu cùng bậc $2$ theo $n$, nên giới hạn bằng tỉ số hai hệ số cao nhất là $\\dfrac{5}{2}$.',
+        teacherAnalysis: 'Chia tử mẫu cho $n^2$ -> Rút gọn -> Áp dụng $\\lim \\frac{1}{n} = \\lim \\frac{1}{n^2} = 0$ -> Kết luận $L = \\frac{5}{2}$.',
+        points: 0.75,
+      },
+      {
+        id: 'ck1-d6-p4-q2',
+        part: 'part4',
+        number: 20,
+        topic: 'Tính giới hạn hàm số dạng vô định 0/0',
+        problemStatement:
+          'Câu 2 (Tự luận — 0,75 điểm): Tính giới hạn $K = \\lim\\limits_{x \\to 1} \\dfrac{2x^2 - 3x + 1}{x - 1}$.',
+        conclusionTarget: 'Khử dạng vô định và tìm giá trị của giới hạn $K$.',
+        steps: [
+          {
+            id: 'ck1-d6-p4-q2-s1',
+            originalIndex: 1,
+            roleDescription: 'Nhận dạng giới hạn dạng vô định 0/0 tại x = 1',
+            content:
+              'Khi thay $x = 1$ vào tử và mẫu ta thấy tử bằng $2 \\cdot 1^2 - 3 \\cdot 1 + 1 = 0$ và mẫu bằng $1 - 1 = 0$, nên giới hạn có dạng vô định $\\dfrac{0}{0}$.',
+          },
+          {
+            id: 'ck1-d6-p4-q2-s2',
+            originalIndex: 2,
+            roleDescription: 'Phân tích tử thức 2x² - 3x + 1 thành nhân tử',
+            content:
+              'Phân tích tử thức thành nhân tử: $2x^2 - 3x + 1 = (x - 1)(2x - 1)$, suy ra $K = \\lim\\limits_{x \\to 1} \\dfrac{(x - 1)(2x - 1)}{x - 1}$.',
+          },
+          {
+            id: 'ck1-d6-p4-q2-s3',
+            originalIndex: 3,
+            roleDescription: 'Rút gọn nhân tử chung (x - 1) khi x ≠ 1',
+            content:
+              'Vì $x \\to 1$ nên $x \\neq 1$, rút gọn nhân tử chung $(x - 1)$ ta được $K = \\lim\\limits_{x \\to 1} (2x - 1)$.',
+          },
+          {
+            id: 'ck1-d6-p4-q2-s4',
+            originalIndex: 4,
+            roleDescription: 'Thay x = 1 và kết luận giá trị giới hạn',
+            content:
+              'Thay $x = 1$ vào biểu thức sau khi rút gọn, ta được $K = 2 \\cdot 1 - 1 = 1$.',
+          },
+        ],
+        pedagogicalTip: 'Vì $2 - 3 + 1 = 0$ nên đa thức $2x^2 - 3x + 1$ có nghiệm $x = 1$ và phân tích ngay thành $(x - 1)(2x - 1)$.',
+        teacherAnalysis: 'Nhận dạng $\\frac{0}{0}$ -> Phân tích tử $(x - 1)(2x - 1)$ -> Rút gọn còn $2x - 1$ -> Thay $x = 1$ được $K = 1$.',
+        points: 0.75,
+      },
+      {
+        id: 'ck1-d6-p4-q3',
+        part: 'part4',
+        number: 21,
+        topic: 'Tính giá trị lượng giác của góc và công thức nhân đôi, công thức cộng',
+        problemStatement:
+          'Câu 3 (Tự luận — 0,75 điểm): Cho góc $\\alpha$ thỏa mãn $\\dfrac{\\pi}{2} < \\alpha < \\pi$ và $\\tan\\alpha = -3$. Tính giá trị của $\\cos\\alpha$, $\\sin\\alpha$, $\\tan 2\\alpha$ và $\\tan\\left(\\alpha - \\dfrac{\\pi}{4}\\right)$.',
+        conclusionTarget: 'Tính chính xác các giá trị $\\cos\\alpha,\\ \\sin\\alpha,\\ \\tan 2\\alpha$ và $\\tan\\left(\\alpha - \\dfrac{\\pi}{4}\\right)$.',
+        steps: [
+          {
+            id: 'ck1-d6-p4-q3-s1',
+            originalIndex: 1,
+            roleDescription: 'Tính cos²α từ hệ thức 1 + tan²α = 1/cos²α',
+            content:
+              'Áp dụng công thức $1 + \\tan^2\\alpha = \\dfrac{1}{\\cos^2\\alpha}$, ta có $\\cos^2\\alpha = \\dfrac{1}{1 + \\tan^2\\alpha} = \\dfrac{1}{1 + (-3)^2} = \\dfrac{1}{10}$.',
+          },
+          {
+            id: 'ck1-d6-p4-q3-s2',
+            originalIndex: 2,
+            roleDescription: 'Xét dấu ở góc phần tư thứ II để tính cos α và sin α',
+            content:
+              'Vì $\\dfrac{\\pi}{2} < \\alpha < \\pi$ nên $\\cos\\alpha < 0$ và $\\sin\\alpha > 0$. Suy ra $\\cos\\alpha = -\\dfrac{1}{\\sqrt{10}} = -\\dfrac{\\sqrt{10}}{10}$ và $\\sin\\alpha = \\tan\\alpha \\cdot \\cos\\alpha = (-3)\\left(-\\dfrac{\\sqrt{10}}{10}\\right) = \\dfrac{3\\sqrt{10}}{10}$.',
+          },
+          {
+            id: 'ck1-d6-p4-q3-s3',
+            originalIndex: 3,
+            roleDescription: 'Áp dụng công thức nhân đôi tính tan 2α',
+            content:
+              'Áp dụng công thức nhân đôi: $\\tan 2\\alpha = \\dfrac{2\\tan\\alpha}{1 - \\tan^2\\alpha} = \\dfrac{2 \\cdot (-3)}{1 - (-3)^2} = \\dfrac{-6}{-8} = \\dfrac{3}{4}$.',
+          },
+          {
+            id: 'ck1-d6-p4-q3-s4',
+            originalIndex: 4,
+            roleDescription: 'Áp dụng công thức hiệu góc tính tan(α - π/4) và kết luận',
+            content:
+              'Áp dụng công thức cộng: $\\tan\\left(\\alpha - \\dfrac{\\pi}{4}\\right) = \\dfrac{\\tan\\alpha - \\tan\\frac{\\pi}{4}}{1 + \\tan\\alpha\\tan\\frac{\\pi}{4}} = \\dfrac{-3 - 1}{1 + (-3) \\cdot 1} = \\dfrac{-4}{-2} = 2$.',
+          },
+        ],
+        pedagogicalTip: 'Ghi nhớ công thức $\\tan\\left(\\alpha - \\dfrac{\\pi}{4}\\right) = \\dfrac{\\tan\\alpha - 1}{1 + \\tan\\alpha}$ và xét dấu $\\cos\\alpha < 0$ khi $\\frac{\\pi}{2} < \\alpha < \\pi$.',
+        teacherAnalysis: 'Tính $\\cos^2\\alpha = \\frac{1}{10}$ -> Suy ra $\\cos\\alpha = -\\frac{\\sqrt{10}}{10},\\ \\sin\\alpha = \\frac{3\\sqrt{10}}{10}$ -> Tính $\\tan 2\\alpha = \\frac{3}{4}$ và $\\tan(\\alpha - \\frac{\\pi}{4}) = 2$.',
+        points: 0.75,
+      },
+      {
+        id: 'ck1-d6-p4-q4',
+        part: 'part4',
+        number: 22,
+        topic: 'Tìm giao tuyến của hai mặt phẳng trong hình chóp đáy hình bình hành',
+        problemStatement:
+          'Câu 4 (Tự luận — 0,75 điểm): Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$, gọi $M, N$ lần lượt là trung điểm của $SB, SD$. Tìm giao tuyến giữa mặt phẳng $(MNC)$ và mặt phẳng $(SAC)$.',
+        conclusionTarget: 'Xác định đường thẳng giao tuyến của hai mặt phẳng $(MNC)$ và $(SAC)$.',
+        tikzType: 'pyramid_sabcd_mnc_sac_ck1_06',
+        steps: [
+          {
+            id: 'ck1-d6-p4-q4-s1',
+            originalIndex: 1,
+            roleDescription: 'Chỉ ra điểm chung thứ nhất C của hai mặt phẳng',
+            content:
+              'Ta có điểm $C$ vừa thuộc mặt phẳng $(MNC)$ vừa thuộc mặt phẳng $(SAC)$, nên $C$ là điểm chung thứ nhất của $(MNC)$ và $(SAC)$.',
+          },
+          {
+            id: 'ck1-d6-p4-q4-s2',
+            originalIndex: 2,
+            roleDescription: 'Chỉ ra vị trí của hai đường thẳng MN và SO trong mặt phẳng (SBD)',
+            content:
+              'Vì $ABCD$ là hình bình hành tâm $O$ nên $O$ là giao điểm của $AC$ và $BD$ (tức $O \\in AC \\subset (SAC)$ và $O$ là trung điểm $BD$). Trong mặt phẳng $(SBD)$, $MN$ là đường trung bình và $SO$ là đường trung tuyến của $\\triangle SBD$.',
+          },
+          {
+            id: 'ck1-d6-p4-q4-s3',
+            originalIndex: 3,
+            roleDescription: 'Gọi I = MN ∩ SO và chứng minh I là điểm chung thứ hai',
+            content:
+              'Trong mặt phẳng $(SBD)$, hai đường thẳng $MN$ và $SO$ cắt nhau tại trung điểm $I$ của $SO$ (đặt $I = MN \\cap SO$). Vì $I \\in MN \\subset (MNC)$ và $I \\in SO \\subset (SAC)$ nên $I$ là điểm chung thứ hai của $(MNC)$ và $(SAC)$.',
+          },
+          {
+            id: 'ck1-d6-p4-q4-s4',
+            originalIndex: 4,
+            roleDescription: 'Kết luận đường thẳng giao tuyến CI',
+            content:
+              'Vậy giao tuyến giữa hai mặt phẳng $(MNC)$ và $(SAC)$ là đường thẳng $CI$ (với $I = MN \\cap SO$, đồng thời $I$ là trung điểm của $SO$).',
+          },
+        ],
+        pedagogicalTip: 'Trong $\\triangle SBD$, đường trung bình $MN$ luôn cắt đường trung tuyến $SO$ tại trung điểm $I$ của $SO$.',
+        teacherAnalysis: 'Điểm chung $C$ -> Xét $(SBD)$ có $I = MN \\cap SO$ -> Chứng minh $I \\in (MNC) \\cap (SAC)$ -> Kết luận $(MNC) \\cap (SAC) = CI$.',
+        points: 0.75,
+      },
+    ],
+  },
 ];
+
 
 
 
