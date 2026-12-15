@@ -13,6 +13,7 @@ import {
   playBookmarkSound,
   playClickSound,
 } from '../utils/audio';
+import { isShortAnswerCorrect } from '../utils/scoring';
 
 interface Part3ShortAnswerProps {
   questions: ShortAnswerQuestion[];
@@ -50,19 +51,7 @@ export const Part3ShortAnswer: React.FC<Part3ShortAnswerProps> = React.memo(({
       : 'text-[18px] sm:text-xl md:text-xl';
 
   const checkIsCorrect = (q: ShortAnswerQuestion, val: string): boolean => {
-    if (!val || val.trim() === '') return false;
-    const raw = val.trim().replace(',', '.');
-    const answersList = q.acceptableAnswers || [];
-
-    return answersList.some((ans: string) => {
-      const formattedAns = ans.trim().replace(',', '.');
-      const numUser = parseFloat(raw);
-      const numAns = parseFloat(formattedAns);
-      if (!isNaN(numUser) && !isNaN(numAns)) {
-        return Math.abs(numUser - numAns) < 0.05 || raw === formattedAns;
-      }
-      return raw === formattedAns;
-    });
+    return isShortAnswerCorrect(val, q.acceptableAnswers || []);
   };
 
   // Chốt đáp số 1 lần duy nhất và phát âm thanh đúng/sai

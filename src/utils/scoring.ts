@@ -1,5 +1,39 @@
 import { ExamSet, StudentAnswers, PartScoreDetail } from '../types/exam';
 
+export function parseMathNumber(rawStr: string): number | null {
+  const cleaned = rawStr.trim().replace(/\s+/g, '').replace(/,/g, '.');
+  if (!cleaned) return null;
+  if (/^[+-]?\d+(\.\d+)?$/.test(cleaned)) {
+    const n = Number(cleaned);
+    return Number.isFinite(n) ? n : null;
+  }
+  const fracMatch = cleaned.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);
+  if (fracMatch) {
+    const num = Number(fracMatch[1]);
+    const den = Number(fracMatch[2]);
+    if (Number.isFinite(num) && Number.isFinite(den) && den !== 0) {
+      return num / den;
+    }
+  }
+  return null;
+}
+
+export function isShortAnswerCorrect(userRaw: string, acceptableAnswers: string[]): boolean {
+  const rawUserAns = (userRaw || '').trim().toLowerCase().replace(/\s+/g, '').replace(/,/g, '.');
+  if (!rawUserAns) return false;
+  const numUser = parseMathNumber(rawUserAns);
+
+  return (acceptableAnswers || []).some((ans) => {
+    const formattedAns = ans.trim().toLowerCase().replace(/\s+/g, '').replace(/,/g, '.');
+    if (rawUserAns === formattedAns) return true;
+    const numAns = parseMathNumber(formattedAns);
+    if (numUser !== null && numAns !== null) {
+      return Math.abs(numUser - numAns) < 0.015;
+    }
+    return false;
+  });
+}
+
 export function calculateScore(exam: ExamSet, answers: StudentAnswers): PartScoreDetail {
   // 1. Chấm Phần I (12 câu - mỗi câu 0.25đ, tối đa 3.0đ)
   let p1Correct = 0;
@@ -9,9 +43,9 @@ export function calculateScore(exam: ExamSet, answers: StudentAnswers): PartScor
     }
   });
   const part1Score = Math.round(p1Correct * 0.25 * 100) / 100;
-  const part1Max = 3.0;
+  const part1Max = Math.round(exam.part1.length * 0.25 * 100) / 100;
 
-  // 2. Chấm Phần II (4 câu - Chuẩn quy chế Bộ GD&ĐT 2025: 1 ý đúng = 0.1đ; 2 ý = 0.25đ; 3 ý = 0.5đ; 4 ý = 1.0đ)
+  // 2. Chấm Phần II (Chuẩn quy chế Bộ GD&ĐT 2025: 1 ý đúng = 0.1đ; 2 ý = 0.25đ; 3 ý = 0.5đ; 4 ý = 1.0đ)
   let part2Score = 0;
   const part2Details = exam.part2.map((q) => {
     let correctInQuestion = 0;
@@ -43,19 +77,7 @@ export function calculateScore(exam: ExamSet, answers: StudentAnswers): PartScor
   // 3. Chấm Phần III (4 câu trả lời ngắn - mỗi câu 0.5đ, tối đa 2.0đ)
   let p3Correct = 0;
   exam.part3.forEach((q) => {
-    const rawUserAns = (answers.part3[q.id] || '').trim().toLowerCase().replace(',', '.');
-    const isCorrect = q.acceptableAnswers.some((ans) => {
-      const formattedAns = ans.trim().toLowerCase().replace(',', '.');
-      // So sánh xấp xỉ số học nếu đều là số
-      const numUser = parseFloat(rawUserAns);
-      const numAns = parseFloat(formattedAns);
-      if (!isNaN(numUser) && !isNaN(numAns)) {
-        return Math.abs(numUser - numAns) < 0.05 || rawUserAns === formattedAns;
-      }
-      return rawUserAns === formattedAns;
-    });
-
-    if (isCorrect) {
+    if (isShortAnswerCorrect(answers.part3[q.id] || '', q.acceptableAnswers)) {
       p3Correct++;
     }
   });
@@ -64,7 +86,8 @@ export function calculateScore(exam: ExamSet, answers: StudentAnswers): PartScor
 
   // 4. Chấm Phần IV (4 câu sắp xếp các dòng lời giải theo thứ tự đúng - 3.0đ tổng, 0.75đ/câu)
   let part4Score = 0;
-  const part4Details = exam.part4.map((q) => {
+  const part4List = exam.part4 || [];
+  const part4Details = part4List.map((q) => {
     const userStepIds = answers.part4[q.id] || [];
     const correctStepIds = q.steps
       .slice()
@@ -101,10 +124,13 @@ export function calculateScore(exam: ExamSet, answers: StudentAnswers): PartScor
     };
   });
   part4Score = Math.round(part4Score * 100) / 100;
-  const part4Max = 3.0;
+  const part4Max = Math.round(part4List.length * 0.75 * 100) / 100;
 
   const totalScore = Math.round((part1Score + part2Score + part3Score + part4Score) * 100) / 100;
-  const totalMax = 10.0;
+  const totalMax = Math.max(
+    1,
+    Math.round((part1Max + part2Max + part3Max + part4Max) * 100) / 100
+  );
 
   // Xếp loại học lực
   let rank: 'Xuất sắc' | 'Giỏi' | 'Khá' | 'Trung bình' | 'Cần cố gắng' = 'Trung bình';
@@ -118,7 +144,7 @@ export function calculateScore(exam: ExamSet, answers: StudentAnswers): PartScor
   const knowledgeRecall = Math.min(100, Math.round((p1Correct / Math.max(1, exam.part1.length)) * 100));
   const understanding = Math.min(100, Math.round((part2Score / Math.max(1, part2Max)) * 100));
   const application = Math.min(100, Math.round((p3Correct / Math.max(1, exam.part3.length)) * 100));
-  const logicalReasoning = Math.min(100, Math.round((part4Score / part4Max) * 100));
+  const logicalReasoning = Math.min(100, Math.round((part4Score / Math.max(1, part4Max)) * 100));
 
   return {
     part1Score,
