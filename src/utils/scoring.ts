@@ -107,12 +107,13 @@ export function calculateScore(exam: ExamSet, answers: StudentAnswers): PartScor
       isFullyCorrect = correctPositions === correctStepIds.length;
     }
 
+    const qMax = typeof q.points === 'number' && q.points > 0 ? q.points : 0.75;
     let qScore = 0;
     if (isFullyCorrect) {
-      qScore = 0.75;
+      qScore = qMax;
     } else if (correctPositions > 0 && correctStepIds.length > 0) {
       // Điểm từng phần tương ứng
-      qScore = Math.round((correctPositions / correctStepIds.length) * 0.75 * 100) / 100;
+      qScore = Math.round((correctPositions / correctStepIds.length) * qMax * 100) / 100;
     }
 
     part4Score += qScore;
@@ -124,7 +125,13 @@ export function calculateScore(exam: ExamSet, answers: StudentAnswers): PartScor
     };
   });
   part4Score = Math.round(part4Score * 100) / 100;
-  const part4Max = Math.round(part4List.length * 0.75 * 100) / 100;
+  const part4Max =
+    Math.round(
+      part4List.reduce(
+        (sum, q) => sum + (typeof q.points === 'number' && q.points > 0 ? q.points : 0.75),
+        0
+      ) * 100
+    ) / 100;
 
   const totalScore = Math.round((part1Score + part2Score + part3Score + part4Score) * 100) / 100;
   const totalMax = Math.max(

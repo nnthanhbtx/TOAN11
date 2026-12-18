@@ -1,4 +1,7 @@
 import { ExamSet } from '../types/exam';
+import { ck1Exams11to15 } from './ck1Exams11to15';
+import { ck1Exams16to18 } from './ck1Exams16to18';
+import { ck1Exams19to20 } from './ck1Exams19to20';
 
 export const examSets: ExamSet[] = [
   // ============================================================================
@@ -7720,6 +7723,9 @@ export const examSets: ExamSet[] = [
       },
     ],
   },
+  ...ck1Exams11to15,
+  ...ck1Exams16to18,
+  ...ck1Exams19to20,
 ];
 
 

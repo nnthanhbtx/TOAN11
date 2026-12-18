@@ -1,6 +1,8 @@
 import React from 'react';
+import { Ck1ExtraDiagramType, renderCk1ExtraDiagram } from './Ck1ExtraDiagrams';
 
 export type TikzDiagramType =
+  | Ck1ExtraDiagramType
   | 'number_line_intersection'
   | 'number_line_minus2_4'
   | 'set_difference_venn'
@@ -3456,40 +3458,42 @@ export const TikzFigure: React.FC<TikzFigureProps> = React.memo(({
       case 'tetrahedron_abcd_ij_bc':
         return (
           <svg
-            viewBox="0 0 430 255"
+            viewBox="0 0 430 264"
             className="w-full max-w-md mx-auto h-auto select-none rounded-lg bg-white border border-slate-300 shadow-xs"
           >
-            {/* A(165,26), B(45,175), C(175,225), D(335,165), M(105,100.5) trên AB, N(171,145) trên AC, K(263,259 -> điều chỉnh C(165,210), K(255,232)) */}
-            <polygon points="165,26 45,175 165,215 335,165" fill="#f8fafc" stroke="none" />
+            {/* A(165,26), B(45,175), C(165,215), D(335,165) */}
+            {/* M = mid(AB) = (105,100.5), K on ray BC extended = (255,245), N = MK ∩ AC = (165,158.3) */}
             {/* Cạnh khuất BD nét đứt */}
-            <line x1="45" y1="175" x2="335" y2="165" stroke="#334155" strokeWidth="1.6" strokeDasharray="5 4" />
-            <line x1="335" y1="165" x2="265" y2="248" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" />
-            {/* Đường thẳng MN kéo dài cắt BC tại K(265,248) */}
-            <line x1="165" y1="215" x2="265" y2="248" stroke="#0f172a" strokeWidth="1.6" />
-            <line x1="105" y1="100.5" x2="265" y2="248" stroke="#dc2626" strokeWidth="2" />
+            <line x1="45" y1="175" x2="335" y2="165" stroke="#0f172a" strokeWidth="1.35" strokeDasharray="4.5 3.5" />
             {/* Các cạnh nhìn thấy của tứ diện */}
-            <line x1="165" y1="26" x2="45" y2="175" stroke="#0f172a" strokeWidth="1.9" />
-            <line x1="165" y1="26" x2="165" y2="215" stroke="#0f172a" strokeWidth="1.9" />
-            <line x1="165" y1="26" x2="335" y2="165" stroke="#0f172a" strokeWidth="1.9" />
-            <line x1="45" y1="175" x2="165" y2="215" stroke="#0f172a" strokeWidth="1.9" />
-            <line x1="165" y1="215" x2="335" y2="165" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1="165" y1="26" x2="45" y2="175" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="165" y1="26" x2="165" y2="215" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="165" y1="26" x2="335" y2="165" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="45" y1="175" x2="165" y2="215" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="165" y1="215" x2="335" y2="165" stroke="#0f172a" strokeWidth="1.6" />
+            {/* Phần kéo dài BC -> K và MN -> K nằm phía ngoài trước tứ diện -> nét liền */}
+            <line x1="165" y1="215" x2="255" y2="245" stroke="#0f172a" strokeWidth="1.5" />
+            <line x1="105" y1="100.5" x2="255" y2="245" stroke="#1d4ed8" strokeWidth="1.65" />
             {[
               { x: 165, y: 26, label: 'A', dx: 0, dy: -8, color: '#0f172a' },
               { x: 45, y: 175, label: 'B', dx: -14, dy: 4, color: '#0f172a' },
-              { x: 165, y: 215, label: 'C', dx: -8, dy: 16, color: '#0f172a' },
+              { x: 165, y: 215, label: 'C', dx: -10, dy: 16, color: '#0f172a' },
               { x: 335, y: 165, label: 'D', dx: 14, dy: 4, color: '#0f172a' },
-              { x: 105, y: 100.5, label: 'M', dx: -14, dy: 0, color: '#1d4ed8' },
-              { x: 165, y: 156, label: 'N', dx: 13, dy: -3, color: '#1d4ed8' },
-              { x: 265, y: 248, label: 'K', dx: 14, dy: 2, color: '#dc2626' },
+              { x: 105, y: 100.5, label: 'M', dx: -14, dy: -2, color: '#1d4ed8' },
+              { x: 165, y: 158.3, label: 'N', dx: 14, dy: -3, color: '#1d4ed8' },
+              { x: 255, y: 245, label: 'K', dx: 14, dy: 4, color: '#1d4ed8' },
             ].map((pt) => (
               <g key={pt.label}>
-                <circle cx={pt.x} cy={pt.y} r="3" fill={pt.color} />
+                <circle cx={pt.x} cy={pt.y} r="2.4" fill={pt.color} />
                 <text
                   x={pt.x + pt.dx}
                   y={pt.y + pt.dy}
                   fill={pt.color}
+                  stroke="#ffffff"
+                  strokeWidth="3"
+                  paintOrder="stroke"
                   fontFamily={MATH_SERIF}
-                  fontSize="15"
+                  fontSize="14.5"
                   fontStyle="italic"
                   fontWeight="bold"
                   textAnchor="middle"
@@ -3679,7 +3683,7 @@ export const TikzFigure: React.FC<TikzFigureProps> = React.memo(({
               { x: 355, y: 165, label: 'B', dx: 14, dy: 4, color: '#0f172a' },
               { x: 275, y: 225, label: 'C', dx: 12, dy: 14, color: '#0f172a' },
               { x: 115, y: 225, label: 'D', dx: -12, dy: 14, color: '#0f172a' },
-              { x: 201, y: 199, label: 'O', dx: 0, dy: 16, color: '#dc2626' },
+              { x: 200.3, y: 203.7, label: 'O', dx: 0, dy: 16, color: '#dc2626' },
               { x: 130, y: 96.5, label: 'M', dx: -14, dy: 0, color: '#1d4ed8' },
               { x: 275, y: 96.5, label: 'N', dx: 14, dy: 0, color: '#1d4ed8' },
             ].map((pt) => (
@@ -5502,136 +5506,122 @@ export const TikzFigure: React.FC<TikzFigureProps> = React.memo(({
         );
 
       case 'pyramid_square_mnpk_ck1_05':
-        // Đề ôn CK1 05 - Câu 18: Hình chóp S.ABCD đáy hình vuông cạnh 8; M, N trung điểm SB, SD; 3DP = PC; PK // BD
+        // Đề ôn CK1 05 - Câu 18: Hình chóp S.ABCD đáy hình vuông cạnh 8; M, N trung điểm SB, SD; 3DP = PC; K ∈ BC (BK = 1/4 BC)
         return (
-          <svg viewBox="0 0 430 295" className="w-full max-w-[430px] h-auto mx-auto rounded-lg bg-white border border-slate-300 shadow-xs">
-            {/* S(136,34), A(58,176), B(144,252), C(376,252), D(290,176) */}
-            {/* M=mid(SB)=(140,143), N=mid(SD)=(213,105) */}
-            {/* 3DP = PC => DP = 1/4 DC => P = 0.75*D + 0.25*C = (311.5, 195) */}
-            {/* K trên BC với BK = 1/4 BC => K = 0.75*B + 0.25*C = (202, 252) */}
-            {/* Cạnh khuất */}
-            <line x1="58" y1="176" x2="290" y2="176" stroke="#334155" strokeWidth="1.7" strokeDasharray="5,4" />
-            <line x1="144" y1="252" x2="290" y2="176" stroke="#64748b" strokeWidth="1.6" strokeDasharray="5,4" />
-            <line x1="140" y1="143" x2="213" y2="105" stroke="#1d4ed8" strokeWidth="2.1" strokeDasharray="5,4" />
-            <line x1="202" y1="252" x2="311.5" y2="195" stroke="#dc2626" strokeWidth="2.4" strokeDasharray="5,4" />
+          <svg viewBox="0 0 430 272" className="w-full max-w-[430px] h-auto mx-auto rounded-lg bg-white border border-slate-300 shadow-xs">
+            {/* S(132,26), A(140,160), B(50,246), C(290,246), D(380,160) */}
+            {/* M=mid(SB)=(91,136), N=mid(SD)=(256,93), P=0.75D+0.25C=(357.5,181.5), K=0.75B+0.25C=(110,246) */}
+            <polygon points="91,136 256,93 357.5,181.5 110,246" fill="#3b82f6" fillOpacity="0.09" />
+            {/* Cạnh khuất của chóp và trong đáy */}
+            <line x1="132" y1="26" x2="140" y2="160" stroke="#0f172a" strokeWidth="1.35" strokeDasharray="4.5,3.5" />
+            <line x1="140" y1="160" x2="50" y2="246" stroke="#0f172a" strokeWidth="1.35" strokeDasharray="4.5,3.5" />
+            <line x1="140" y1="160" x2="380" y2="160" stroke="#0f172a" strokeWidth="1.35" strokeDasharray="4.5,3.5" />
+            <line x1="50" y1="246" x2="380" y2="160" stroke="#64748b" strokeWidth="1.15" strokeDasharray="4,3.5" />
+            <line x1="91" y1="136" x2="256" y2="93" stroke="#1d4ed8" strokeWidth="1.5" strokeDasharray="4.5,3.5" />
+            <line x1="110" y1="246" x2="357.5" y2="181.5" stroke="#1d4ed8" strokeWidth="1.55" strokeDasharray="4.5,3.5" />
 
             {/* Cạnh thấy của hình chóp */}
-            <line x1="136" y1="34" x2="58" y2="176" stroke="#0f172a" strokeWidth="2" />
-            <line x1="136" y1="34" x2="144" y2="252" stroke="#0f172a" strokeWidth="2" />
-            <line x1="136" y1="34" x2="376" y2="252" stroke="#0f172a" strokeWidth="2" />
-            <line x1="136" y1="34" x2="290" y2="176" stroke="#0f172a" strokeWidth="2" />
-            <line x1="58" y1="176" x2="144" y2="252" stroke="#0f172a" strokeWidth="2" />
-            <line x1="144" y1="252" x2="376" y2="252" stroke="#0f172a" strokeWidth="2" />
-            <line x1="290" y1="176" x2="376" y2="252" stroke="#0f172a" strokeWidth="2" />
+            <line x1="132" y1="26" x2="50" y2="246" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="132" y1="26" x2="290" y2="246" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="132" y1="26" x2="380" y2="160" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="50" y1="246" x2="290" y2="246" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="290" y1="246" x2="380" y2="160" stroke="#0f172a" strokeWidth="1.6" />
 
-            {/* Giao tuyến với các mặt bên thấy: MK trên (SBC), NP trên (SCD) */}
-            <line x1="140" y1="143" x2="202" y2="252" stroke="#1d4ed8" strokeWidth="1.8" strokeDasharray="3,3" />
-            <line x1="213" y1="105" x2="311.5" y2="195" stroke="#1d4ed8" strokeWidth="1.8" />
+            {/* MK trên mặt trước thấy (SBC) và NP trên mặt phải thấy (SCD) -> nét liền */}
+            <line x1="91" y1="136" x2="110" y2="246" stroke="#1d4ed8" strokeWidth="1.65" />
+            <line x1="256" y1="93" x2="357.5" y2="181.5" stroke="#1d4ed8" strokeWidth="1.65" />
 
             {[
-              { x: 136, y: 34, label: 'S', dx: 0, dy: -11, color: '#0f172a' },
-              { x: 58, y: 176, label: 'A', dx: -15, dy: 4, color: '#0f172a' },
-              { x: 144, y: 252, label: 'B', dx: -8, dy: 16, color: '#0f172a' },
-              { x: 376, y: 252, label: 'C', dx: 13, dy: 10, color: '#0f172a' },
-              { x: 290, y: 176, label: 'D', dx: 14, dy: -6, color: '#0f172a' },
-              { x: 140, y: 143, label: 'M', dx: -16, dy: 2, color: '#1d4ed8' },
-              { x: 213, y: 105, label: 'N', dx: 13, dy: -7, color: '#1d4ed8' },
-              { x: 311.5, y: 195, label: 'P', dx: 15, dy: -3, color: '#dc2626' },
-              { x: 202, y: 252, label: 'K', dx: 0, dy: 16, color: '#dc2626' },
+              { x: 132, y: 26, label: 'S', dx: 0, dy: -9, color: '#0f172a' },
+              { x: 140, y: 160, label: 'A', dx: -14, dy: -3, color: '#0f172a' },
+              { x: 50, y: 246, label: 'B', dx: -13, dy: 9, color: '#0f172a' },
+              { x: 290, y: 246, label: 'C', dx: 11, dy: 14, color: '#0f172a' },
+              { x: 380, y: 160, label: 'D', dx: 14, dy: -3, color: '#0f172a' },
+              { x: 91, y: 136, label: 'M', dx: -15, dy: -2, color: '#1d4ed8' },
+              { x: 256, y: 93, label: 'N', dx: 13, dy: -7, color: '#1d4ed8' },
+              { x: 357.5, y: 181.5, label: 'P', dx: 15, dy: 6, color: '#1d4ed8' },
+              { x: 110, y: 246, label: 'K', dx: 2, dy: 16, color: '#1d4ed8' },
             ].map((pt) => (
               <g key={pt.label}>
-                <circle cx={pt.x} cy={pt.y} r="3.2" fill={pt.color} />
-                <text x={pt.x + pt.dx} y={pt.y + pt.dy} fill={pt.color} fontFamily={MATH_SERIF} fontSize="14.5" fontStyle="italic" fontWeight="bold" textAnchor="middle">
+                <circle cx={pt.x} cy={pt.y} r="2.4" fill={pt.color} />
+                <text
+                  x={pt.x + pt.dx}
+                  y={pt.y + pt.dy}
+                  fill={pt.color}
+                  stroke="#ffffff"
+                  strokeWidth="3"
+                  paintOrder="stroke"
+                  fontFamily={MATH_SERIF}
+                  fontSize="14.5"
+                  fontStyle="italic"
+                  fontWeight="bold"
+                  textAnchor="middle"
+                >
                   {pt.label}
                 </text>
               </g>
             ))}
-            <text x="215" y="284" fill="#475569" fontFamily={MATH_SERIF} fontSize="12.5" fontStyle="italic" textAnchor="middle">
-              Hình chóp S.ABCD (đáy vuông cạnh 8), 3DP = PC, giao tuyến PK // BD
-            </text>
           </svg>
         );
 
       case 'pyramid_quad_mno_sad_ck1_05':
-        // Đề ôn CK1 05 - Câu 22 (Tự luận): S.ABCD đáy tứ giác lồi; AM = 2MS, N trung điểm SB, O = AC ∩ BD; tìm (MNO) ∩ (SAD)
+        // Đề ôn CK1 05 - Câu 22 (Tự luận): S.ABCD đáy tứ giác lồi; AM = 2MS, N trung điểm SB, O = AC ∩ BD
         return (
-          <svg viewBox="0 0 430 300" className="w-full max-w-[430px] h-auto mx-auto rounded-lg bg-white border border-slate-300 shadow-xs">
-            {/* S(186,32), A(84,174), B(152,250), C(332,238), D(358,162) */}
-            {/* M on SA with SM = 1/3 SA: M = (152, 79.3) */}
-            {/* N = mid(SB) = (169, 141) */}
-            {/* E = MN ∩ AB: ray M(152,79.3)->N(169,141) meets line A(84,174)->B(152,250)? Let's place E nicely by computing:
-                MN dir = (17, 61.7). AB: A(84,174) + u(68,76).
-                Actually let's solve exact intersection for visual perfection:
-                S(180,34), A(76,172), B(156,244), C(320,234), D(352,164).
-                M = S + (1/3)(A-S) = (145.3, 80)
-                N = S + (1/2)(B-S) = (168, 139)
-                Line MN: P(t) = (145.3 + 22.7t, 80 + 59t). At t=2.92: x=211.6, y=252 (near AB extended)
-                Line AB: Q(u) = (76 + 80u, 172 + 72u). Wait: let's compute intersection of M,N with A,B directly!
-                In plane SAB, M has barycentric (2/3 S, 1/3 A), N has (1/2 S, 1/2 B).
-                Eliminate S: 3*M - 2*N = A - B => E = 3*N - 2*M? Check: 3*(1/2 S + 1/2 B) - 2*(2/3 S + 1/3 A)? No:
-                2*N - 1.5*M = (S + B) - (S + 0.5A) = B - 0.5A => 2*(2N - 1.5M) = 2B - A => E = 2B - A = B + (B - A)!
-                Let's verify! E = 2B - A:
-                Check if E on line MN: 4N - 3M = 4(0.5S+0.5B) - 3(2/3 S + 1/3 A) = 2S + 2B - 2S - A = 2B - A! YES! Sum of weights 4 - 3 = 1!
-                So E = 2B - A ALWAYS! That's exact 3D projective math!
-                Pick S(162,32), A(72,166), B(136,222) => E = 2B - A = (200, 278)!
-                And D(342,162), C(300,236).
-                O = AC ∩ BD:
-                A(72,166)->C(300,236): (72+228s, 166+70s)
-                B(136,222)->D(342,162): (136+206t, 222-60t)
-                Solve: 228s - 206t = 64; 70s + 60t = 56 => 7s + 6t = 5.6 => t = (5.6 - 7s)/6.
-                228s - 206(5.6 - 7s)/6 = 64 => 1368s - 1153.6 + 1442s = 384 => 2810s = 1537.6 => s = 0.5472
-                O = (196.8, 204.3)!
-                Check F = EO ∩ AD:
-                E(200,278), O(196.8,204.3) => line EO goes nearly straight up through (195, 164) which is RIGHT on AD (A(72,166)->D(342,162))!
-                Exact F: y ≈ 164.2, x ≈ 195.0!
-                M = S + (1/3)(A-S) = (132, 76.7), N = mid(SB) = (149, 127).
-            */}
-            {/* Đường nét đứt (khuất trong đáy và bên trong chóp) */}
-            <line x1="72" y1="166" x2="342" y2="162" stroke="#334155" strokeWidth="1.7" strokeDasharray="5,4" />
-            <line x1="72" y1="166" x2="300" y2="236" stroke="#64748b" strokeWidth="1.5" strokeDasharray="5,4" />
-            <line x1="136" y1="222" x2="342" y2="162" stroke="#64748b" strokeWidth="1.5" strokeDasharray="5,4" />
-            <line x1="195" y1="164.2" x2="196.8" y2="204.3" stroke="#059669" strokeWidth="1.8" strokeDasharray="5,4" />
-            <line x1="132" y1="76.7" x2="195" y2="164.2" stroke="#dc2626" strokeWidth="2.3" strokeDasharray="5,4" />
+          <svg viewBox="0 0 430 294" className="w-full max-w-[430px] h-auto mx-auto rounded-lg bg-white border border-slate-300 shadow-xs">
+            {/* S(162,32), A(72,166), B(136,222), C(300,236), D(342,162) */}
+            {/* M=(132,76.7), N=(149,127), O=(196.8,204.3), E=2B-A=(200,278), F=EO∩AD=(195.0,164.2), Xbc=EO∩BC=(197.8,227.3) */}
+            {/* Đường nét đứt (khuất trong đáy và mặt sau) */}
+            <line x1="72" y1="166" x2="342" y2="162" stroke="#0f172a" strokeWidth="1.35" strokeDasharray="4.5,3.5" />
+            <line x1="72" y1="166" x2="300" y2="236" stroke="#64748b" strokeWidth="1.15" strokeDasharray="4,3.5" />
+            <line x1="136" y1="222" x2="342" y2="162" stroke="#64748b" strokeWidth="1.15" strokeDasharray="4,3.5" />
+            <line x1="195" y1="164.2" x2="197.8" y2="227.3" stroke="#0f766e" strokeWidth="1.45" strokeDasharray="4.5,3.5" />
+            <line x1="132" y1="76.7" x2="195" y2="164.2" stroke="#b91c1c" strokeWidth="1.6" strokeDasharray="4.5,3.5" />
 
-            {/* Kéo dài AB -> E, MN -> E, OE -> F */}
-            <line x1="136" y1="222" x2="200" y2="278" stroke="#64748b" strokeWidth="1.5" strokeDasharray="4,3" />
-            <line x1="149" y1="127" x2="200" y2="278" stroke="#1d4ed8" strokeWidth="1.6" strokeDasharray="4,3" />
-            <line x1="196.8" y1="204.3" x2="200" y2="278" stroke="#059669" strokeWidth="1.8" />
+            {/* Các cạnh thấy của hình chóp */}
+            <line x1="162" y1="32" x2="72" y2="166" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="162" y1="32" x2="136" y2="222" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="162" y1="32" x2="300" y2="236" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="162" y1="32" x2="342" y2="162" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="72" y1="166" x2="136" y2="222" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="136" y1="222" x2="300" y2="236" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="300" y1="236" x2="342" y2="162" stroke="#0f172a" strokeWidth="1.6" />
 
-            {/* Cạnh thấy của hình chóp */}
-            <line x1="162" y1="32" x2="72" y2="166" stroke="#0f172a" strokeWidth="2" />
-            <line x1="162" y1="32" x2="136" y2="222" stroke="#0f172a" strokeWidth="2" />
-            <line x1="162" y1="32" x2="300" y2="236" stroke="#0f172a" strokeWidth="2" />
-            <line x1="162" y1="32" x2="342" y2="162" stroke="#0f172a" strokeWidth="2" />
-            <line x1="72" y1="166" x2="136" y2="222" stroke="#0f172a" strokeWidth="2" />
-            <line x1="136" y1="222" x2="300" y2="236" stroke="#0f172a" strokeWidth="2" />
-            <line x1="300" y1="236" x2="342" y2="162" stroke="#0f172a" strokeWidth="2" />
-
-            {/* MN nằm trên mặt thấy (SAB) */}
-            <line x1="132" y1="76.7" x2="149" y2="127" stroke="#1d4ed8" strokeWidth="2.2" />
+            {/* Các đoạn kéo dài ra phía trước ngoài chóp -> nét liền */}
+            <line x1="136" y1="222" x2="200" y2="278" stroke="#0f172a" strokeWidth="1.45" />
+            <line x1="132" y1="76.7" x2="200" y2="278" stroke="#1d4ed8" strokeWidth="1.65" />
+            <line x1="197.8" y1="227.3" x2="200" y2="278" stroke="#0f766e" strokeWidth="1.5" />
 
             {[
-              { x: 162, y: 32, label: 'S', dx: 0, dy: -11, color: '#0f172a' },
-              { x: 72, y: 166, label: 'A', dx: -15, dy: 4, color: '#0f172a' },
-              { x: 136, y: 222, label: 'B', dx: -15, dy: 10, color: '#0f172a' },
+              { x: 162, y: 32, label: 'S', dx: 0, dy: -9, color: '#0f172a' },
+              { x: 72, y: 166, label: 'A', dx: -14, dy: 4, color: '#0f172a' },
+              { x: 136, y: 222, label: 'B', dx: -14, dy: 10, color: '#0f172a' },
               { x: 300, y: 236, label: 'C', dx: 12, dy: 12, color: '#0f172a' },
-              { x: 342, y: 162, label: 'D', dx: 15, dy: 2, color: '#0f172a' },
-              { x: 132, y: 76.7, label: 'M', dx: -16, dy: -2, color: '#dc2626' },
+              { x: 342, y: 162, label: 'D', dx: 14, dy: 3, color: '#0f172a' },
+              { x: 132, y: 76.7, label: 'M', dx: -15, dy: -2, color: '#1d4ed8' },
               { x: 149, y: 127, label: 'N', dx: 14, dy: -2, color: '#1d4ed8' },
-              { x: 196.8, y: 204.3, label: 'O', dx: 13, dy: 4, color: '#059669' },
+              { x: 196.8, y: 204.3, label: 'O', dx: 13, dy: 4, color: '#0f766e' },
               { x: 200, y: 278, label: 'E', dx: 14, dy: 4, color: '#1d4ed8' },
-              { x: 195, y: 164.2, label: 'F', dx: 12, dy: -8, color: '#dc2626' },
+              { x: 195, y: 164.2, label: 'F', dx: 12, dy: -8, color: '#b91c1c' },
             ].map((pt) => (
               <g key={pt.label}>
-                <circle cx={pt.x} cy={pt.y} r="3.2" fill={pt.color} />
-                <text x={pt.x + pt.dx} y={pt.y + pt.dy} fill={pt.color} fontFamily={MATH_SERIF} fontSize="14" fontStyle="italic" fontWeight="bold" textAnchor="middle">
+                <circle cx={pt.x} cy={pt.y} r="2.4" fill={pt.color} />
+                <text
+                  x={pt.x + pt.dx}
+                  y={pt.y + pt.dy}
+                  fill={pt.color}
+                  stroke="#ffffff"
+                  strokeWidth="3"
+                  paintOrder="stroke"
+                  fontFamily={MATH_SERIF}
+                  fontSize="14"
+                  fontStyle="italic"
+                  fontWeight="bold"
+                  textAnchor="middle"
+                >
                   {pt.label}
                 </text>
               </g>
             ))}
-            <text x="215" y="294" fill="#475569" fontFamily={MATH_SERIF} fontSize="11.5" fontStyle="italic" textAnchor="middle">
-              E = MN ∩ AB, F = EO ∩ AD ⇒ (MNO) ∩ (SAD) = MF
-            </text>
           </svg>
         );
 
@@ -5862,9 +5852,6 @@ export const TikzFigure: React.FC<TikzFigureProps> = React.memo(({
                 </text>
               </g>
             ))}
-            <text x="220" y="285" fill="#475569" fontFamily={MATH_SERIF} fontSize="12.5" fontStyle="italic" textAnchor="middle">
-              Hình chóp S.ABCD (đáy vuông cạnh 8), 4DP = PC, giao tuyến PK // BD
-            </text>
           </svg>
         );
 
@@ -5934,17 +5921,19 @@ export const TikzFigure: React.FC<TikzFigureProps> = React.memo(({
                 </text>
               </g>
             ))}
-            <text x="220" y="285" fill="#475569" fontFamily={MATH_SERIF} fontSize="12.5" fontStyle="italic" textAnchor="middle">
-              I = MN ∩ SO ⇒ Giao tuyến (MNC) ∩ (SAC) = CI
-            </text>
           </svg>
         );
 
-      default:
+      default: {
+        if (type) {
+          const extraSvg = renderCk1ExtraDiagram(type);
+          if (extraSvg) return extraSvg;
+        }
         if (tikzCode && tikzCode.trim()) {
           return renderCustomTikzToSvg(tikzCode);
         }
         return null;
+      }
     }
   };
 
