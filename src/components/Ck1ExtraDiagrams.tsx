@@ -1,8 +1,28 @@
 import React from 'react';
+import { renderCk1Diagrams07to10 } from './Ck1Diagrams07to10';
 import { renderCk1Diagrams11to15 } from './Ck1Diagrams11to15';
 import { renderCk1Diagrams16to20 } from './Ck1Diagrams16to20';
 
 export type Ck1ExtraDiagramType =
+  | 'ck1_07_p2_q1'
+  | 'ck1_07_p3_q1'
+  | 'ck1_07_p3_q3'
+  | 'ck1_07_p4_q2'
+  | 'ck1_07_p4_q3'
+  | 'ck1_08_p2_q1'
+  | 'ck1_08_p3_q1'
+  | 'ck1_08_p3_q3'
+  | 'ck1_08_p4_q2'
+  | 'ck1_08_p4_q3'
+  | 'ck1_09_p2_q1'
+  | 'ck1_09_p3_q1'
+  | 'ck1_09_p3_q3'
+  | 'ck1_09_p4_q2'
+  | 'ck1_09_p4_q3'
+  | 'ck1_10_p2_q1'
+  | 'ck1_10_p3_q1'
+  | 'ck1_10_p4_q2'
+  | 'ck1_10_p4_q3'
   | 'ck1_11_p1_q3'
   | 'ck1_11_p2_q2'
   | 'ck1_11_p3_q1'
@@ -51,5 +71,9 @@ export type Ck1ExtraDiagramType =
   | 'ck1_20_p4_q3';
 
 export function renderCk1ExtraDiagram(type: string): React.ReactNode | null {
-  return renderCk1Diagrams11to15(type) ?? renderCk1Diagrams16to20(type);
+  return (
+    renderCk1Diagrams07to10(type) ??
+    renderCk1Diagrams11to15(type) ??
+    renderCk1Diagrams16to20(type)
+  );
 }
