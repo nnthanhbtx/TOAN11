@@ -38,6 +38,7 @@ import {
   formatDuration,
 } from './components/LeaderboardModal';
 import { StatisticsModal } from './components/StatisticsModal';
+import { TeacherLoginModal } from './components/TeacherLoginModal';
 import { PWAInstallModal } from './components/PWAInstallModal';
 import { usePWAInstall } from './hooks/usePWAInstall';
 import {
@@ -45,7 +46,12 @@ import {
   deleteExamSubmissionFromCloud,
   subscribeToExamSubmissions,
   saveCustomExamToCloud,
+  deleteCustomExamFromCloud,
   fetchCustomExamFromCloud,
+  subscribeTeacherAuth,
+  signInTeacherWithGoogle,
+  signOutTeacherGoogle,
+  getTeacherFirebaseBearerToken,
 } from './services/firebase';
 import {
   playSubmitFanfare,
@@ -76,6 +82,10 @@ import {
   Clock,
   ShieldAlert,
   ShieldCheck,
+  Link2,
+  Copy,
+  Check,
+  LogOut,
 } from 'lucide-react';
 
 const LEADERBOARD_STORAGE_KEY = 'math11_leaderboard_v5_cleared';
@@ -108,6 +118,117 @@ export default function App() {
     hasNativePrompt,
     promptInstall,
   } = usePWAInstall();
+
+  // Hai giao diện riêng biệt: mặc định luôn là 'student' khi mở link (không lưu token vào localStorage)
+  const [userRole, setUserRole] = useState<'student' | 'teacher'>('student');
+  const [teacherSessionToken, setTeacherSessionToken] = useState<string | null>(null);
+  const [isTeacherLoginOpen, setIsTeacherLoginOpen] = useState<boolean>(() => {
+    try {
+      if (typeof window !== 'undefined') {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('role') === 'teacher';
+      }
+    } catch {
+      // ignore
+    }
+    return false;
+  });
+  const [isCloudAdmin, setIsCloudAdmin] = useState<boolean>(false);
+  const [cloudAdminEmail, setCloudAdminEmail] = useState<string | null>(null);
+  const [teacherToast, setTeacherToast] = useState<string | null>(null);
+  const [copiedQuickStudentLink, setCopiedQuickStudentLink] = useState<boolean>(false);
+
+  const showTeacherToast = (msg: string) => {
+    setTeacherToast(msg);
+    setTimeout(() => {
+      setTeacherToast((prev) => (prev === msg ? null : prev));
+    }, 4500);
+  };
+
+  useEffect(() => {
+    const unsubAuth = subscribeTeacherAuth((user, admin) => {
+      setIsCloudAdmin(admin);
+      setCloudAdminEmail(admin ? user?.email || null : null);
+    });
+    return () => unsubAuth();
+  }, []);
+
+  const getTeacherAuthToken = async (): Promise<string | null> => {
+    if (teacherSessionToken) return teacherSessionToken;
+    if (isCloudAdmin) {
+      return getTeacherFirebaseBearerToken();
+    }
+    return null;
+  };
+
+  const handleTeacherLoginSuccess = (payload: {
+    method: 'password' | 'google';
+    token?: string | null;
+    email?: string | null;
+  }) => {
+    if (payload.method === 'password' && payload.token) {
+      setTeacherSessionToken(payload.token);
+    }
+    if (payload.method === 'google' && payload.email) {
+      setIsCloudAdmin(true);
+      setCloudAdminEmail(payload.email);
+    }
+    setUserRole('teacher');
+    showTeacherToast('Đã mở Giao diện Giáo viên. Bạn có toàn quyền quản lý đề thi và thống kê.');
+  };
+
+  const handleConnectCloudAdmin = async () => {
+    const res = await signInTeacherWithGoogle();
+    if (res.ok) {
+      setIsCloudAdmin(true);
+      setCloudAdminEmail(res.email || null);
+      showTeacherToast(`Đã xác thực quyền quản trị Cloud (${res.email}).`);
+    } else if (res.error) {
+      showTeacherToast(res.error);
+    }
+  };
+
+  const handleExitTeacherMode = async () => {
+    if (teacherSessionToken) {
+      fetch('/api/teacher-auth', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${teacherSessionToken}`,
+        },
+        body: JSON.stringify({ action: 'logout' }),
+      }).catch(() => {});
+    }
+    setTeacherSessionToken(null);
+    setUserRole('student');
+    setIsImportWordOpen(false);
+    setIsStatisticsOpen(false);
+    if (isCloudAdmin) {
+      await signOutTeacherGoogle();
+      setIsCloudAdmin(false);
+      setCloudAdminEmail(null);
+    }
+  };
+
+  const handleCopyQuickStudentLink = async () => {
+    const origin =
+      typeof window !== 'undefined' && window.location.hostname.includes('vercel.app')
+        ? window.location.origin
+        : 'https://ontaptoan11.vercel.app';
+    const studentLink = `${origin}/?exam=${encodeURIComponent(currentExam.id)}`;
+    try {
+      await navigator.clipboard.writeText(studentLink);
+    } catch {
+      const input = document.createElement('input');
+      input.value = studentLink;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+    }
+    setCopiedQuickStudentLink(true);
+    setTimeout(() => setCopiedQuickStudentLink(false), 2500);
+  };
 
   const [allExams, setAllExams] = useState<ExamSet[]>(() => {
     const baseWithLessons = getAllAvailableExamsWithLessons(examSets);
@@ -918,18 +1039,29 @@ export default function App() {
     resetSessionState(newExam);
   };
 
-  // Xoá đề thi khỏi danh sách
+  // Xoá đề thi khỏi danh sách (chỉ Giáo viên)
   const handleDeleteExam = (examId: string) => {
+    if (userRole !== 'teacher') return;
     stopSpeech();
     const remaining = allExams.filter((e) => e.id !== examId);
     setAllExams(remaining);
     const nextExam = remaining[0] || EMPTY_EXAM;
     setSelectedExamId(nextExam.id);
     resetSessionState(nextExam);
+    if (examId.startsWith('de-custom-')) {
+      deleteCustomExamFromCloud(examId).catch(() => {
+        if (!isCloudAdmin) {
+          showTeacherToast(
+            'Đã xoá đề trên máy này. Hãy kết nối Google Quản trị Cloud nếu muốn xoá vĩnh viễn trên đám mây.'
+          );
+        }
+      });
+    }
   };
 
-  // Khôi phục Đề mặc định
+  // Khôi phục Đề mặc định (chỉ Giáo viên)
   const handleRestoreDefaultExam = () => {
+    if (userRole !== 'teacher') return;
     stopSpeech();
     const restored = getAllAvailableExamsWithLessons(examSets);
     setAllExams(restored);
@@ -937,14 +1069,19 @@ export default function App() {
     resetSessionState(restored[0]);
   };
 
-  // Áp dụng đề thi mới tạo từ file Word / PDF
+  // Áp dụng đề thi mới tạo từ file Word / PDF (chỉ Giáo viên)
   const handleApplyWordExam = (newExam: ExamSet) => {
+    if (userRole !== 'teacher') return;
     stopSpeech();
     setAllExams((prev) => [newExam, ...prev]);
     setSelectedExamId(newExam.id);
     resetSessionState(newExam);
     saveCustomExamToCloud(newExam).catch(() => {
-      // ignore offline
+      if (!isCloudAdmin) {
+        showTeacherToast(
+          'Đề đã lưu trên máy. Để học sinh mở link tải được đề tự tạo này, vui lòng bấm "Kết nối Google Quản trị Cloud" rồi lưu lại.'
+        );
+      }
     });
   };
 
@@ -1035,10 +1172,11 @@ export default function App() {
     resetSessionState(currentExam);
   };
 
-  // Leaderboard helpers
+  // Leaderboard helpers (chỉ Giáo viên được thêm/xoá/đặt lại)
   const handleAddManualLeaderboardEntry = (
     entry: Omit<LeaderboardEntry, 'id' | 'submittedAt'>
   ) => {
+    if (userRole !== 'teacher') return;
     const created: LeaderboardEntry = {
       ...entry,
       id: `manual-${Date.now()}`,
@@ -1054,13 +1192,19 @@ export default function App() {
   };
 
   const handleDeleteLeaderboardEntry = (id: string) => {
+    if (userRole !== 'teacher') return;
     setLeaderboardEntries((prev) => prev.filter((item) => item.id !== id));
     deleteExamSubmissionFromCloud(id).catch(() => {
-      // ignore
+      if (!isCloudAdmin) {
+        showTeacherToast(
+          'Để xoá vĩnh viễn bài nộp trên đám mây Firestore, vui lòng bấm "Kết nối Google Quản trị Cloud" ở thanh Giáo viên.'
+        );
+      }
     });
   };
 
   const handleResetLeaderboardDefault = () => {
+    if (userRole !== 'teacher') return;
     setLeaderboardEntries(INITIAL_LEADERBOARD_ENTRIES);
   };
 
@@ -1118,7 +1262,7 @@ export default function App() {
         currentExam={currentExam}
         allExams={allExams}
         onSelectExam={handleSelectExam}
-        onDeleteExam={handleDeleteExam}
+        onDeleteExam={userRole === 'teacher' ? handleDeleteExam : undefined}
         examMode={examMode}
         onToggleExamMode={() => setExamMode((m) => (m === 'exam' ? 'practice' : 'exam'))}
         isStarted={isExamStarted}
@@ -1127,15 +1271,96 @@ export default function App() {
         onSubmitExam={() => setShowSubmitConfirm(true)}
         onResetExam={handleResetExam}
         onOpenLessons={() => setIsLessonModalOpen(true)}
-        onOpenImportWord={() => setIsImportWordOpen(true)}
+        onOpenImportWord={() => {
+          if (userRole === 'teacher') setIsImportWordOpen(true);
+        }}
         onOpenLeaderboard={() => setIsLeaderboardOpen(true)}
-        onOpenStatistics={() => setIsStatisticsOpen(true)}
+        onOpenStatistics={() => {
+          if (userRole === 'teacher') setIsStatisticsOpen(true);
+        }}
         leaderboardCount={leaderboardEntries.length}
         fontSize={fontSize}
         onChangeFontSize={setFontSize}
         isOnline={isOnline}
         onOpenPWAInfo={() => setIsPWAInfoOpen(true)}
+        userRole={userRole}
+        onOpenTeacherLogin={() => setIsTeacherLoginOpen(true)}
+        onExitTeacherMode={handleExitTeacherMode}
       />
+
+      {/* Thanh Quản Trị Riêng Dành Cho Giáo Viên (ẩn hoàn toàn với Học sinh) */}
+      {userRole === 'teacher' && (
+        <div className="bg-gradient-to-r from-[#1a1306] via-[#131d3b] to-[#1a1306] border-b border-amber-500/40 px-3 sm:px-6 py-2 no-print">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-300 border border-amber-400/50 font-extrabold">
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
+                <span>Giao Diện Giáo Viên</span>
+              </span>
+
+              {isCloudAdmin ? (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-semibold">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Cloud Admin: {cloudAdminEmail}</span>
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleConnectCloudAdmin}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/40 font-bold transition-colors cursor-pointer"
+                  title="Kết nối Google Quản trị để xoá bài nộp hoặc đồng bộ đề Word/PDF lên đám mây"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-cyan-300" />
+                  <span>Kết nối Google Quản trị Cloud</span>
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2 flex-wrap">
+              <button
+                type="button"
+                onClick={handleCopyQuickStudentLink}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 font-bold transition-colors cursor-pointer"
+                title="Sao chép đường link đề đang chọn gửi cho học sinh (tự động mở Giao diện Học sinh)"
+              >
+                {copiedQuickStudentLink ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Đã chép link Học sinh!</span>
+                  </>
+                ) : (
+                  <>
+                    <Link2 className="w-3.5 h-3.5 text-emerald-300" />
+                    <span>Chép Link Học Sinh ({currentExam.title})</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleExitTeacherMode}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/40 font-bold transition-colors cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Xem như Học sinh</span>
+              </button>
+            </div>
+          </div>
+
+          {teacherToast && (
+            <div className="max-w-7xl mx-auto mt-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs flex items-center justify-between gap-2">
+              <span>{teacherToast}</span>
+              <button
+                type="button"
+                onClick={() => setTeacherToast(null)}
+                className="text-amber-300 hover:text-white cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Offline Banner Notification (hiển thị gọn gàng khi thiết bị tắt Wi-Fi / 4G) */}
       {!isOnline && (
@@ -1206,7 +1431,7 @@ export default function App() {
               </button>
             )}
 
-            {allExams.length === 0 && (
+            {userRole === 'teacher' && allExams.length === 0 && (
               <button
                 type="button"
                 onClick={handleRestoreDefaultExam}
@@ -1882,19 +2107,20 @@ export default function App() {
         </div>
       )}
 
-      {/* Import Word Modal (Lazy-loaded để iPhone 8/X/XS Max khởi động tức thì) */}
-      {isImportWordOpen && (
+      {/* Import Word Modal (CHỈ GIÁO VIÊN) */}
+      {userRole === 'teacher' && isImportWordOpen && (
         <Suspense fallback={null}>
           <ImportWordModal
             isOpen={isImportWordOpen}
             onClose={() => setIsImportWordOpen(false)}
             onApplyExam={handleApplyWordExam}
             defaultTitle="Đề tự luyện"
+            getTeacherAuthToken={getTeacherAuthToken}
           />
         </Suspense>
       )}
 
-      {/* Leaderboard Modal */}
+      {/* Leaderboard Modal (Học sinh chỉ xem, Giáo viên có quyền quản lý) */}
       <LeaderboardModal
         isOpen={isLeaderboardOpen}
         onClose={() => setIsLeaderboardOpen(false)}
@@ -1903,20 +2129,35 @@ export default function App() {
         selectedExamId={selectedExamId}
         defaultStudentName={studentName}
         defaultStudentClass={studentClass}
+        isTeacher={userRole === 'teacher'}
         onAddManualEntry={handleAddManualLeaderboardEntry}
         onDeleteEntry={handleDeleteLeaderboardEntry}
         onResetDefault={handleResetLeaderboardDefault}
       />
 
-      {/* Mục Thống Kê Kết Quả Tức Thì & Gửi Link vercel.app Cho Học Sinh */}
-      <StatisticsModal
-        isOpen={isStatisticsOpen}
-        onClose={() => setIsStatisticsOpen(false)}
-        entries={leaderboardEntries}
-        allExams={allExams}
-        selectedExamId={selectedExamId}
-        onSelectExam={handleSelectExam}
-        onDeleteEntry={handleDeleteLeaderboardEntry}
+      {/* Mục Thống Kê Kết Quả Tức Thì & Gửi Link vercel.app Cho Học Sinh (CHỈ GIÁO VIÊN) */}
+      {userRole === 'teacher' && (
+        <StatisticsModal
+          isOpen={isStatisticsOpen}
+          onClose={() => setIsStatisticsOpen(false)}
+          entries={leaderboardEntries}
+          allExams={allExams}
+          selectedExamId={selectedExamId}
+          onSelectExam={handleSelectExam}
+          onDeleteEntry={handleDeleteLeaderboardEntry}
+          isTeacher={userRole === 'teacher'}
+          isCloudAdmin={isCloudAdmin}
+          onConnectCloudAdmin={handleConnectCloudAdmin}
+        />
+      )}
+
+      {/* Modal Đăng Nhập Giáo Viên */}
+      <TeacherLoginModal
+        isOpen={isTeacherLoginOpen}
+        onClose={() => setIsTeacherLoginOpen(false)}
+        onLoginSuccess={handleTeacherLoginSuccess}
+        isCloudAdmin={isCloudAdmin}
+        cloudAdminEmail={cloudAdminEmail}
       />
 
       {/* Danh Mục Bài Học & Đề Ôn (22 câu) theo SGK Toán 11 */}

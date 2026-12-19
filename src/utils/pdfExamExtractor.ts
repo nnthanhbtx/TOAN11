@@ -184,7 +184,8 @@ export async function extractTextFromPdfLocal(arrayBuffer: ArrayBuffer): Promise
 export async function extractMathExamFromPdf(
   file: File,
   mode: 'smart' | 'fast' = 'smart',
-  onQuickPreview?: (quickText: string) => void
+  onQuickPreview?: (quickText: string) => void,
+  authToken?: string | null
 ): Promise<{ text: string; usedSmartMode: boolean }> {
   const arrayBuffer = await file.arrayBuffer();
 
@@ -205,11 +206,16 @@ export async function extractMathExamFromPdf(
 
   try {
     const base64Pdf = arrayBufferToBase64(arrayBuffer.slice(0));
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    };
+    if (authToken) {
+      headers.Authorization = `Bearer ${authToken}`;
+    }
+
     const response = await fetch('/api/parse-pdf', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers,
       body: JSON.stringify({
         base64Pdf,
         localExtractedHint: localText,
@@ -232,12 +238,20 @@ export async function extractMathExamFromPdf(
 /**
  * Chuẩn hóa công thức LaTeX, kiểm tra logic toán học của đáp án và tự động dựng hình vẽ TikZ bằng AI
  */
-export async function verifyAndEnhanceExamWithAI(rawText: string): Promise<string> {
+export async function verifyAndEnhanceExamWithAI(
+  rawText: string,
+  authToken?: string | null
+): Promise<string> {
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+  if (authToken) {
+    headers.Authorization = `Bearer ${authToken}`;
+  }
+
   const response = await fetch('/api/verify-exam', {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers,
     body: JSON.stringify({ rawText }),
   });
 

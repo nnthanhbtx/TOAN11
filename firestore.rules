@@ -167,20 +167,24 @@ service cloud.firestore {
         data.createdAt == request.time;
     }
 
+    // Học sinh chỉ được xem bảng xếp hạng và nộp bài làm của mình (không thể sửa hoặc xóa bất kỳ dữ liệu nào).
+    // Chỉ Giáo viên quản trị đã xác thực (isAdmin) mới được phép xóa bài nộp.
     match /exam_submissions/{submissionId} {
       allow get: if isValidId(submissionId) && existing().roomCode == 'toan11_shared';
       allow list: if resource.data.roomCode == 'toan11_shared';
       allow create: if isValidId(submissionId) && isValidExamSubmission(incoming(), submissionId);
       allow update: if false;
-      allow delete: if isValidId(submissionId) && (existing().roomCode == 'toan11_shared' || isAdmin());
+      allow delete: if isAdmin() && isValidId(submissionId);
     }
 
+    // Học sinh chỉ được xem/tải đề thi tự tạo qua link.
+    // Chỉ Giáo viên quản trị đã xác thực (isAdmin) mới được phép tạo mới hoặc xóa đề thi trên đám mây.
     match /custom_exams/{examId} {
       allow get: if isValidId(examId) && existing().roomCode == 'toan11_shared';
       allow list: if resource.data.roomCode == 'toan11_shared';
-      allow create: if isValidId(examId) && isValidCustomExam(incoming(), examId);
+      allow create: if isAdmin() && isValidId(examId) && isValidCustomExam(incoming(), examId);
       allow update: if false;
-      allow delete: if isValidId(examId) && (existing().roomCode == 'toan11_shared' || isAdmin());
+      allow delete: if isAdmin() && isValidId(examId);
     }
   }
 }

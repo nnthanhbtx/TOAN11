@@ -1,5 +1,12 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged,
+  User,
+} from 'firebase/auth';
 import {
   getFirestore,
   doc,
@@ -22,6 +29,7 @@ const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
 
+export const TEACHER_ADMIN_EMAIL = 'nnthanhbtx@gmail.com';
 export const SHARED_ROOM_CODE = 'toan11_shared';
 export const SUBMISSIONS_COLLECTION = 'exam_submissions';
 export const CUSTOM_EXAMS_COLLECTION = 'custom_exams';
@@ -50,6 +58,91 @@ export interface FirestoreErrorInfo {
       email?: string | null;
     }[];
   };
+}
+
+export function isTeacherAdminUser(user: User | null): boolean {
+  return Boolean(
+    user &&
+      typeof user.email === 'string' &&
+      user.email.toLowerCase() === TEACHER_ADMIN_EMAIL &&
+      user.emailVerified
+  );
+}
+
+/**
+ * Đăng nhập Google cho Giáo viên quản trị để xác thực quyền ghi/xoá dữ liệu trên đám mây Firestore.
+ */
+export async function signInTeacherWithGoogle(): Promise<{
+  ok: boolean;
+  email?: string;
+  error?: string;
+}> {
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    const credential = await signInWithPopup(auth, provider);
+    const user = credential.user;
+
+    if (!isTeacherAdminUser(user)) {
+      const wrongEmail = user?.email || 'tài khoản chưa xác minh';
+      await signOut(auth).catch(() => {});
+      return {
+        ok: false,
+        error: `Tài khoản ${wrongEmail} không có quyền Giáo viên quản trị. Vui lòng đăng nhập đúng email quản trị (${TEACHER_ADMIN_EMAIL}).`,
+      };
+    }
+
+    return { ok: true, email: user.email || TEACHER_ADMIN_EMAIL };
+  } catch (err: any) {
+    const code = String(err?.code || '');
+    if (code === 'auth/popup-closed-by-user') {
+      return { ok: false, error: 'Bạn đã đóng cửa sổ đăng nhập Google.' };
+    }
+    if (code === 'auth/popup-blocked') {
+      return {
+        ok: false,
+        error: 'Trình duyệt đang chặn cửa sổ đăng nhập Google. Vui lòng cho phép mở popup rồi thử lại.',
+      };
+    }
+    if (code === 'auth/unauthorized-domain') {
+      return {
+        ok: false,
+        error:
+          'Tên miền này chưa được thêm vào Authorized Domains trong Firebase Authentication. Bạn vẫn có thể đăng nhập Giáo viên bằng mật khẩu.',
+      };
+    }
+    return {
+      ok: false,
+      error: err?.message || 'Không thể đăng nhập Google lúc này.',
+    };
+  }
+}
+
+export async function signOutTeacherGoogle(): Promise<void> {
+  try {
+    await signOut(auth);
+  } catch {
+    // ignore
+  }
+}
+
+export function subscribeTeacherAuth(
+  callback: (user: User | null, isAdmin: boolean) => void
+): Unsubscribe {
+  return onAuthStateChanged(auth, (user) => {
+    callback(user, isTeacherAdminUser(user));
+  });
+}
+
+export async function getTeacherFirebaseBearerToken(): Promise<string | null> {
+  const user = auth.currentUser;
+  if (!isTeacherAdminUser(user) || !user) return null;
+  try {
+    const idToken = await user.getIdToken();
+    return `fb:${idToken}`;
+  } catch {
+    return null;
+  }
 }
 
 export function handleFirestoreError(
@@ -140,7 +233,7 @@ export async function saveExamSubmissionToCloud(entry: LeaderboardEntry): Promis
 }
 
 /**
- * Xoá 1 kết quả nộp bài khỏi hệ thống thống kê đám mây.
+ * Xoá 1 kết quả nộp bài khỏi hệ thống thống kê đám mây (chỉ Giáo viên đã xác thực quyền quản trị).
  */
 export async function deleteExamSubmissionFromCloud(entryId: string): Promise<void> {
   const docId = sanitizeId(entryId);
@@ -207,7 +300,7 @@ export function subscribeToExamSubmissions(
 }
 
 /**
- * Lưu đề tự tạo từ Word/PDF lên đám mây để học sinh mở link có thể tải đề ngay lập tức.
+ * Lưu đề tự tạo từ Word/PDF lên đám mây để học sinh mở link có thể tải đề ngay lập tức (chỉ Giáo viên quản trị).
  */
 export async function saveCustomExamToCloud(exam: ExamSet): Promise<void> {
   const docId = sanitizeId(exam.id);
@@ -226,6 +319,19 @@ export async function saveCustomExamToCloud(exam: ExamSet): Promise<void> {
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, pathForWrite);
+  }
+}
+
+/**
+ * Xoá đề tự tạo khỏi đám mây (chỉ Giáo viên quản trị).
+ */
+export async function deleteCustomExamFromCloud(examId: string): Promise<void> {
+  const docId = sanitizeId(examId);
+  const pathForDelete = `${CUSTOM_EXAMS_COLLECTION}/${docId}`;
+  try {
+    await deleteDoc(doc(db, CUSTOM_EXAMS_COLLECTION, docId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, pathForDelete);
   }
 }
 

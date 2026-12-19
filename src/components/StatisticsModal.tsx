@@ -31,6 +31,9 @@ interface StatisticsModalProps {
   selectedExamId: string;
   onSelectExam?: (examId: string) => void;
   onDeleteEntry: (id: string) => void;
+  isTeacher?: boolean;
+  isCloudAdmin?: boolean;
+  onConnectCloudAdmin?: () => void;
 }
 
 interface StudentAggregate {
@@ -53,6 +56,9 @@ export const StatisticsModal: React.FC<StatisticsModalProps> = ({
   selectedExamId,
   onSelectExam,
   onDeleteEntry,
+  isTeacher = false,
+  isCloudAdmin = false,
+  onConnectCloudAdmin,
 }) => {
   const [activeTab, setActiveTab] = useState<'by-exam' | 'by-student' | 'share-link'>('by-exam');
   const [selectedStatExamId, setSelectedStatExamId] = useState<string>(selectedExamId || 'all');
@@ -195,7 +201,7 @@ export const StatisticsModal: React.FC<StatisticsModalProps> = ({
     });
   }, [entries, classFilter, searchQuery]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !isTeacher) return null;
 
   // Tạo đường link gửi cho học sinh
   const cleanVercelBase = customVercelDomain
@@ -407,6 +413,21 @@ export const StatisticsModal: React.FC<StatisticsModalProps> = ({
 
         {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-5">
+          {!isCloudAdmin && onConnectCloudAdmin && (
+            <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-400/40 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
+              <span>
+                Dữ liệu trên đám mây đang được bảo vệ khỏi thao tác xoá trái phép. Kết nối tài khoản Google Giáo viên quản trị để xoá bài nộp hoặc đồng bộ đề mới lên Cloud.
+              </span>
+              <button
+                type="button"
+                onClick={onConnectCloudAdmin}
+                className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#040817] font-extrabold text-xs shrink-0 cursor-pointer"
+              >
+                Kết nối Google Quản trị
+              </button>
+            </div>
+          )}
+
           {/* Quick KPI Summary Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="p-3.5 rounded-2xl bg-[#0b1739] border border-sky-800/80 flex items-center justify-between">
@@ -477,7 +498,7 @@ export const StatisticsModal: React.FC<StatisticsModalProps> = ({
                     <code className="px-1.5 py-0.5 rounded bg-slate-950 text-emerald-300 font-mono">
                       ontaptoan11.vercel.app/?exam=...
                     </code>
-                    ) gửi qua Zalo / Messenger. Khi học sinh mở link và bấm <strong>Nộp bài</strong>, kết quả sẽ hiện tức thì ở mục Thống kê này.
+                    ) gửi qua Zalo / Messenger. Học sinh mở link sẽ tự động vào <strong className="text-emerald-300">Giao diện Học sinh</strong> (chỉ xem &amp; làm bài, không thể sửa/xoá dữ liệu), và khi bấm <strong>Nộp bài</strong> kết quả sẽ hiện tức thì tại đây.
                   </p>
                 </div>
               </div>

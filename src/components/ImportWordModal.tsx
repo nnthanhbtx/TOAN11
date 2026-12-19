@@ -38,6 +38,7 @@ interface ImportWordModalProps {
   onClose: () => void;
   onApplyExam: (exam: ExamSet) => void;
   defaultTitle?: string;
+  getTeacherAuthToken?: () => Promise<string | null>;
 }
 
 export const ImportWordModal: React.FC<ImportWordModalProps> = ({
@@ -45,6 +46,7 @@ export const ImportWordModal: React.FC<ImportWordModalProps> = ({
   onClose,
   onApplyExam,
   defaultTitle = 'Đề tự luyện',
+  getTeacherAuthToken,
 }) => {
   const [content, setContent] = useState<string>('');
   const [examTitle, setExamTitle] = useState<string>(defaultTitle);
@@ -99,6 +101,7 @@ export const ImportWordModal: React.FC<ImportWordModalProps> = ({
             ? 'Đang trích xuất nhanh và chuẩn hóa công thức Toán, hình vẽ & đáp án từ file PDF...'
             : 'Đang trích xuất siêu tốc văn bản & công thức từ file PDF...'
         );
+        const token = getTeacherAuthToken ? await getTeacherAuthToken() : null;
         const { text, usedSmartMode } = await extractMathExamFromPdf(
           file,
           pdfMode,
@@ -107,7 +110,8 @@ export const ImportWordModal: React.FC<ImportWordModalProps> = ({
               setContent(quickText);
               setActiveTab('preview');
             }
-          }
+          },
+          token
         );
         if (!text || !text.trim()) {
           setErrorMsg(
@@ -151,7 +155,8 @@ export const ImportWordModal: React.FC<ImportWordModalProps> = ({
     setErrorMsg(null);
     setSuccessBanner(null);
     try {
-      const enhancedText = await verifyAndEnhanceExamWithAI(content);
+      const token = getTeacherAuthToken ? await getTeacherAuthToken() : null;
+      const enhancedText = await verifyAndEnhanceExamWithAI(content, token);
       setContent(enhancedText);
       setActiveTab('preview');
       setSuccessBanner(

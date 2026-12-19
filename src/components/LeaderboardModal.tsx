@@ -42,6 +42,7 @@ interface LeaderboardModalProps {
   selectedExamId: string;
   defaultStudentName?: string;
   defaultStudentClass?: string;
+  isTeacher?: boolean;
   onAddManualEntry: (entry: Omit<LeaderboardEntry, 'id' | 'submittedAt'>) => void;
   onDeleteEntry: (id: string) => void;
   onResetDefault: () => void;
@@ -55,6 +56,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({
   selectedExamId,
   defaultStudentName = '',
   defaultStudentClass = '11A1',
+  isTeacher = false,
   onAddManualEntry,
   onDeleteEntry,
   onResetDefault,
@@ -115,6 +117,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({
 
   const handleCreateEntry = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isTeacher) return;
     if (!newName.trim()) return;
 
     const p1 = Math.min(3, Math.max(0, parseFloat(newPart1) || 0));
@@ -192,17 +195,23 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              onClick={() => setShowAddForm((prev) => !prev)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-xs font-bold transition-colors"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Ghi danh kết quả</span>
-            </button>
+            {isTeacher ? (
+              <button
+                onClick={() => setShowAddForm((prev) => !prev)}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-xs font-bold transition-colors cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Ghi danh kết quả</span>
+              </button>
+            ) : (
+              <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[11px] font-bold">
+                Chế độ chỉ xem
+              </span>
+            )}
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl bg-[#0b1739] hover:bg-sky-900 text-sky-300 hover:text-white border border-sky-800 transition-colors"
+              className="p-2 rounded-xl bg-[#0b1739] hover:bg-sky-900 text-sky-300 hover:text-white border border-sky-800 transition-colors cursor-pointer"
               title="Đóng bảng xếp hạng"
             >
               <X className="w-5 h-5" />
@@ -212,8 +221,8 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({
 
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
-          {/* Manual Add Entry Form */}
-          {showAddForm && (
+          {/* Manual Add Entry Form (CHỈ GIÁO VIÊN) */}
+          {isTeacher && showAddForm && (
             <form
               onSubmit={handleCreateEntry}
               className="p-4 sm:p-5 rounded-2xl bg-[#0b1739] border border-cyan-500/40 space-y-4 shadow-lg"
@@ -543,13 +552,13 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({
                     <th className="py-3.5 px-4 text-center">Tổng Điểm</th>
                     <th className="py-3.5 px-3 text-center">Thời Gian</th>
                     <th className="py-3.5 px-3 text-center hidden sm:table-cell">Xếp Loại</th>
-                    <th className="py-3.5 px-3 text-center w-12">Xóa</th>
+                    {isTeacher && <th className="py-3.5 px-3 text-center w-12">Xóa</th>}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-sky-900/60 text-xs sm:text-sm">
                   {filteredEntries.length === 0 ? (
                     <tr>
-                      <td colSpan={9} className="py-10 text-center text-sky-400">
+                      <td colSpan={isTeacher ? 9 : 8} className="py-10 text-center text-sky-400">
                         Chưa có kết quả nào phù hợp với bộ lọc hiện tại.
                       </td>
                     </tr>
@@ -650,15 +659,17 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({
                             </span>
                           </td>
 
-                          <td className="py-3 px-3 text-center">
-                            <button
-                              onClick={() => onDeleteEntry(entry.id)}
-                              className="p-1.5 rounded-lg text-sky-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
-                              title="Xóa kết quả này"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </td>
+                          {isTeacher && (
+                            <td className="py-3 px-3 text-center">
+                              <button
+                                onClick={() => onDeleteEntry(entry.id)}
+                                className="p-1.5 rounded-lg text-sky-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                                title="Xóa kết quả này"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </td>
+                          )}
                         </tr>
                       );
                     })
@@ -676,14 +687,15 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2 ml-auto">
-            {entries.length > 0 &&
+            {isTeacher &&
+              entries.length > 0 &&
               (!confirmReset ? (
                 <button
                   onClick={() => setConfirmReset(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b1739] hover:bg-rose-950/60 text-sky-300 hover:text-rose-300 border border-sky-800 text-xs font-semibold transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b1739] hover:bg-rose-950/60 text-sky-300 hover:text-rose-300 border border-sky-800 text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
-                  <span>Xoá toàn bộ danh sách</span>
+                  <span>Xoá danh sách hiển thị</span>
                 </button>
               ) : (
                 <div className="flex items-center gap-2 bg-rose-950/60 border border-rose-500/40 px-3 py-1 rounded-xl">
@@ -693,13 +705,13 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({
                       onResetDefault();
                       setConfirmReset(false);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-xs font-bold"
+                    className="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-xs font-bold cursor-pointer"
                   >
                     Đồng ý
                   </button>
                   <button
                     onClick={() => setConfirmReset(false)}
-                    className="px-2 py-1 text-xs text-sky-300"
+                    className="px-2 py-1 text-xs text-sky-300 cursor-pointer"
                   >
                     Hủy
                   </button>
@@ -708,7 +720,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({
 
             <button
               onClick={onClose}
-              className="px-4 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-[#040817] font-bold text-xs transition-colors"
+              className="px-4 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-[#040817] font-bold text-xs transition-colors cursor-pointer"
             >
               Đóng
             </button>

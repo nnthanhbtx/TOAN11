@@ -1,4 +1,6 @@
 import express from 'express';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
@@ -9,6 +11,185 @@ dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+const TEACHER_ADMIN_EMAIL = 'nnthanhbtx@gmail.com';
+const TOKEN_TTL_SECONDS = 12 * 60 * 60; // 12 giờ
+const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
+const RATE_LIMIT_MAX_ATTEMPTS = 12;
+
+interface RateLimitEntry {
+  count: number;
+  resetAt: number;
+}
+
+const teacherLoginAttempts = new Map<string, RateLimitEntry>();
+const revokedTokenJtis = new Set<string>();
+let claimedTeacherHash: { saltHex: string; hashHex: string } | null = null;
+const ephemeralSessionKey = crypto.randomBytes(32).toString('hex');
+
+function getFirebaseApiKey(): string {
+  try {
+    const configPath = path.join(__dirname, 'firebase-applet-config.json');
+    if (fs.existsSync(configPath)) {
+      const parsed = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+      if (typeof parsed?.apiKey === 'string') return parsed.apiKey;
+    }
+  } catch {
+    // ignore
+  }
+  return '';
+}
+
+const FIREBASE_WEB_API_KEY = getFirebaseApiKey();
+
+function getConfiguredTeacherPassword(): string {
+  return (process.env.TEACHER_PASSWORD || '').trim();
+}
+
+function getTeacherSigningKey(): Buffer {
+  const secret = (process.env.TEACHER_SESSION_SECRET || '').trim();
+  if (secret.length >= 16) {
+    return crypto.createHash('sha256').update(secret).digest();
+  }
+  const envPwd = getConfiguredTeacherPassword();
+  const seed = envPwd
+    ? `toan11-teacher-session-v1:${envPwd}`
+    : `toan11-teacher-ephemeral:${ephemeralSessionKey}`;
+  return crypto.createHash('sha256').update(seed).digest();
+}
+
+function scryptHash(password: string, saltHex: string): Buffer {
+  return crypto.scryptSync(password, saltHex, 64);
+}
+
+function verifyTeacherPassword(candidate: string): boolean {
+  if (typeof candidate !== 'string' || !candidate) return false;
+  const envPwd = getConfiguredTeacherPassword();
+  if (envPwd) {
+    const fixedSalt = crypto
+      .createHash('sha256')
+      .update('toan11-teacher-salt-v1')
+      .digest('hex')
+      .slice(0, 32);
+    const expectedBuf = scryptHash(envPwd, fixedSalt);
+    const actualBuf = scryptHash(candidate, fixedSalt);
+    return crypto.timingSafeEqual(expectedBuf, actualBuf);
+  }
+  if (claimedTeacherHash) {
+    const expectedBuf = Buffer.from(claimedTeacherHash.hashHex, 'hex');
+    const actualBuf = scryptHash(candidate, claimedTeacherHash.saltHex);
+    return (
+      expectedBuf.length === actualBuf.length &&
+      crypto.timingSafeEqual(expectedBuf, actualBuf)
+    );
+  }
+  return false;
+}
+
+function issueTeacherSessionToken(): { token: string; expiresAt: number } {
+  const nowSec = Math.floor(Date.now() / 1000);
+  const expSec = nowSec + TOKEN_TTL_SECONDS;
+  const payload = {
+    role: 'teacher',
+    iat: nowSec,
+    exp: expSec,
+    jti: crypto.randomBytes(12).toString('hex'),
+  };
+  const encoded = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const sig = crypto
+    .createHmac('sha256', getTeacherSigningKey())
+    .update(encoded)
+    .digest('base64url');
+  return { token: `${encoded}.${sig}`, expiresAt: expSec * 1000 };
+}
+
+function parseAndVerifyTeacherToken(token: string): { valid: boolean; jti?: string } {
+  if (!token || typeof token !== 'string') return { valid: false };
+  const parts = token.split('.');
+  if (parts.length !== 2) return { valid: false };
+  const [encoded, sig] = parts;
+  if (!encoded || !sig) return { valid: false };
+
+  const expectedSig = crypto
+    .createHmac('sha256', getTeacherSigningKey())
+    .update(encoded)
+    .digest('base64url');
+
+  const sigBuf = Buffer.from(sig);
+  const expectedBuf = Buffer.from(expectedSig);
+  if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
+    return { valid: false };
+  }
+
+  try {
+    const payload = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8'));
+    if (payload?.role !== 'teacher') return { valid: false };
+    if (typeof payload.jti === 'string' && revokedTokenJtis.has(payload.jti)) {
+      return { valid: false };
+    }
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (typeof payload.exp !== 'number' || payload.exp <= nowSec) {
+      return { valid: false };
+    }
+    return { valid: true, jti: typeof payload.jti === 'string' ? payload.jti : undefined };
+  } catch {
+    return { valid: false };
+  }
+}
+
+async function verifyFirebaseAdminIdToken(idToken: string): Promise<boolean> {
+  if (!FIREBASE_WEB_API_KEY || !idToken || idToken.length > 4096) return false;
+  try {
+    const resp = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(FIREBASE_WEB_API_KEY)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken }),
+      }
+    );
+    if (!resp.ok) return false;
+    const data: any = await resp.json();
+    const user = Array.isArray(data?.users) ? data.users[0] : null;
+    return Boolean(
+      user &&
+        typeof user.email === 'string' &&
+        user.email.toLowerCase() === TEACHER_ADMIN_EMAIL &&
+        user.emailVerified === true
+    );
+  } catch {
+    return false;
+  }
+}
+
+async function isAuthorizedTeacherRequest(req: express.Request): Promise<boolean> {
+  const authHeader = String(req.headers.authorization || '');
+  if (!authHeader.startsWith('Bearer ')) return false;
+  const rawToken = authHeader.slice(7).trim();
+  if (!rawToken) return false;
+
+  if (rawToken.startsWith('fb:')) {
+    return verifyFirebaseAdminIdToken(rawToken.slice(3));
+  }
+  return parseAndVerifyTeacherToken(rawToken).valid;
+}
+
+function checkLoginRateLimit(ipKey: string): { allowed: boolean; retryAfterSec?: number } {
+  const now = Date.now();
+  const entry = teacherLoginAttempts.get(ipKey);
+  if (!entry || entry.resetAt <= now) {
+    teacherLoginAttempts.set(ipKey, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return { allowed: true };
+  }
+  if (entry.count >= RATE_LIMIT_MAX_ATTEMPTS) {
+    return {
+      allowed: false,
+      retryAfterSec: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)),
+    };
+  }
+  entry.count += 1;
+  return { allowed: true };
+}
 
 const PDF_SYSTEM_INSTRUCTION = `Bạn là chuyên gia số hóa đề thi Toán THPT Việt Nam.
 Nhiệm vụ của bạn là đọc toàn bộ nội dung đề thi Toán được cung cấp và chuyển đổi chính xác 100% sang định dạng văn bản chuẩn dưới đây để hệ thống tạo đề tương tác:
@@ -62,10 +243,106 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '35mb' }));
 
+  // =========================================================================
+  // TEACHER AUTHENTICATION ROUTES (không lưu mật khẩu trần trong mã nguồn)
+  // =========================================================================
+  app.get('/api/teacher-auth', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const envConfigured = getConfiguredTeacherPassword().length > 0;
+    const authenticated = await isAuthorizedTeacherRequest(req);
+    res.json({
+      configured: envConfigured || Boolean(claimedTeacherHash),
+      envConfigured,
+      canClaimFirstRun: !envConfigured && !claimedTeacherHash,
+      authenticated,
+    });
+  });
+
+  app.post('/api/teacher-auth', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const action = String(req.body?.action || 'login');
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+
+    if (action === 'verify') {
+      const valid = await isAuthorizedTeacherRequest(req);
+      res.json({ valid });
+      return;
+    }
+
+    if (action === 'logout') {
+      const authHeader = String(req.headers.authorization || '');
+      if (authHeader.startsWith('Bearer ')) {
+        const parsed = parseAndVerifyTeacherToken(authHeader.slice(7).trim());
+        if (parsed.jti) {
+          if (revokedTokenJtis.size > 500) revokedTokenJtis.clear();
+          revokedTokenJtis.add(parsed.jti);
+        }
+      }
+      res.json({ ok: true });
+      return;
+    }
+
+    const ipKey = req.ip || req.socket.remoteAddress || 'local';
+    const rate = checkLoginRateLimit(ipKey);
+    if (!rate.allowed) {
+      res.status(429).json({
+        error: `Bạn đã thử quá nhiều lần. Vui lòng đợi ${rate.retryAfterSec} giây rồi thử lại.`,
+      });
+      return;
+    }
+
+    if (action === 'setup') {
+      const envConfigured = getConfiguredTeacherPassword().length > 0;
+      if (envConfigured || claimedTeacherHash) {
+        res.status(409).json({ error: 'Mật khẩu Giáo viên đã được thiết lập trước đó.' });
+        return;
+      }
+      if (password.trim().length < 6 || password.length > 128) {
+        res.status(400).json({ error: 'Mật khẩu Giáo viên phải có từ 6 đến 128 ký tự.' });
+        return;
+      }
+      const saltHex = crypto.randomBytes(16).toString('hex');
+      const hashHex = scryptHash(password, saltHex).toString('hex');
+      claimedTeacherHash = { saltHex, hashHex };
+      const session = issueTeacherSessionToken();
+      res.json({ ok: true, token: session.token, expiresAt: session.expiresAt });
+      return;
+    }
+
+    const envConfigured = getConfiguredTeacherPassword().length > 0;
+    if (!envConfigured && !claimedTeacherHash) {
+      res.status(503).json({
+        error: 'Chưa thiết lập mật khẩu Giáo viên. Vui lòng thiết lập mật khẩu lần đầu.',
+        needsSetup: true,
+      });
+      return;
+    }
+
+    if (!verifyTeacherPassword(password)) {
+      res.status(401).json({
+        error: 'Mật khẩu Giáo viên không chính xác. Vui lòng kiểm tra lại.',
+      });
+      return;
+    }
+
+    teacherLoginAttempts.delete(ipKey);
+    const session = issueTeacherSessionToken();
+    res.json({ ok: true, token: session.token, expiresAt: session.expiresAt });
+  });
+
+  // =========================================================================
+  // TEACHER-ONLY AI EXAM PARSING ROUTES
+  // =========================================================================
   app.post('/api/parse-pdf', async (req, res) => {
     try {
+      if (!(await isAuthorizedTeacherRequest(req))) {
+        res.status(401).json({ error: 'Yêu cầu đăng nhập quyền Giáo viên để sử dụng tính năng này.' });
+        return;
+      }
+
       const { base64Pdf, localExtractedHint } = req.body;
       if (!base64Pdf || typeof base64Pdf !== 'string') {
         res.status(400).json({ error: 'Thiếu dữ liệu file PDF.' });
@@ -135,6 +412,11 @@ async function startServer() {
 
   app.post('/api/verify-exam', async (req, res) => {
     try {
+      if (!(await isAuthorizedTeacherRequest(req))) {
+        res.status(401).json({ error: 'Yêu cầu đăng nhập quyền Giáo viên để sử dụng tính năng này.' });
+        return;
+      }
+
       const { rawText } = req.body;
       if (!rawText || typeof rawText !== 'string' || !rawText.trim()) {
         res.status(400).json({ error: 'Thiếu nội dung đề thi cần chuẩn hóa.' });
