@@ -4575,6 +4575,7 @@ export const examSets: ExamSet[] = [
         topic: 'Quan hệ song song trong không gian',
         prompt:
           'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M, N$ lần lượt là trung điểm của các cạnh $SA$ và $SD$.',
+        tikzType: 'ck1_01_p2_q1',
         statements: [
           {
             id: 'a',
@@ -4772,7 +4773,7 @@ export const examSets: ExamSet[] = [
         topic: 'Tìm giao tuyến của hai mặt phẳng',
         problemStatement:
           'Câu 2a (Tự luận): Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với đáy lớn $AB$. Gọi $M$ là trung điểm của cạnh $SC$. Tìm giao tuyến của hai mặt phẳng $(SAD)$ và $(SBC)$.',
-        tikzType: 'pyramid_sabcd_trapezoid',
+        tikzType: 'ck1_01_p4_q2',
         conclusionTarget: 'Xác định giao tuyến của hai mặt phẳng $(SAD)$ và $(SBC)$.',
         steps: [
           {
@@ -4817,7 +4818,7 @@ export const examSets: ExamSet[] = [
         topic: 'Tìm giao điểm đường thẳng và mặt phẳng',
         problemStatement:
           'Câu 2b (Tự luận): Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với đáy lớn $AB$. Gọi $M$ là trung điểm của cạnh $SC$. Tìm giao điểm của đường thẳng $AM$ với mặt phẳng $(SBD)$.',
-        tikzType: 'pyramid_sabcd_trapezoid',
+        tikzType: 'ck1_01_p4_q2',
         conclusionTarget: 'Xác định giao điểm $I = AM \\cap (SBD)$.',
         steps: [
           {
@@ -5359,6 +5360,7 @@ export const examSets: ExamSet[] = [
         topic: 'Tìm giao tuyến của hai mặt phẳng trong tứ diện',
         problemStatement:
           'Câu 2a (Tự luận): Cho tứ diện $ABCD$. Gọi $M$ là trung điểm của cạnh $BC$, $N$ là điểm thuộc cạnh $CD$ sao cho $CN = 2ND$ và $P$ là điểm thuộc cạnh $AD$ sao cho $AP = 2PD$. Tìm giao tuyến của hai mặt phẳng $(MNP)$ và $(ABD)$.',
+        tikzType: 'ck1_02_p4_q2',
         conclusionTarget: 'Xác định giao tuyến của hai mặt phẳng $(MNP)$ và $(ABD)$.',
         steps: [
           {
@@ -5403,6 +5405,7 @@ export const examSets: ExamSet[] = [
         topic: 'Tìm giao điểm đường thẳng và mặt phẳng trong tứ diện',
         problemStatement:
           'Câu 2b (Tự luận): Cho tứ diện $ABCD$. Gọi $M$ là trung điểm của cạnh $BC$, $N$ là điểm thuộc cạnh $CD$ sao cho $CN = 2ND$ và $P$ là điểm thuộc cạnh $AD$ sao cho $AP = 2PD$. Tìm giao điểm của đường thẳng $BP$ và mặt phẳng $(AMN)$.',
+        tikzType: 'ck1_02_p4_q3',
         conclusionTarget: 'Xác định giao điểm $K = BP \\cap (AMN)$.',
         steps: [
           {

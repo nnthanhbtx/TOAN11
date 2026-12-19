@@ -175,31 +175,72 @@ export const TikzLine: React.FC<{
 
 // Standard Vietnamese SGK / TikZ open-perspective polyhedron templates
 // Parallelogram pyramid S.ABCD: A hidden back-left, B front-left, C front-right, D back-right
+// Apex S tilted slightly left over A so all lateral edges and face medians stay well separated
 export const PYR = {
-  S: [174, 24] as Pt,
-  A: [142, 162] as Pt,
-  B: [54, 236] as Pt,
-  C: [294, 236] as Pt,
-  D: [382, 162] as Pt,
-  O: [218, 199] as Pt, // exact mid(A, C) = mid(B, D)
+  S: [124, 22] as Pt,
+  A: [134, 144] as Pt,
+  B: [52, 238] as Pt,
+  C: [292, 238] as Pt,
+  D: [374, 144] as Pt,
+  O: [213, 191] as Pt, // exact mid(A, C) = mid(B, D)
 };
 
-// Standard oblique 3D tetrahedron ABCD (non-symmetric, open 3D depth)
+// Standard oblique 3D tetrahedron ABCD (open 3D depth; AC well separated from A-mid(BD))
 export const TETRA = {
-  A: [164, 24] as Pt,
-  B: [58, 178] as Pt,
-  C: [198, 244] as Pt,
-  D: [346, 172] as Pt,
+  A: [160, 24] as Pt,
+  B: [56, 178] as Pt,
+  C: [168, 244] as Pt,
+  D: [350, 170] as Pt,
 };
 
 // Standard trapezoid pyramid S.ABCD with AB // CD and AB = 2 CD (AB at back, CD in front)
 export const TRAP_AB = {
-  S: [166, 24] as Pt,
-  A: [56, 174] as Pt,
-  B: [384, 174] as Pt,
+  S: [166, 20] as Pt,
+  A: [56, 178] as Pt,
+  B: [384, 178] as Pt,
   D: [122, 242] as Pt,
   C: [286, 242] as Pt, // CD = 164 = AB/2 = 328/2 exact
 };
+
+// Standard open-perspective parallelepiped (box) ABCD.A'B'C'D'
+// Bottom: A hidden back-left, B front-left, C front-right, D back-right
+// Top shifted (-20, -124) for wide-open internal diagonals & section planes
+export const BOX = (() => {
+  const A: Pt = [148, 180];
+  const B: Pt = [66, 242];
+  const C: Pt = [292, 242];
+  const D: Pt = [374, 180];
+  const dx = -20;
+  const dy = -124;
+  return {
+    A,
+    B,
+    C,
+    D,
+    A1: [A[0] + dx, A[1] + dy] as Pt,
+    B1: [B[0] + dx, B[1] + dy] as Pt,
+    C1: [C[0] + dx, C[1] + dy] as Pt,
+    D1: [D[0] + dx, D[1] + dy] as Pt,
+  };
+})();
+
+// Standard open-perspective oblique triangular prism ABC.A'B'C'
+// Base: A back-left, B front-bottom, C back-right (AC dashed, AB & BC solid)
+export const PRISM_TRI = (() => {
+  const A: Pt = [74, 202];
+  const B: Pt = [178, 248];
+  const C: Pt = [354, 194];
+  const dx = 20;
+  const dy = -138;
+  return {
+    A,
+    B,
+    C,
+    A1: [A[0] + dx, A[1] + dy] as Pt,
+    B1: [B[0] + dx, B[1] + dy] as Pt,
+    C1: [C[0] + dx, C[1] + dy] as Pt,
+  };
+})();
 
 // Standard Koch snowflake path generator
 export function generateKochPoints(level: number, cx: number, cy: number, r: number): string {

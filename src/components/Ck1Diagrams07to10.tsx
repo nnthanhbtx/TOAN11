@@ -4,6 +4,8 @@ import {
   PYR,
   TETRA,
   TRAP_AB,
+  BOX,
+  PRISM_TRI,
   TIKZ_FONT,
   SVG_FRAME_CLS,
   TikzLine,
@@ -15,38 +17,6 @@ import {
   renderTikzPts,
   renderMathLabel,
 } from './tikzSvgHelpers';
-
-// Standard open-perspective oblique triangular prism ABC.A'B'C'
-// Base bottom ABC (A back-left, B front-middle, C back-right -> AC dashed, AB & BC solid)
-// Top base A'B'C' shifted by (+16, -138)
-const PRISM_TRI = (() => {
-  const A: Pt = [76, 206];
-  const B: Pt = [184, 248];
-  const C: Pt = [354, 198];
-  const dx = 18;
-  const dy = -142;
-  const A1: Pt = [A[0] + dx, A[1] + dy];
-  const B1: Pt = [B[0] + dx, B[1] + dy];
-  const C1: Pt = [C[0] + dx, C[1] + dy];
-  return { A, B, C, A1, B1, C1 };
-})();
-
-// Standard open-perspective parallelepiped (box) ABCD.A'B'C'D'
-// Bottom: A back-left (hidden), B front-left, C front-right, D back-right
-// Top: A'B'C'D' shifted by (+22, -124)
-const BOX = (() => {
-  const A: Pt = [132, 178];
-  const B: Pt = [52, 240];
-  const C: Pt = [278, 240];
-  const D: Pt = [358, 178];
-  const dx = 24;
-  const dy = -124;
-  const A1: Pt = [A[0] + dx, A[1] + dy];
-  const B1: Pt = [B[0] + dx, B[1] + dy];
-  const C1: Pt = [C[0] + dx, C[1] + dy];
-  const D1: Pt = [D[0] + dx, D[1] + dy];
-  return { A, B, C, D, A1, B1, C1, D1 };
-})();
 
 // Helper for 3 parallel planes (α), (β), (γ) cut by two transversals d1, d2 (Thalès in 3D)
 function renderThreeParallelPlanes(opts: {
@@ -201,10 +171,14 @@ export function renderCk1Diagrams07to10(type: string): React.ReactNode | null {
 
     case 'ck1_07_p2_q1': {
       // S.ABCD trapezoid large base AB (AB // CD, AB > CD); E, F mid SA, SD; P ∈ BC
-      const { S, A, B, C, D } = TRAP_AB;
+      const S: Pt = [140, 22];
+      const A: Pt = [64, 162];
+      const B: Pt = [364, 162];
+      const D: Pt = [116, 246];
+      const C: Pt = [266, 246];
       const E = mid(S, A);
       const F = mid(S, D);
-      const P = lerp(B, C, 0.48);
+      const P = lerp(B, C, 0.25);
       return (
         <svg viewBox="0 0 430 268" className={SVG_FRAME_CLS}>
           <polygon
@@ -375,7 +349,7 @@ export function renderCk1Diagrams07to10(type: string): React.ReactNode | null {
     case 'ck1_08_p2_q1': {
       // Parallelepiped ABCD.A'B'C'D'; N ∈ B'C'
       const { A, B, C, D, A1, B1, C1, D1 } = BOX;
-      const N = lerp(B1, C1, 0.45);
+      const N = lerp(B1, C1, 0.55);
       return (
         <svg viewBox="0 0 430 268" className={SVG_FRAME_CLS}>
           <polygon
@@ -696,7 +670,15 @@ export function renderCk1Diagrams07to10(type: string): React.ReactNode | null {
 
     case 'ck1_09_p4_q2': {
       // Triangular prism ABC.A'B'C'; M mid AA', N ∈ BB' with BN = 2NB'
-      const { A, B, C, A1, B1, C1 } = PRISM_TRI;
+      // Orient with C in front so triangle (CMN) opens wide (> 40°) and A'B clears A'C' (> 10°)
+      const A: Pt = [66, 184];
+      const C: Pt = [164, 250];
+      const B: Pt = [360, 174];
+      const dx = 16;
+      const dy = -130;
+      const A1: Pt = [A[0] + dx, A[1] + dy];
+      const C1: Pt = [C[0] + dx, C[1] + dy];
+      const B1: Pt = [B[0] + dx, B[1] + dy];
       const M = mid(A, A1);
       const N = lerp(B, B1, 2 / 3);
       return (
@@ -704,10 +686,12 @@ export function renderCk1Diagrams07to10(type: string): React.ReactNode | null {
           <polygon
             points={`${C[0]},${C[1]} ${M[0]},${M[1]} ${N[0]},${N[1]}`}
             fill="#3b82f6"
-            fillOpacity="0.09"
+            fillOpacity="0.1"
           />
-          <TikzLine a={A} b={C} variant="dashed" />
-          <TikzLine a={A} b={B} variant="solid" />
+          {/* Hidden back bottom edge AB */}
+          <TikzLine a={A} b={B} variant="dashed" />
+          {/* Visible prism edges */}
+          <TikzLine a={A} b={C} variant="solid" />
           <TikzLine a={B} b={C} variant="solid" />
           <TikzLine a={A1} b={B1} variant="solid" />
           <TikzLine a={B1} b={C1} variant="solid" />
@@ -715,21 +699,23 @@ export function renderCk1Diagrams07to10(type: string): React.ReactNode | null {
           <TikzLine a={A} b={A1} variant="solid" />
           <TikzLine a={B} b={B1} variant="solid" />
           <TikzLine a={C} b={C1} variant="solid" />
-          {/* Plane (CMN): MN on front-left face ABB'A' (solid), CN on front-right face BCC'B' (solid), CM on back face ACC'A' (dashed) */}
-          <TikzLine a={M} b={N} variant="accent" />
+          {/* Plane (CMN): CM on front-left face ACC'A' (solid), CN on front-right face BCC'B' (solid), MN on back face ABB'A' (dashed) */}
+          <TikzLine a={C} b={M} variant="accent" />
           <TikzLine a={C} b={N} variant="accent" />
-          <TikzLine a={C} b={M} variant="accentDashed" />
-          {/* Diagonal A'B on visible front-left face ABB'A' (solid) */}
-          <TikzLine a={A1} b={B} stroke="#0f766e" strokeWidth={1.45} />
+          <TikzLine a={M} b={N} variant="accentDashed" />
+          {/* Diagonal A'B on hidden back face ABB'A' (dashed) */}
+          <TikzLine a={A1} b={B} stroke="#0f766e" strokeWidth={1.45} dashed />
+          {renderTicks(A, M, 1, '#0f172a', 3.5)}
+          {renderTicks(M, A1, 1, '#0f172a', 3.5)}
           {renderTikzPts([
             { p: A, label: 'A', dx: -13, dy: 5 },
-            { p: B, label: 'B', dx: 0, dy: 16 },
-            { p: C, label: 'C', dx: 13, dy: 5 },
+            { p: C, label: 'C', dx: 0, dy: 16 },
+            { p: B, label: 'B', dx: 13, dy: 5 },
             { p: A1, label: "A'", dx: -14, dy: -4 },
-            { p: B1, label: "B'", dx: 12, dy: 12 },
-            { p: C1, label: "C'", dx: 14, dy: -4 },
-            { p: M, label: 'M', dx: -14, dy: 0, color: '#1d4ed8' },
-            { p: N, label: 'N', dx: 14, dy: -3, color: '#1d4ed8' },
+            { p: C1, label: "C'", dx: 13, dy: 10 },
+            { p: B1, label: "B'", dx: 14, dy: -4 },
+            { p: M, label: 'M', dx: -14, dy: -2, color: '#1d4ed8' },
+            { p: N, label: 'N', dx: 14, dy: -2, color: '#1d4ed8' },
           ])}
         </svg>
       );
@@ -784,17 +770,17 @@ export function renderCk1Diagrams07to10(type: string): React.ReactNode | null {
 
     case 'ck1_10_p2_q1': {
       // Quadrangular prism ABCD.A'B'C'D' with trapezoid base AB // CD, AB > CD; M ∈ A'D'
-      const A: Pt = [52, 184];
-      const B: Pt = [362, 184];
-      const D: Pt = [108, 244];
-      const C: Pt = [268, 244];
-      const dx = 18;
-      const dy = -126;
+      const A: Pt = [52, 178];
+      const B: Pt = [364, 178];
+      const D: Pt = [102, 246];
+      const C: Pt = [268, 246];
+      const dx = 16;
+      const dy = -122;
       const A1: Pt = [A[0] + dx, A[1] + dy];
       const B1: Pt = [B[0] + dx, B[1] + dy];
       const C1: Pt = [C[0] + dx, C[1] + dy];
       const D1: Pt = [D[0] + dx, D[1] + dy];
-      const M = lerp(A1, D1, 0.55);
+      const M = lerp(A1, D1, 0.35);
       return (
         <svg viewBox="0 0 430 270" className={SVG_FRAME_CLS}>
           <polygon

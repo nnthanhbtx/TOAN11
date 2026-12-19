@@ -458,12 +458,7 @@ export function renderCk1Diagrams16to20(type: string): React.ReactNode | null {
 
     case 'ck1_18_p2_q1': {
       // S.ABCD HBH tâm O; M, N, P mid SB, SD, SC
-      const S: Pt = [232, 24];
-      const A: Pt = [142, 162];
-      const B: Pt = [54, 236];
-      const C: Pt = [294, 236];
-      const D: Pt = [382, 162];
-      const O = mid(A, C);
+      const { S, A, B, C, D, O } = PYR;
       const M = mid(S, B);
       const N = mid(S, D);
       const P = mid(S, C);
@@ -977,11 +972,7 @@ export function renderCk1Diagrams16to20(type: string): React.ReactNode | null {
 
     case 'ck1_20_p4_q3': {
       // S.ABCD HBH; G_1, G_2, G_3 centroids of SAB, SBC, SCD
-      const S: Pt = [192, 24];
-      const A: Pt = [142, 162];
-      const B: Pt = [54, 236];
-      const C: Pt = [294, 236];
-      const D: Pt = [382, 162];
+      const { S, A, B, C, D } = PYR;
       const M1 = mid(A, B);
       const M2 = mid(B, C);
       const M3 = mid(C, D);

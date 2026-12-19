@@ -1,9 +1,14 @@
 import React from 'react';
+import { renderCk1Diagrams01to06 } from './Ck1Diagrams01to06';
 import { renderCk1Diagrams07to10 } from './Ck1Diagrams07to10';
 import { renderCk1Diagrams11to15 } from './Ck1Diagrams11to15';
 import { renderCk1Diagrams16to20 } from './Ck1Diagrams16to20';
 
 export type Ck1ExtraDiagramType =
+  | 'ck1_01_p2_q1'
+  | 'ck1_01_p4_q2'
+  | 'ck1_02_p4_q2'
+  | 'ck1_02_p4_q3'
   | 'ck1_07_p2_q1'
   | 'ck1_07_p3_q1'
   | 'ck1_07_p3_q3'
@@ -72,6 +77,7 @@ export type Ck1ExtraDiagramType =
 
 export function renderCk1ExtraDiagram(type: string): React.ReactNode | null {
   return (
+    renderCk1Diagrams01to06(type) ??
     renderCk1Diagrams07to10(type) ??
     renderCk1Diagrams11to15(type) ??
     renderCk1Diagrams16to20(type)

@@ -1619,6 +1619,11 @@ export const TikzFigure: React.FC<TikzFigureProps> = React.memo(({
       return renderCustomTikzToSvg(tikzCode);
     }
 
+    if (type) {
+      const extraSvg = renderCk1ExtraDiagram(type);
+      if (extraSvg) return extraSvg;
+    }
+
     switch (type) {
       case 'number_line_intersection':
         return (
@@ -4526,7 +4531,7 @@ export const TikzFigure: React.FC<TikzFigureProps> = React.memo(({
       case 'shelf_3planes_thales_ck1_03':
         return (
           <svg
-            viewBox="0 0 475 305"
+            viewBox="0 0 475 288"
             className="w-full max-w-md mx-auto h-auto select-none rounded-lg bg-white border border-slate-300 shadow-xs"
           >
             <defs>
@@ -4658,10 +4663,6 @@ export const TikzFigure: React.FC<TikzFigureProps> = React.memo(({
                 </text>
               </g>
             ))}
-
-            <text x="237" y="296" fill="#475569" fontFamily={MATH_SERIF} fontSize="12" fontStyle="italic" textAnchor="middle">
-              Ba mặt phẳng song song (α) ∥ (β) ∥ (γ) bị cắt bởi hai thanh đỡ d₁, d₂
-            </text>
           </svg>
         );
 

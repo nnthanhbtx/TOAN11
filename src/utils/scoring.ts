@@ -35,15 +35,20 @@ export function isShortAnswerCorrect(userRaw: string, acceptableAnswers: string[
 }
 
 export function calculateScore(exam: ExamSet, answers: StudentAnswers): PartScoreDetail {
-  // 1. Chấm Phần I (12 câu - mỗi câu 0.25đ, tối đa 3.0đ)
+  // 1. Chấm Phần I (mặc định 0.25đ/câu, tôn trọng q.points nếu đề quy định riêng)
   let p1Correct = 0;
+  let p1ScoreRaw = 0;
+  let p1MaxRaw = 0;
   exam.part1.forEach((q) => {
+    const qPts = typeof q.points === 'number' && q.points > 0 ? q.points : 0.25;
+    p1MaxRaw += qPts;
     if (answers.part1[q.id] === q.correctAnswer) {
       p1Correct++;
+      p1ScoreRaw += qPts;
     }
   });
-  const part1Score = Math.round(p1Correct * 0.25 * 100) / 100;
-  const part1Max = Math.round(exam.part1.length * 0.25 * 100) / 100;
+  const part1Score = Math.round(p1ScoreRaw * 100) / 100;
+  const part1Max = Math.round(p1MaxRaw * 100) / 100;
 
   // 2. Chấm Phần II (Chuẩn quy chế Bộ GD&ĐT 2025: 1 ý đúng = 0.1đ; 2 ý = 0.25đ; 3 ý = 0.5đ; 4 ý = 1.0đ)
   let part2Score = 0;
@@ -74,15 +79,20 @@ export function calculateScore(exam: ExamSet, answers: StudentAnswers): PartScor
   part2Score = Math.round(part2Score * 100) / 100;
   const part2Max = Math.round(exam.part2.length * 1.0 * 100) / 100;
 
-  // 3. Chấm Phần III (4 câu trả lời ngắn - mỗi câu 0.5đ, tối đa 2.0đ)
+  // 3. Chấm Phần III (mặc định 0.5đ/câu, tôn trọng q.points nếu đề quy định riêng)
   let p3Correct = 0;
+  let p3ScoreRaw = 0;
+  let p3MaxRaw = 0;
   exam.part3.forEach((q) => {
+    const qPts = typeof q.points === 'number' && q.points > 0 ? q.points : 0.5;
+    p3MaxRaw += qPts;
     if (isShortAnswerCorrect(answers.part3[q.id] || '', q.acceptableAnswers)) {
       p3Correct++;
+      p3ScoreRaw += qPts;
     }
   });
-  const part3Score = Math.round(p3Correct * 0.5 * 100) / 100;
-  const part3Max = Math.round(exam.part3.length * 0.5 * 100) / 100;
+  const part3Score = Math.round(p3ScoreRaw * 100) / 100;
+  const part3Max = Math.round(p3MaxRaw * 100) / 100;
 
   // 4. Chấm Phần IV (4 câu sắp xếp các dòng lời giải theo thứ tự đúng - 3.0đ tổng, 0.75đ/câu)
   let part4Score = 0;

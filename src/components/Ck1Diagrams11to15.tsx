@@ -1000,7 +1000,10 @@ export function renderCk1Diagrams11to15(type: string): React.ReactNode | null {
     case 'ck1_15_p3_q4': {
       // User screenshot #3 FIX: Tứ diện ABCD cạnh 6; M ∈ AB (AM = 1/3 AB);
       // Mặt phẳng (α) qua M song song BC và AD cắt CD tại N (tỉ lệ chính xác: MQ//BC, QN//AD, NP//BC, PM//AD)
-      const { A, B, C, D } = TETRA;
+      const A: Pt = [188, 22];
+      const B: Pt = [52, 170];
+      const C: Pt = [230, 248];
+      const D: Pt = [352, 160];
       const M = lerp(A, B, 1 / 3);
       const Q = lerp(A, C, 1 / 3);
       const N = lerp(C, D, 2 / 3);
